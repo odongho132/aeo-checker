@@ -3,7 +3,7 @@
 서버비 $0으로 돌아가는 **단일 파일 정적 웹 도구**입니다. `index.html` 하나에 HTML·CSS·JS·영/한 사전이 전부 들어 있어 GitHub Pages, Cloudflare Pages, Vercel, 심지어 로컬 파일로 열어도 그대로 동작합니다. 외부 CDN·폰트·라이브러리 요청이 없습니다.
 
 - **진단기**: `index.html` (영문 기본, 한국어 전환, 브라우저 언어 자동 감지)
-- **검증**: `tests/run-tests.mjs` — **413개 검증 항목 전부 통과**
+- **검증**: `tests/run-tests.mjs` — **441개 검증 항목 전부 통과**
 - **판매 퍼널**: 같은 페이지 안 `#fix-pack` 섹션 + Gumroad 결제 CTA (`https://odongho.gumroad.com/l/aeo-fix-pack`, UTM 자동 부착·새 탭 열기)
 
 > GitHub Pages에 게시되어 있습니다: `https://odongho132.github.io/aeo-checker/`. $29 AEO Fix Pack은 Gumroad(`https://odongho.gumroad.com/l/aeo-fix-pack`)에 공개되어 있고, 페이지의 결제 CTA가 이 상품에 연결되어 있습니다.
@@ -33,7 +33,7 @@ products/aeo-checker/
 ├── og.png                # 1200×630 소셜 카드
 ├── .nojekyll             # GitHub Pages가 파일을 그대로 서빙하도록
 ├── README.md
-└── tests/run-tests.mjs   # jsdom 자동화 테스트 413개
+└── tests/run-tests.mjs   # jsdom 자동화 테스트 441개
 ```
 
 > `tests/run-tests.mjs`는 **복사본이 아니라 배포될 `index.html` 자체를 jsdom에 로드**해서 검사합니다. 로직과 화면이 따로 검증되는 일이 없습니다.
@@ -63,12 +63,12 @@ products/aeo-checker/
 - **robots.txt 파서**: 주석 제거, 연속 `User-agent` 묶음, `*` 와일드카드, `$` 앵커, **최장 일치 우선**, 동점이면 Allow 우선, 대소문자 무시, 빈 `Disallow:`는 차단 없음, `Sitemap` 수집. (RFC 9309 방식)
 - **JSON-LD 파서**: `@graph` 평탄화, 배열 `@type` 정규화(`https://schema.org/Product` → `Product`), 깨진 JSON은 별도 집계, 유형별 필수 필드 검증.
 - **누락 입력 처리**: robots.txt나 HTML을 아예 주지 않으면 해당 항목은 "미검사"가 되고, 점수는 **확인된 항목의 배점 합으로 재정규화**합니다(예: HTML만 주면 60점 만점 → 100점 환산). 리포트에 "4개 항목 중 2개로 채점"이라고 표시됩니다.
-- **Unknown(확인 불가)과 점수 범위**: 붙여넣기 화면에서 robots.txt·llms.txt 옆 "확인 불가"를 체크하거나, URL 검사에서 `/robots.txt`·`/llms.txt` 요청이 404가 아닌 이유(CORS·네트워크·5xx)로 실패하면 해당 검사는 `Fail (0점)`이 아니라 **`Unknown / 확인 불가`**가 됩니다. 이때 리포트는 확정 점수와 가능 범위를 함께 표시합니다: `62 / 100 (가능 범위 62~82점 · 확인 불가 항목 제외 시)` — 확정 점수는 확인한 항목에서 얻은 점수이고(확인 불가 항목은 0점 처리), 범위의 상한은 확인 불가 항목이 모두 통과했을 때의 최대치입니다. 확인 불가 항목은 회수 가능 점수 액션에서 제외되고, 대신 "직접 확인해야 할 항목" 박스에 무엇을 열어볼지 적어 줍니다. 404는 서버가 확인해 준 "파일 없음"이므로 그대로 0점 실패로 계산합니다. 확인 불가 항목이 하나라도 있으면 A 등급은 B로 제한됩니다.
+- **Unknown(확인 불가)과 점수 범위**: 붙여넣기 화면에서 robots.txt·llms.txt 옆 "확인 불가"를 체크하거나, URL 검사에서 `/robots.txt`·`/llms.txt` 요청이 404가 아닌 이유(CORS·네트워크·5xx)로 실패하면 해당 검사는 `Fail (0점)`이 아니라 **`Unknown / 확인 불가`**가 됩니다. 이때 리포트는 확정 점수와 가능 범위를 함께 표시하고, 게이지 바로 아래에 **확인된 항목 기준 비율**을 붙입니다: `확인된 60점 중 60점 (가능 범위 60~100점)` — 확정 점수는 확인한 항목에서 얻은 점수이고(확인 불가 항목은 0점 처리), 범위의 상한은 확인 불가 항목이 모두 통과했을 때의 최대치입니다. 확인 불가 항목은 회수 가능 점수 액션에서 제외되고, 대신 "직접 확인해야 할 항목" 박스에 무엇을 열어볼지 적어 줍니다. 404는 서버가 확인해 준 "파일 없음"이므로 그대로 0점 실패로 계산합니다. 확인 불가 항목이 하나라도 있으면 A 등급은 B로 제한됩니다.
 - **등급**: 90+ A · 75–89 B · 55–74 C · 35–54 D · 34 이하 E. **한 항목이라도 Fail이면 90점이어도 A를 주지 않습니다**(B로 제한) — "준비 완료"라고 말하면서 빨간 실패가 함께 보이는 모순을 막기 위한 규칙입니다.
 
 ### 3-3. 결과 리포트
 
-- 원형 게이지 + 등급 + 점수, 항목별 Pass/Warn/Fail/Unknown(확인 불가) 카드(체크마다 근거 문장), 확인 불가 항목이 있으면 `확정 / 100 (가능 범위 low~high)` 문구와 "직접 확인해야 할 항목" 박스, 회수 가능 점수 순으로 정렬된 **액션 리스트**, `llms.txt` 초안 생성기, JSON-LD 템플릿 생성기(Organization/WebSite/SoftwareApplication/Product/LocalBusiness/FAQPage/HowTo), 리포트 복사·다운로드, 그리고 리포트 하단의 Fix Pack CTA.
+- 원형 게이지 + 등급 + 점수, 항목별 Pass/Warn/Fail/Unknown(확인 불가) 카드(체크마다 근거 문장), 확인 불가 항목이 있으면 게이지 아래 `확인된 60점 중 60점 (가능 범위 60~100점)` 캡션과 `확정 / 100 (가능 범위 low~high)` 문구, "직접 확인해야 할 항목" 박스, 회수 가능 점수 순으로 정렬된 **액션 리스트**, `llms.txt` 초안 생성기, JSON-LD 템플릿 생성기(Organization/WebSite/SoftwareApplication/Product/LocalBusiness/FAQPage/HowTo), 리포트 복사·다운로드, 그리고 리포트 하단의 Fix Pack CTA.
 - 생성기는 붙여넣은 페이지의 제목·설명·H2 질문·canonical·inLanguage를 그대로 재료로 씁니다. 생성된 `llms.txt`는 다시 파서에 넣으면 10/10이 나오도록 테스트로 고정했습니다.
 
 ---
@@ -99,7 +99,7 @@ npm i -D jsdom
 node tests/run-tests.mjs
 ```
 
-**결과: 413 assertions, 실패 0.** (`ALL TESTS PASSED`)
+**결과: 441 assertions, 실패 0.** (`ALL TESTS PASSED`)
 
 | 구간 | 검증 내용 |
 |---|---|
@@ -110,11 +110,12 @@ node tests/run-tests.mjs
 | 4. HTML 분석 | title/description/canonical/lang, H1·H2·질문 비율, script/style 제외 단어수, @graph, 깨진 JSON, 필수 필드 누락, hreflang·inLanguage, 요약 문단 선택, noindex |
 | 5. llms.txt | 만점 구조, 없는 파일, H1 누락, 설명 없는 링크, BOM, Optional 섹션 |
 | 6. 점수 | 샘플 100/54/29/89, 미검사 재정규화(60점 만점→100), 빈 입력 null, **90점+Fail → B 제한**, 액션 정렬·상한, 등급 경계 10종, 60회 랜덤 조합 0~100 |
-| 6c. Unknown | HTML만 + 확인 불가 2개 → 확정 60, 범위 60~100, 확인 불가 검사 11개(0점·액션 제외), 부분 확인 불가 35~65, A→B 제한, en/ko 범위 문구·수동 확인 박스·텍스트 리포트, 확인 불가만 있는 입력은 점수 null |
+| 6c. Unknown | HTML만 + 확인 불가 2개 → 확정 60, 범위 60~100, **확인 항목 기준 캡션 60 / 60·35 / 70·aria 라벨**, 확인 불가 검사 11개(0점·액션 제외), 부분 확인 불가 35~65, A→B 제한, en/ko 범위·캡션 문구·수동 확인 박스·텍스트 리포트, 확인 불가만 있는 입력은 점수 null |
 | 7. 체크리스트 | 항목별 배점 합 30/10/30/30, 전부/전무/일부 |
 | 8. 생성기 | llms.txt **재파싱 10/10**, 대괄호 이스케이프, 7개 스키마 유형 필수 필드, 가격 문자열, 한국어 fallback 질문 |
 | 9. 보안 | 악성 HTML/llms.txt 투입 시 `<script>`·`<img onerror>`·`<svg onload>`·`javascript:` 미실행, 속성 따옴표 이스케이프, 마크다운 링크 탈출 차단 |
-| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·확인 불가 11개·수동 확인 박스, Clear 시 체크박스 해제, Gumroad CTA 연결(URL·UTM·새 탭·pending 해제), 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
+| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·게이지 캡션 60 / 60·확인 불가 11개·수동 확인 박스, Clear 시 체크박스 해제, Gumroad CTA 연결(URL·UTM·새 탭·pending 해제), 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
+| 10b. Gumroad 문구 | 배포 페이지에 `3 business days`·`영업일 3일` 잔존 없음, en/ko 납기 문구 48시간, 즉시 제공 블록(인테이크 안내·템플릿 ZIP), 14일 수정 라운드, 렌더된 Fix Pack 카드의 두 시점 소제목·48시간 표기·`Right now, in the ZIP` |
 | 11. 자기 진단 | 배포 페이지 100점, H1 1개, 질문형 H2, 메타 설명 길이, hreflang, FAQPage |
 | 11b–12. URL | URL 정규화, **fetch 스텁으로 성공 경로(93점, 404는 확인된 파일 없음)·CORS 실패 경로·잘못된 URL** 검증, 실패 시 리포트를 만들지 않고 붙여넣기로 전환, **robots.txt만 CORS 차단 시 70점·범위 70~100·확인 불가 6개** |
 
@@ -162,12 +163,16 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 >
 > You already ran the free checker. This pack is the human version: I read your site, your competitors and the questions your buyers ask AI, then hand you the files that make you quotable.
 >
-> **What you get (delivered within 3 business days)**
+> **What you get right now, in the ZIP**
+> - Intake guide (PDF, EN + KO): the 10-minute pass, the 48-hour timeline and the limits in plain words
+> - `llms.txt` templates in English and Korean, the `robots.txt` AI-crawler block, six JSON-LD templates and the `hreflang` snippet
+>
+> **What arrives by email within 48 hours**
 > - Custom `llms.txt` written from your real pages, in English **and** Korean
 > - JSON-LD bundle: Organization / LocalBusiness or Product / FAQPage / HowTo, with `hreflang` and `inLanguage` set
 > - Competitor prompt audit: 20 buying questions, who gets cited today, and why
 > - 30-day fix plan ordered by impact, with copy-paste snippets
-> - One follow-up round within 14 days
+> - One revision round within 14 days
 >
 > **Who it is for:** bilingual English/Korean businesses — 한인 병원·로펌·식당, 한국 SaaS·커머스 — that need to show up in both ChatGPT answers and Naver.
 >
@@ -179,7 +184,11 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 >
 > 무료 진단기로 점수는 확인하셨습니다. 이 팩은 그 점수를 실제 파일로 바꿔 드리는 사람 감사입니다.
 >
-> **영업일 3일 내 받는 것**
+> **결제하면 바로 받는 것 (ZIP)**
+> - 인테이크 안내 PDF (영·한): 10분 준비 요령, 48시간 일정, 한계를 쉬운 말로
+> - `llms.txt` 영·한 템플릿, `robots.txt` AI 크롤러 블록, JSON-LD 6종 템플릿, `hreflang` 스니펫
+>
+> **48시간 안에 이메일로 받는 것**
 > - 실제 페이지를 기반으로 쓴 맞춤 `llms.txt` (영문·국문)
 > - JSON-LD 묶음: Organization / LocalBusiness·Product / FAQPage / HowTo + `hreflang`·`inLanguage`
 > - 경쟁 프롬프트 감사: 구매 질문 20개, 지금 누가 인용되는지, 왜인지
@@ -192,10 +201,11 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 
 ### 구매 후 안내 (Gumroad Content 탭에 붙일 문구)
 
-> 1) 결제 영수증 메일에 회신으로 **사이트 URL**을 보내 주세요.
-> 2) 함께 알려 주세요: ① 주력 고객 언어(영/한) ② 고객이 가장 많이 묻는 질문 3개 ③ 목표 지역(예: LA 코리아타운, 서울).
-> 3) 영업일 3일 내 `llms.txt`, `schema.jsonld`, `fix-plan.md`, `prompt-audit.md` 4개 파일로 보내 드립니다.
-> 4) 14일 안에 한 번, 수정 요청을 반영해 다시 보내 드립니다.
+> 1) 결제하면 바로 템플릿 ZIP과 인테이크 안내 PDF를 받습니다.
+> 2) 결제 영수증 메일에 회신으로 **사이트 URL**을 보내 주세요.
+> 3) 함께 알려 주세요: ① 주력 고객 언어(영/한) ② 고객이 가장 많이 묻는 질문 3개 ③ 목표 지역(예: LA 코리아타운, 서울).
+> 4) 회신 후 48시간 안에 `llms.txt`, `schema.jsonld`, `fix-plan.md`, `prompt-audit.md` 4개 파일로 보내 드립니다.
+> 5) 14일 안에 한 번, 수정 요청을 반영해 다시 보내 드립니다.
 
 ### 수수료 (2026-12 확인)
 

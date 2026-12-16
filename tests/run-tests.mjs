@@ -419,6 +419,8 @@ eq(unknownHtmlOnly.hasUnknown, true, 'unknown flag reported');
 eq(unknownHtmlOnly.unknownMax, 40, 'unknown max = robots 30 + llms 10');
 eq(unknownHtmlOnly.range.low, 60, 'range low = confirmed score');
 eq(unknownHtmlOnly.range.high, 100, 'range high = confirmed + unknown points');
+eq(unknownHtmlOnly.verified, 60, 'verified points = 60 (schema 30 + content 30 checked)');
+eq(unknownHtmlOnly.earned, 60, 'earned points = 60 confirmed');
 eq(unknownHtmlOnly.unknown.join(','), 'crawler,llms', 'unknown categories listed');
 eq(unknownHtmlOnly.skipped.length, 0, 'unknown categories are not skipped');
 eq(unknownHtmlOnly.actions.length, 0, 'unknown checks produce no fix actions');
@@ -426,6 +428,7 @@ eq(unknownHtmlOnly.grade.key, 'c', 'confirmed 60 grades C');
 const unknownAt90 = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsUnknown: true });
 eq(unknownAt90.score, 90, 'perfect site with unknown llms.txt: confirmed 90');
 eq(unknownAt90.range.high, 100, 'unknown llms.txt could lift 90 to 100');
+eq(unknownAt90.verified, 90, 'verified points exclude the 10 unverified llms.txt points');
 eq(unknownAt90.grade.key, 'b', 'A is capped to B while checks are unverified');
 const unknownLlmsCat = unknownHtmlOnly.categories.find((c) => c.id === 'llms');
 eq(unknownLlmsCat.status, 'unknown', 'unknown category status');
@@ -447,9 +450,14 @@ eq(unknownPartial.range.low, 35, 'partial unknown range low');
 eq(unknownPartial.range.high, 65, 'partial unknown range high (+30 crawler)');
 eq(unknownPartial.unknown.join(','), 'crawler', 'only crawler is unknown');
 eq(unknownPartial.unknownMax, 30, 'only crawler contributes unknown points');
+eq(unknownPartial.verified, 70, 'verified points for the partial report = 70 (100 - 30 unknown)');
+ok(A.renderReport(unknownPartial).indexOf('35 / 70 checked pts (range 35–65)') !== -1, 'partial unknown shows earned out of checked points');
 
 const unknownEn = A.renderReport(unknownHtmlOnly);
 ok(unknownEn.indexOf('60 / 100 (possible range 60–100') !== -1, 'English range text rendered');
+ok(unknownEn.indexOf('60 / 60 checked pts (range 60–100)') !== -1, 'English verified-ratio caption rendered');
+ok(unknownEn.indexOf('class="gauge-sub"') !== -1, 'verified-ratio caption sits under the gauge');
+ok(unknownEn.indexOf('60 of 60 checked points earned') !== -1, 'gauge aria-label carries the verified ratio');
 ok(unknownEn.indexOf('What to check manually') !== -1, 'English manual-check box rendered');
 ok(unknownEn.indexOf('contain Unknown checks') !== -1, 'English coverage line names the Unknown categories');
 ok(unknownEn.indexOf('class="check unknown"') !== -1, 'unknown checks rendered with unknown class');
@@ -458,11 +466,13 @@ ok(unknownEn.indexOf('?/4') !== -1 && unknownEn.indexOf('?/10') !== -1, 'unknown
 A.setLang('ko');
 const unknownKo = A.renderReport(unknownHtmlOnly);
 ok(unknownKo.indexOf('60 / 100 (가능 범위 60~100점 · 확인 불가 항목 제외 시)') !== -1, 'Korean range text rendered');
+ok(unknownKo.indexOf('확인된 60점 중 60점 (가능 범위 60~100점)') !== -1, 'Korean verified-ratio caption rendered');
 ok(unknownKo.indexOf('직접 확인해야 할 항목') !== -1, 'Korean manual-check box rendered');
 ok(unknownKo.indexOf('검증하지 못한 “확인 불가” 항목이 있습니다') !== -1, 'Korean coverage line names the Unknown categories');
 ok(unknownKo.indexOf('확인 불가') !== -1, 'Korean unknown state label rendered');
 A.setLang('en');
 ok(A.reportToText(unknownHtmlOnly).indexOf('possible range 60–100') !== -1, 'plain-text report includes the range');
+ok(A.reportToText(unknownHtmlOnly).indexOf('60 / 60 checked pts (range 60–100)') !== -1, 'plain-text report includes the verified ratio');
 ok(A.reportToText(unknownHtmlOnly).indexOf('What to check manually') !== -1, 'plain-text report lists manual checks');
 eq(A.scoreReport({ robotsUnknown: true, llmsUnknown: true }).score, null, 'only-unknown input has no confirmed score');
 eq(A.scoreReport({ robotsUnknown: true, llmsUnknown: true }).grade.key, 'none', 'only-unknown input gets no grade');
@@ -689,6 +699,7 @@ udoc.querySelector('#llms-unknown').checked = true;
 click(udoc.querySelector('#paste-run'));
 eq(udoc.querySelector('.gauge-score').textContent.trim(), '60', 'HTML-only + unknown checkboxes: confirmed 60');
 ok(udoc.querySelector('.report-range') && udoc.querySelector('.report-range').textContent.indexOf('60–100') !== -1, 'range text shows 60–100');
+eq(udoc.querySelector('.gauge-sub').textContent.trim(), '60 / 60 checked pts (range 60–100)', 'gauge sub-label shows the verified ratio');
 eq(udoc.querySelectorAll('.check.unknown').length, 11, '11 checks marked unknown (6 crawler + 5 llms)');
 ok(udoc.querySelector('.unknown-box') && udoc.querySelector('.unknown-box').textContent.indexOf('What to check manually') !== -1, 'manual-check box rendered');
 eq(udoc.querySelector('#panel-paste').classList.contains('is-active'), true, 'stays on the paste pane after the unknown audit');
@@ -740,6 +751,27 @@ eq(externalEls.length, 0, 'no external scripts, styles, images or frames', exter
 eq([...udoc.querySelectorAll('script')].filter((s) => s.getAttribute('src')).length, 0, 'every script is inline');
 ok(html.indexOf('@import') === -1, 'no CSS @import');
 ok(html.length < 260000, 'page stays a single reasonably sized file:', html.length);
+
+/* =========================================================
+   10b. Gumroad copy parity (instant ZIP + 48-hour audit)
+   ========================================================= */
+section('10b. Gumroad copy parity — instant ZIP + 48-hour audit');
+ok(!/3 business days/i.test(html), 'no "3 business days" statement left in the shipped page');
+ok(html.indexOf('영업일 3일') === -1, 'no 영업일 3일 statement left in the shipped page');
+ok(/within 48 hours/i.test(A.I18N.en['fp.b5']), 'EN delivery bullet promises 48 hours');
+ok(A.I18N.ko['fp.b5'].indexOf('48시간') !== -1, 'KO delivery bullet promises 48시간');
+ok(/intake guide/i.test(A.I18N.en['fp.now.b1']) && /ZIP/i.test(A.I18N.en['fp.now.h']), 'EN instant block names the intake guide and the ZIP');
+ok(A.I18N.ko['fp.now.b1'].indexOf('인테이크 안내') !== -1 && A.I18N.ko['fp.now.h'].indexOf('ZIP') !== -1, 'KO instant block names the intake guide and the ZIP');
+ok(/instantly/i.test(A.I18N.en['fp.priceNote']), 'EN price note keeps the instant access promise');
+ok(A.I18N.ko['fp.priceNote'].indexOf('결제 직후') !== -1, 'KO price note keeps the instant access promise');
+ok(/within 48 hours/i.test(A.I18N.en['faq.a6']), 'EN FAQ repeats the 48-hour delivery');
+ok(A.I18N.ko['faq.a6'].indexOf('48시간') !== -1, 'KO FAQ repeats the 48시간 delivery');
+ok(/14 days/.test(A.I18N.en['fp.b5']) && /14일/.test(A.I18N.ko['fp.b5']), 'revision round keeps its 14-day window in both languages');
+eq(udoc.querySelectorAll('#fix-pack .fp-listhead').length, 2, 'Fix Pack card splits into two timing sub-heads');
+const fpEnText = udoc.querySelector('#fix-pack').textContent;
+ok(fpEnText.indexOf('48 hours') !== -1, 'rendered Fix Pack card shows 48 hours');
+ok(fpEnText.indexOf('Right now, in the ZIP') !== -1, 'rendered Fix Pack card shows the instant block');
+ok(fpEnText.indexOf('3 business days') === -1, 'rendered Fix Pack card no longer says 3 business days');
 
 /* =========================================================
    11. Self-audit
@@ -803,6 +835,7 @@ await new Promise((r) => setTimeout(r, 120));
 eq(dOk.querySelector('#results').hidden, false, 'a fetchable URL produces a report');
 eq(dOk.querySelector('.gauge-score').textContent.trim(), '93', 'URL report scores 93 (404 robots.txt costs 7)');
 eq(dOk.querySelector('.report-range'), null, 'a 404 robots.txt is confirmed missing, not unknown');
+eq(dOk.querySelector('.gauge-sub'), null, 'no verified-ratio caption when every file was checked');
 eq(dOk.querySelectorAll('.check.unknown').length, 0, 'no unknown checks when the server answered');
 ok(dOk.querySelector('.report-meta').textContent.indexOf('northwind.example.com') !== -1, 'report names the audited URL');
 eq(dOk.querySelector('#url-fallback').hidden, true, 'no fallback box on success');
@@ -838,6 +871,7 @@ await new Promise((r) => setTimeout(r, 120));
 eq(dCorsFile.querySelector('#results').hidden, false, 'URL report still renders when a root file is blocked by CORS');
 eq(dCorsFile.querySelector('.gauge-score').textContent.trim(), '70', 'blocked robots.txt: confirmed 70 (schema 30 + content 30 + llms 10)');
 ok(dCorsFile.querySelector('.report-range') && dCorsFile.querySelector('.report-range').textContent.indexOf('70–100') !== -1, 'blocked robots.txt shows a possible range 70–100');
+eq(dCorsFile.querySelector('.gauge-sub').textContent.trim(), '70 / 70 checked pts (range 70–100)', 'blocked robots.txt: gauge sub-label shows 70 of 70 checked points');
 eq(dCorsFile.querySelectorAll('.check.unknown').length, 6, 'six crawler checks marked unknown after the CORS failure');
 ok(dCorsFile.querySelector('.cat .cat-pts').textContent.indexOf('Unknown') !== -1, 'crawler category header shows Unknown');
 

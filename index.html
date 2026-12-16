@@ -234,6 +234,7 @@
   .results{margin-top:26px; scroll-margin-top:80px}
   .report{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)}
   .report-head{display:flex; gap:26px; align-items:center; flex-wrap:wrap; padding-bottom:22px; border-bottom:1px solid var(--line-soft)}
+  .gauge-col{display:flex; flex-direction:column; align-items:center; gap:8px; flex:none; width:176px}
   .gauge-wrap{position:relative; width:132px; height:132px; flex:none}
   .gauge-wrap svg{transform:rotate(-90deg); width:132px; height:132px}
   .gauge-track{fill:none; stroke:var(--panel-3); stroke-width:10}
@@ -241,6 +242,7 @@
   .gauge-label{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0}
   .gauge-score{font-size:2rem; font-weight:700; letter-spacing:-.03em; line-height:1}
   .gauge-max{font-size:.7rem; color:var(--muted-2)}
+  .gauge-sub{margin:0; font-size:.74rem; line-height:1.35; font-weight:650; color:var(--muted); text-align:center; font-variant-numeric:tabular-nums}
   .report-headline{flex:1 1 300px; min-width:240px}
   .eyebrow{font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-2); margin:0 0 6px; font-weight:700}
   .report-grade{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 6px}
@@ -306,6 +308,7 @@
   .cta h2{margin:0 0 8px}
   .cta .price{font-size:2rem; font-weight:700; letter-spacing:-.03em; margin:0 0 4px}
   .cta .price small{font-size:.8rem; color:var(--muted); font-weight:500; display:block; margin-top:4px; letter-spacing:0}
+  .cta .fp-listhead{margin:12px 0 0; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); font-weight:700}
   .cta ul{display:grid; gap:7px; margin:0 0 4px; font-size:.86rem; color:var(--muted)}
   .cta li{display:flex; gap:8px; align-items:flex-start}
   .cta li::before{content:"✓"; color:var(--accent); font-weight:700; font-size:.8rem; margin-top:2px}
@@ -527,18 +530,24 @@
           <p class="eyebrow" data-i18n="fp.eyebrow">One-time, no subscription</p>
           <h2 data-i18n="fp.h2">The $29 AEO Fix Pack</h2>
           <p data-i18n="fp.lede">A human audit that turns this score into shipped files: a custom llms.txt, a complete JSON-LD bundle, and a prioritized plan — built for bilingual English/Korean businesses that answer customers in both languages.</p>
+          <p class="fp-listhead" data-i18n="fp.now.h">Right now, in the ZIP — the moment you pay</p>
+          <ul>
+            <li data-i18n="fp.now.b1">Intake guide (PDF, EN + KO): the 10-minute pass, the 48-hour timeline and the limits in plain words</li>
+            <li data-i18n="fp.now.b2">llms.txt templates in English and Korean, the robots.txt AI-crawler block, six JSON-LD templates and the hreflang snippet</li>
+          </ul>
+          <p class="fp-listhead" data-i18n="fp.later.h">Within 48 hours, by email</p>
           <ul>
             <li data-i18n="fp.b1">Full competitor prompt audit: the 20 buying questions your customers ask AI, and who gets cited today</li>
             <li data-i18n="fp.b2">Custom llms.txt written from your real pages, in English and Korean</li>
             <li data-i18n="fp.b3">JSON-LD bundle: Organization, LocalBusiness or Product, FAQPage, HowTo, with hreflang and inLanguage set</li>
             <li data-i18n="fp.b4">30-day fix plan ordered by impact, with copy-paste snippets</li>
-            <li data-i18n="fp.b5">Delivered within 3 business days, one follow-up round included</li>
+            <li data-i18n="fp.b5">The four custom files arrive by email within 48 hours of your reply; one revision round within 14 days is included</li>
           </ul>
         </div>
         <div>
-          <p class="price">$29 <small data-i18n="fp.priceNote">one-time · instant access after checkout</small></p>
+          <p class="price">$29 <small data-i18n="fp.priceNote">one-time · templates and intake guide instantly after checkout</small></p>
           <a class="btn btn-primary" id="gumroad-cta" href="#gumroad-placeholder" data-i18n="fp.cta">Get the Fix Pack — $29</a>
-          <p class="muted-small" id="gumroad-note" data-i18n="fp.note">Checkout runs on Gumroad. If the button says “not connected”, the product is not published yet.</p>
+          <p class="muted-small" id="gumroad-note" data-i18n="fp.note">Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.</p>
           <span id="gumroad-placeholder" class="hidden" aria-hidden="true"></span>
         </div>
       </div>
@@ -686,10 +695,14 @@
       'fp.b2': 'Optional custom llms.txt written from your real pages, in English and Korean',
       'fp.b3': 'JSON-LD bundle: Organization, LocalBusiness or Product, FAQPage, HowTo — with hreflang and inLanguage set',
       'fp.b4': '30-day fix plan ordered by impact, with copy-paste snippets',
-      'fp.b5': 'Delivered within 3 business days, one follow-up round included',
-      'fp.priceNote': 'one-time · instant access after checkout',
+      'fp.b5': 'The four custom files arrive by email within 48 hours of your reply; one revision round within 14 days is included',
+      'fp.now.h': 'Right now, in the ZIP — the moment you pay',
+      'fp.now.b1': 'Intake guide (PDF, EN + KO): the 10-minute pass, the 48-hour timeline and the limits in plain words',
+      'fp.now.b2': 'llms.txt templates in English and Korean, the robots.txt AI-crawler block, six JSON-LD templates and the hreflang snippet',
+      'fp.later.h': 'Within 48 hours, by email',
+      'fp.priceNote': 'one-time · templates and intake guide instantly after checkout',
       'fp.cta': 'Get the Fix Pack — $29',
-      'fp.note': 'Checkout runs on Gumroad, with instant access to the intake form after payment.',
+      'fp.note': 'Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.',
       'fp.pending': 'The Gumroad link is not connected in this build, so checkout is closed. Everything else on this page works.',
       'gen.faq.q1': 'How much does it cost?',
       'gen.faq.q2': 'Where are you located?',
@@ -706,7 +719,7 @@
       'faq.q5': 'I run a small Korean business. Do I need llms.txt?',
       'faq.a5': 'It is optional, and no AI company has promised to read it — Google has said it is not required for Google AI search, which is why it carries only 10 of 100 points here. It is also cheap: one file at the site root listing your key pages with one-line descriptions. For Korean customers, the larger wins are usually allowing Naver Yeti and Kakao crawlers, adding LocalBusiness JSON-LD with a Korean address, and writing one direct answer paragraph per service page.',
       'faq.q6': 'What exactly do I get for $29?',
-      'faq.a6': 'A human audit delivered as files: a custom llms.txt in both languages, a JSON-LD bundle for your page types, a competitor prompt audit covering 20 buying questions, and a 30-day fix plan with snippets. One follow-up round is included within 14 days.',
+      'faq.a6': 'Two things arrive at two different times. Instantly after checkout you get the templates ZIP: an intake guide (PDF, EN + KO), llms.txt templates in both languages, the robots.txt AI-crawler block, six JSON-LD templates and the hreflang snippet. Within 48 hours of your reply with your site URL, four custom files arrive by email: a custom llms.txt in both languages, a JSON-LD bundle for your page types, a competitor prompt audit covering 20 buying questions, and a 30-day fix plan with snippets. One revision round within 14 days is included.',
 
       'limits.h2': 'What this tool can and cannot see',
       'limits.p1': 'The score is computed from files you give it. It is a readiness check, not a ranking tracker: no tool can promise a citation in ChatGPT or Perplexity, because those answers depend on the model, the prompt and the sources it picks at that moment.',
@@ -742,6 +755,8 @@
       'rep.coverage.partial': 'Scored on {n} of 4 categories — {list} not checked.',
       'rep.coverage.unknown': 'All four categories included — {list} contain Unknown checks that could not be verified.',
       'rep.range': '{lo} / 100 (possible range {lo}–{hi} · with unverified items excluded)',
+      'rep.verified': '{earned} / {verified} checked pts (range {lo}–{hi})',
+      'rep.verified.aria': 'AEO readiness score: {score} out of 100 — {earned} of {verified} checked points earned, possible range {lo}–{hi}',
       'rep.range.note': 'Items marked “Unknown” could not be verified (blocked by CORS or not provided), so they earn 0 points in the confirmed score and up to their full points in the range. Check them manually to get one exact score.',
       'rep.unknown.h': 'What to check manually',
       'rep.unknown.crawler': 'Open /robots.txt at your site root and confirm GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Naver Yeti, kakaotalk-scrap and Daumoa are not blocked.',
@@ -1006,10 +1021,14 @@
       'fp.b2': '맞춤 llms.txt (선택 사항, 실제 페이지 기반 · 영문·국문)',
       'fp.b3': 'JSON-LD 묶음: Organization, LocalBusiness/Product, FAQPage, HowTo + hreflang·inLanguage 설정',
       'fp.b4': '효과 순서로 정리한 30일 수정 계획과 복사해 쓰는 코드 조각',
-      'fp.b5': '영업일 3일 내 전달, 1회 수정 라운드 포함',
-      'fp.priceNote': '1회 결제 · 결제 후 바로 이용',
+      'fp.b5': '회신하시면 48시간 안에 맞춤 파일 4종을 이메일로 보내 드리고, 14일 안에 1회 수정 라운드가 포함됩니다',
+      'fp.now.h': '결제하면 바로 받는 것 (ZIP)',
+      'fp.now.b1': '인테이크 안내 PDF (영·한): 10분 준비 요령, 48시간 일정, 한계를 쉬운 말로',
+      'fp.now.b2': 'llms.txt 영·한 템플릿, robots.txt AI 크롤러 블록, JSON-LD 6종 템플릿, hreflang 스니펫',
+      'fp.later.h': '48시간 안에 이메일로 받는 것',
+      'fp.priceNote': '1회 결제 · 템플릿과 안내서는 결제 직후 바로',
       'fp.cta': 'Fix Pack 받기 — $29',
-      'fp.note': '결제는 Gumroad에서 진행되며, 결제 후 바로 안내 양식을 받으실 수 있습니다.',
+      'fp.note': '결제는 Gumroad에서 진행됩니다 — 결제하는 순간 템플릿 ZIP과 인테이크 안내서가 열립니다.',
       'fp.pending': '이 빌드에는 Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다. 페이지의 다른 기능은 모두 정상 동작합니다.',
       'gen.faq.q1': '비용은 얼마인가요?',
       'gen.faq.q2': '어디에 있나요?',
@@ -1026,7 +1045,7 @@
       'faq.q5': '한국에서 작은 사업체를 하는데 llms.txt가 필요한가요?',
       'faq.a5': '선택 사항이고, 아직 어떤 AI 기업도 llms.txt를 반드시 읽는다고 약속하지 않았습니다. 구글도 Google AI 검색에 필요하지 않다고 밝혔기 때문에 이 검사기에서도 100점 중 10점만 반영합니다. 대신 비용은 거의 없습니다. 사이트 루트에 핵심 페이지와 한 줄 설명을 담은 파일 하나면 됩니다. 한국 고객에게는 보통 네이버 Yeti·카카오 크롤러 허용, 한국 주소가 들어간 LocalBusiness JSON-LD, 서비스 페이지마다 직접 답변 문단 하나를 넣는 것이 더 큰 효과를 냅니다.',
       'faq.q6': '$29에 정확히 무엇을 받나요?',
-      'faq.a6': '사람이 직접 감사한 결과를 파일로 받습니다. 영문·국문 맞춤 llms.txt, 페이지 유형에 맞춘 JSON-LD 묶음, 구매 질문 20개를 다룬 경쟁 프롬프트 감사, 코드 조각이 포함된 30일 수정 계획입니다. 14일 안에 1회 수정 라운드가 포함됩니다.',
+      'faq.a6': '시점이 두 가지입니다. 결제 직후 템플릿 ZIP을 바로 받습니다: 인테이크 안내 PDF(영·한), llms.txt 영·한 템플릿, robots.txt AI 크롤러 블록, JSON-LD 6종 템플릿, hreflang 스니펫. 사이트 주소를 회신하시면 48시간 안에 맞춤 파일 4종이 이메일로 도착합니다: 실제 페이지를 근거로 쓴 llms.txt(영·한), 페이지 유형에 맞춘 JSON-LD 묶음, 구매 질문 20개를 다룬 경쟁 프롬프트 감사, 코드 조각이 포함된 30일 수정 계획입니다. 14일 안에 1회 수정 라운드가 포함됩니다.',
 
       'limits.h2': '이 도구가 볼 수 있는 것과 없는 것',
       'limits.p1': '점수는 제공된 파일로 계산됩니다. 순위 추적기가 아니라 준비도 검사입니다. 어떤 도구도 ChatGPT나 Perplexity의 인용을 보장할 수 없습니다. 답은 모델·프롬프트·그 순간 고른 출처에 따라 달라집니다.',
@@ -1062,6 +1081,8 @@
       'rep.coverage.partial': '4개 항목 중 {n}개로 채점했습니다 — {list} 미확인.',
       'rep.coverage.unknown': '4개 항목을 모두 포함했습니다 — {list}에 검증하지 못한 “확인 불가” 항목이 있습니다.',
       'rep.range': '{lo} / 100 (가능 범위 {lo}~{hi}점 · 확인 불가 항목 제외 시)',
+      'rep.verified': '확인된 {verified}점 중 {earned}점 (가능 범위 {lo}~{hi}점)',
+      'rep.verified.aria': 'AEO 준비도 점수: 100점 만점에 {score}점 — 확인된 {verified}점 중 {earned}점, 가능 범위 {lo}~{hi}점',
       'rep.range.note': '“확인 불가” 항목은 검증하지 못해(교차 출처 차단 또는 미제공) 확정 점수에서는 0점, 가능 범위에서는 최대 점수로 계산했습니다. 직접 확인하면 하나의 정확한 점수가 됩니다.',
       'rep.unknown.h': '직접 확인해야 할 항목',
       'rep.unknown.crawler': '사이트 루트의 /robots.txt를 열어 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended와 네이버 Yeti, kakaotalk-scrap, Daumoa가 차단되어 있지 않은지 확인하세요.',
@@ -2171,6 +2192,7 @@
       score: score,
       grade: grade,
       earned: earned,
+      verified: verifiedMax,
       available: available,
       unknownMax: unknownMax,
       hasUnknown: hasUnknown,
@@ -2401,11 +2423,22 @@
 
     let html = '<div class="report">';
 
+    const verifiedCaption = (report.hasUnknown && report.range && report.range.low != null && report.verified != null)
+      ? t('rep.verified', { earned: report.earned, verified: report.verified, lo: report.range.low, hi: report.range.high })
+      : '';
+    const gaugeAria = verifiedCaption
+      ? t('rep.verified.aria', { score: scoreText, earned: report.earned, verified: report.verified, lo: report.range.low, hi: report.range.high })
+      : t('rep.eyebrow') + ': ' + scoreText;
+
     html += '<div class="report-head">';
-    html += '<div class="gauge-wrap"><svg viewBox="0 0 132 132" role="img" aria-label="' + escapeHtml(t('rep.eyebrow') + ': ' + scoreText) + '">';
+    html += '<div class="gauge-col"><div class="gauge-wrap"><svg viewBox="0 0 132 132" role="img" aria-label="' + escapeHtml(gaugeAria) + '">';
     html += '<circle class="gauge-track" cx="66" cy="66" r="54"></circle>';
     html += '<circle class="gauge-value" cx="66" cy="66" r="54" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + dash.toFixed(2) + '"></circle>';
     html += '</svg><div class="gauge-label"><span class="gauge-score">' + escapeHtml(scoreText) + '</span><span class="gauge-max">' + escapeHtml(t('rep.of')) + '</span></div></div>';
+    if (verifiedCaption) {
+      html += '<p class="gauge-sub">' + escapeHtml(verifiedCaption) + '</p>';
+    }
+    html += '</div>';
 
     html += '<div class="report-headline">';
     html += '<p class="eyebrow">' + escapeHtml(t('rep.eyebrow')) + '</p>';
@@ -2536,6 +2569,9 @@
     lines.push(t('grade.' + report.grade.key));
     if (report.hasUnknown && report.range && report.range.low != null) {
       lines.push(t('rep.range', { lo: report.range.low, hi: report.range.high }));
+      if (report.verified != null) {
+        lines.push(t('rep.verified', { earned: report.earned, verified: report.verified, lo: report.range.low, hi: report.range.high }));
+      }
     }
     lines.push('');
     for (const cat of report.categories) {
