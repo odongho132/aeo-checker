@@ -1298,6 +1298,18 @@ ok(!!faqUpload && /never leave your browser/i.test(faqUpload.acceptedAnswer.text
   ok(!!tags[0] && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tags[0].getAttribute('data-website-id') || ''), name + ' Umami website id format');
 });
 
+// 15b2. both guides carry the same footer privacy notice as index.html, in their own language
+const guideEnPrivacy = guideEnDoc.querySelector('footer .footer-privacy');
+const guideKoPrivacy = guideDoc.querySelector('footer .footer-privacy');
+ok(!!guideEnPrivacy, 'guide-en has a footer privacy notice');
+ok(!!guideKoPrivacy, 'guide-ko has a footer privacy notice');
+eq(normText(guideEnPrivacy && guideEnPrivacy.textContent), A.I18N.en['foot.privacy'], 'guide-en footer privacy wording matches index.html EN');
+eq(normText(guideKoPrivacy && guideKoPrivacy.textContent), A.I18N.ko['foot.privacy'], 'guide-ko footer privacy wording matches index.html KO');
+ok(/never uploaded/i.test(guideEnPrivacy ? guideEnPrivacy.textContent : '') && /cookieless analytics/i.test(guideEnPrivacy ? guideEnPrivacy.textContent : ''), 'guide-en footer notice says inputs are never uploaded and discloses cookieless counts');
+ok((guideKoPrivacy ? guideKoPrivacy.textContent : '').indexOf('업로드되지 않습니다') !== -1 && (guideKoPrivacy ? guideKoPrivacy.textContent : '').indexOf('쿠키 없는') !== -1, 'guide-ko footer notice says inputs are not uploaded and discloses cookieless counts');
+ok(!/Nothing is uploaded|nothing is uploaded, stored/i.test(guideEn), 'guide-en has no absolute no-upload wording that contradicts the analytics notice');
+ok(guide.indexOf('아무것도 업로드·저장·기록하지 않습니다') === -1, 'guide-ko has no absolute no-upload wording that contradicts the analytics notice');
+
 // 15c. runtime event hooks in index.html (stubbed window.umami)
 function analyticsDom(fetchImpl) {
   return new JSDOM(html, {
