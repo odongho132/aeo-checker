@@ -1,0 +1,17 @@
+# AEO Readiness Checker
+
+> Free bilingual (English/Korean) tool that scores a website 0-100 for AI answer engines — AI crawler access, llms.txt, JSON-LD schema and answer-first content — and generates the fixes.
+
+AEO Readiness Checker runs entirely in the visitor's browser: it parses robots.txt rules, the llms.txt structure, JSON-LD blocks and page structure, then returns a weighted score with a prioritized fix list and copy-ready llms.txt and schema templates. No account, no backend, no upload.
+
+## Key pages
+
+- [Free AEO checker](https://odongho132.github.io/aeo-checker/): Run a 0-100 AI search readiness audit on a URL, pasted HTML or a checklist.
+- [What the score measures](https://odongho132.github.io/aeo-checker/#how-it-works): The 24 checks across crawler access, llms.txt, structured data and answer-first content.
+- [AEO Fix Pack ($29)](https://odongho132.github.io/aeo-checker/#fix-pack): Human audit with a bilingual llms.txt, JSON-LD bundle and a 30-day fix plan.
+- [Limits](https://odongho132.github.io/aeo-checker/#limits): What a static readiness checker can and cannot verify.
+
+## Optional
+
+- [robots.txt](https://odongho132.github.io/aeo-checker/robots.txt): AI crawler rules for this site.
+- [한국어 버전](https://odongho132.github.io/aeo-checker/?lang=ko): 한국어 진단기.

@@ -1,0 +1,29 @@
+# AEO Readiness Checker — https://odongho132.github.io/aeo-checker/
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://odongho132.github.io/aeo-checker/sitemap.xml

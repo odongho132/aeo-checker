@@ -1,0 +1,3222 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AEO Readiness Checker — Free AI Search Audit</title>
+<meta name="description" content="Free AEO readiness checker: score your site 0–100 for AI crawlers, llms.txt, JSON-LD schema and answer-first content — plus prioritized fixes." />
+<link rel="canonical" href="https://odongho132.github.io/aeo-checker/" />
+<link rel="alternate" hreflang="en" href="https://odongho132.github.io/aeo-checker/" />
+<link rel="alternate" hreflang="ko" href="https://odongho132.github.io/aeo-checker/?lang=ko" />
+<link rel="alternate" hreflang="x-default" href="https://odongho132.github.io/aeo-checker/" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#0a0d13" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="AEO Checker" />
+<meta property="og:title" content="AEO Readiness Checker — Free AI Search Audit" />
+<meta property="og:description" content="Score your site 0–100 for AI answer engines: AI crawler access, llms.txt, JSON-LD schema and answer-first structure. Free, in your browser." />
+<meta property="og:url" content="https://odongho132.github.io/aeo-checker/" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AEO Readiness Checker — Free AI Search Audit" />
+<meta name="twitter:description" content="Is your site ready for ChatGPT, Perplexity, Claude and Gemini answers? Get a 0–100 AEO score and the exact fixes." />
+<meta property="og:image" content="https://odongho132.github.io/aeo-checker/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AEO Readiness Checker — score any site 0–100 for AI search" />
+<meta name="twitter:image" content="https://odongho132.github.io/aeo-checker/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d13'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%235eead4' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%235eead4'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://odongho132.github.io/aeo-checker/#website",
+      "name": "AEO Readiness Checker",
+      "url": "https://odongho132.github.io/aeo-checker/",
+      "description": "Free bilingual (English/Korean) checker that scores a website 0-100 for AI answer engines and generates llms.txt and JSON-LD fixes.",
+      "inLanguage": ["en", "ko"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://odongho132.github.io/aeo-checker/#app",
+      "name": "AEO Readiness Checker",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any modern web browser",
+      "url": "https://odongho132.github.io/aeo-checker/",
+      "description": "Audits robots.txt AI crawler rules, llms.txt structure, JSON-LD schema and answer-first page structure, then returns a 0-100 AEO readiness score with prioritized fixes.",
+      "inLanguage": ["en", "ko"],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "featureList": [
+        "AI crawler access audit for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended",
+        "Korean search crawler check for Naver Yeti and Kakao",
+        "llms.txt structure audit and generator",
+        "JSON-LD schema audit and templates",
+        "Answer-first content and hreflang language signal checks"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://odongho132.github.io/aeo-checker/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the AEO Readiness Checker score my site?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, checks 24 signals in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, llms.txt 20, structured data 25 and answer-first content 25."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does AEO replace SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Answer engines still discover pages through normal search indexes. AEO adds the signals that decide whether an AI system can crawl, parse and quote your page: crawler permissions, llms.txt, structured data and short direct answers."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does a URL check sometimes fail?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Browsers block cross-origin reads, so a page without CORS headers cannot be fetched from this site. The checker says so instead of routing your URL through a third-party proxy, and offers a one-click switch to pasting the HTML, robots.txt and llms.txt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is my data uploaded anywhere?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The audit runs entirely in your browser. Pasted code stays in the page, and a URL check is a direct request from your browser to that site. There is no account, no server and no storage."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --bg:#090c12; --bg-soft:#0d1219; --panel:#111826; --panel-2:#151e2e; --panel-3:#1a2436;
+    --line:#222c3d; --line-soft:#1b2433; --text:#e9eef7; --muted:#93a1b8; --muted-2:#6f7d94;
+    --accent:#5eead4; --accent-2:#7aa2ff; --accent-ink:#04201c;
+    --good:#34d399; --good-bg:rgba(52,211,153,.12); --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12);
+    --bad:#f87171; --bad-bg:rgba(248,113,113,.12); --skip:#8b98ad; --skip-bg:rgba(139,152,173,.12);
+    --radius:16px; --radius-sm:10px; --shadow:0 18px 40px -24px rgba(0,0,0,.7);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f5f7fb; --bg-soft:#eef2f8; --panel:#ffffff; --panel-2:#f6f8fc; --panel-3:#eef2f8;
+    --line:#dde4ee; --line-soft:#e7ecf4; --text:#101725; --muted:#55637a; --muted-2:#7a879b;
+    --accent:#0f9c86; --accent-2:#3558d4; --accent-ink:#ffffff;
+    --good:#0f9d63; --good-bg:rgba(15,157,99,.1); --warn:#b06a00; --warn-bg:rgba(176,106,0,.12);
+    --bad:#c9403a; --bad-bg:rgba(201,64,58,.1); --skip:#5f6b7f; --skip-bg:rgba(95,107,127,.1);
+    --shadow:0 18px 40px -28px rgba(16,23,37,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+    font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 50% -240px, rgba(94,234,212,.14), transparent 70%);
+  }
+  html[data-theme="light"] body{ background-image:radial-gradient(900px 520px at 50% -260px, rgba(15,156,134,.12), transparent 70%); }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  p{margin:0 0 1em}
+  h1,h2,h3,h4{margin:0 0 .5em; line-height:1.2; letter-spacing:-.02em; font-weight:650}
+  h1{font-size:clamp(2rem,4.4vw,3.4rem)}
+  h2{font-size:clamp(1.4rem,2.4vw,1.95rem)}
+  h3{font-size:1.06rem}
+  ul{margin:0; padding:0; list-style:none}
+  .wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 20px}
+  .skip-link{position:absolute; left:-999px; top:0; background:var(--accent); color:var(--accent-ink); padding:10px 16px; z-index:99; border-radius:0 0 8px 0}
+  .skip-link:focus{left:0}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+  /* ---------- header ---------- */
+  .site-header{position:sticky; top:0; z-index:30; background:var(--bg); backdrop-filter:blur(14px); background:color-mix(in srgb, var(--bg) 82%, transparent); border-bottom:1px solid var(--line-soft)}
+  .header-inner{display:flex; align-items:center; gap:18px; min-height:64px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--text); text-decoration:none}
+  .brand:hover{text-decoration:none}
+  .brand-mark{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:linear-gradient(145deg, var(--accent), var(--accent-2)); color:#04120f; font-size:18px; font-weight:700}
+  .brand-text{display:flex; flex-direction:column; line-height:1.15}
+  .brand-text strong{font-size:.98rem; letter-spacing:-.01em}
+  .brand-sub{font-size:.72rem; color:var(--muted-2); letter-spacing:.02em}
+  .site-nav{display:flex; gap:20px; margin-left:auto; font-size:.9rem}
+  .site-nav a{color:var(--muted)}
+  .site-nav a:hover{color:var(--text); text-decoration:none}
+  .header-tools{display:flex; align-items:center; gap:8px}
+  .lang-switch{display:flex; padding:3px; gap:2px; border:1px solid var(--line); border-radius:999px; background:var(--panel-2)}
+  .lang-btn{border:0; background:transparent; color:var(--muted); font:inherit; font-size:.78rem; padding:4px 10px; border-radius:999px; cursor:pointer}
+  .lang-btn[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); font-weight:600}
+  .icon-btn{width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--muted); font-size:15px; cursor:pointer}
+  .icon-btn:hover{color:var(--text); border-color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 34px; text-align:center}
+  .badge{display:inline-flex; align-items:center; gap:8px; margin:0 auto 22px; padding:7px 14px; border:1px solid var(--line); border-radius:999px; background:var(--panel-2); color:var(--muted); font-size:.8rem}
+  .badge .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(94,234,212,.14)}
+  .hero h1{max-width:18ch; margin:0 auto 18px}
+  .lede{max-width:64ch; margin:0 auto 26px; color:var(--muted); font-size:1.06rem}
+  .hero-stats{display:flex; flex-wrap:wrap; justify-content:center; gap:10px 26px; color:var(--muted-2); font-size:.86rem}
+  .hero-stats li{display:flex; align-items:center; gap:7px}
+  .hero-stats li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--accent-2)}
+
+  /* ---------- audit panel ---------- */
+  .audit{padding:6px 0 30px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden}
+  .tabs{display:flex; gap:4px; padding:10px 10px 0; border-bottom:1px solid var(--line-soft); overflow-x:auto; scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{appearance:none; border:0; background:transparent; color:var(--muted); font:inherit; font-size:.9rem; padding:11px 14px; border-radius:10px 10px 0 0; cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent}
+  .tab:hover{color:var(--text); background:var(--panel-2)}
+  .tab.is-active{color:var(--text); background:var(--panel-2); border-bottom-color:var(--accent); font-weight:600}
+  .panel-body{padding:24px}
+  .pane{display:none}
+  .pane.is-active{display:block}
+  .field{margin-bottom:16px}
+  .field label{display:block; font-size:.86rem; font-weight:600; margin-bottom:6px}
+  .field .hint{font-size:.8rem; color:var(--muted-2); font-weight:400; margin-left:6px}
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+  .row > .grow{flex:1 1 280px}
+  input[type=url], input[type=text], textarea{
+    width:100%; font:inherit; color:var(--text); background:var(--bg-soft);
+    border:1px solid var(--line); border-radius:var(--radius-sm); padding:12px 14px;
+  }
+  input::placeholder, textarea::placeholder{color:var(--muted-2)}
+  textarea{font-family:var(--mono); font-size:.82rem; line-height:1.55; resize:vertical; min-height:120px}
+  input:focus, textarea:focus{border-color:var(--accent); outline:none; box-shadow:0 0 0 3px rgba(94,234,212,.14)}
+  .btn{appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-size:.92rem; font-weight:600; padding:12px 20px; border-radius:var(--radius-sm); border:1px solid transparent; cursor:pointer; text-decoration:none}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:linear-gradient(145deg,var(--accent),#4ad9c4); color:var(--accent-ink); box-shadow:0 10px 24px -14px rgba(94,234,212,.8)}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .btn-ghost{background:var(--panel-2); color:var(--text); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-small{padding:7px 12px; font-size:.8rem; border-radius:8px}
+  .btn[disabled]{opacity:.55; cursor:not-allowed}
+  .link-btn{background:none; border:0; color:var(--accent); font:inherit; font-size:.82rem; cursor:pointer; padding:0; text-decoration:underline; text-underline-offset:3px}
+  .micro{font-size:.8rem; color:var(--muted-2)}
+  .note{margin:14px 0 0; padding:12px 14px; border:1px solid var(--line); border-left:3px solid var(--accent-2); border-radius:8px; background:var(--panel-2); color:var(--muted); font-size:.83rem}
+  .note strong{color:var(--text)}
+  details.advanced{margin-top:14px; font-size:.83rem; color:var(--muted)}
+  details.advanced summary{cursor:pointer; color:var(--muted-2)}
+  details.advanced input{margin-top:8px}
+  .samples{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+  .sample{text-align:left; background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:16px; cursor:pointer; color:var(--text); font:inherit}
+  .sample:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .sample .s-flag{font-size:.7rem; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); font-weight:700}
+  .sample h3{margin:6px 0 4px; font-size:.98rem}
+  .sample p{margin:0; font-size:.82rem; color:var(--muted)}
+  .checklist{display:grid; gap:8px; margin:4px 0 18px}
+  .checklist li{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line-soft); border-radius:9px; background:var(--panel-2); font-size:.87rem}
+  .checklist input{margin:3px 0 0; accent-color:var(--accent); width:16px; height:16px; flex:none}
+  .checklist label{cursor:pointer}
+  .progress{min-height:22px; margin:14px 2px 0; font-size:.85rem; color:var(--muted)}
+  .progress.error{color:var(--bad)}
+  .progress.ok{color:var(--good)}
+
+  /* ---------- results ---------- */
+  .results{margin-top:26px; scroll-margin-top:80px}
+  .report{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow)}
+  .report-head{display:flex; gap:26px; align-items:center; flex-wrap:wrap; padding-bottom:22px; border-bottom:1px solid var(--line-soft)}
+  .gauge-wrap{position:relative; width:132px; height:132px; flex:none}
+  .gauge-wrap svg{transform:rotate(-90deg); width:132px; height:132px}
+  .gauge-track{fill:none; stroke:var(--panel-3); stroke-width:10}
+  .gauge-value{fill:none; stroke:var(--accent); stroke-width:10; stroke-linecap:round; transition:stroke-dashoffset .7s ease, stroke .3s}
+  .gauge-label{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0}
+  .gauge-score{font-size:2rem; font-weight:700; letter-spacing:-.03em; line-height:1}
+  .gauge-max{font-size:.7rem; color:var(--muted-2)}
+  .report-headline{flex:1 1 300px; min-width:240px}
+  .eyebrow{font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted-2); margin:0 0 6px; font-weight:700}
+  .report-grade{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin:0 0 6px}
+  .report-grade h2{margin:0; font-size:1.45rem}
+  .chip{display:inline-flex; align-items:center; gap:6px; font-size:.75rem; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:.02em}
+  .chip.good{background:var(--good-bg); color:var(--good)}
+  .chip.warn{background:var(--warn-bg); color:var(--warn)}
+  .chip.bad{background:var(--bad-bg); color:var(--bad)}
+  .chip.skip{background:var(--skip-bg); color:var(--skip)}
+  .report-meta{font-size:.83rem; color:var(--muted); margin:0}
+  .report-tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
+  .cats{display:grid; gap:14px; margin-top:22px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .cat{background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:16px}
+  .cat-head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+  .cat-head h3{margin:0; font-size:.95rem}
+  .cat-pts{font-size:.78rem; color:var(--muted); font-variant-numeric:tabular-nums}
+  .bar{height:6px; border-radius:99px; background:var(--panel-3); overflow:hidden; margin-bottom:12px}
+  .bar > i{display:block; height:100%; border-radius:99px; background:var(--accent)}
+  .bar.warn > i{background:var(--warn)}
+  .bar.bad > i{background:var(--bad)}
+  .checks{display:grid; gap:2px}
+  .check{display:grid; grid-template-columns:14px 1fr auto; gap:10px; align-items:start; padding:7px 0; border-top:1px dashed var(--line-soft); font-size:.84rem}
+  .check:first-child{border-top:0}
+  .check .mark{width:14px; height:14px; border-radius:50%; margin-top:4px; position:relative}
+  .check .mark::after{position:absolute; inset:0; display:grid; place-items:center; font-size:9px; font-weight:800; color:var(--bg)}
+  .check.pass .mark{background:var(--good)} .check.pass .mark::after{content:"✓"; color:#04201c}
+  .check.warn .mark{background:var(--warn)} .check.warn .mark::after{content:"!"; color:#201704}
+  .check.fail .mark{background:var(--bad)} .check.fail .mark::after{content:"✕"; color:#200404}
+  .check.skip .mark{background:var(--skip)} .check.skip .mark::after{content:"–"; color:var(--bg)}
+  .check-label{font-weight:600; margin:0 0 1px; font-size:.84rem}
+  .check-detail{margin:0; color:var(--muted); font-size:.78rem; line-height:1.5}
+  .check-pts{font-variant-numeric:tabular-nums; color:var(--muted-2); font-size:.75rem; white-space:nowrap; padding-top:2px}
+  .bot-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:.78rem}
+  .bot-table th, .bot-table td{text-align:left; padding:6px 8px; border-top:1px solid var(--line-soft)}
+  .bot-table th{color:var(--muted-2); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em}
+  .bot-table td.state{white-space:nowrap}
+  .state.pass{color:var(--good)} .state.warn{color:var(--warn)} .state.fail{color:var(--bad)}
+  .actions{margin-top:26px}
+  .actions h3{margin-bottom:4px}
+  .actions .sub{color:var(--muted); font-size:.85rem; margin-bottom:14px}
+  .action-list{display:grid; gap:10px; counter-reset:act}
+  .action{display:grid; grid-template-columns:28px 1fr auto; gap:12px; padding:14px; border:1px solid var(--line); border-radius:11px; background:var(--panel-2)}
+  .action::before{counter-increment:act; content:counter(act); display:grid; place-items:center; width:26px; height:26px; border-radius:8px; background:var(--panel-3); color:var(--accent); font-size:.78rem; font-weight:700}
+  .action h4{margin:0 0 3px; font-size:.88rem}
+  .action p{margin:0; font-size:.8rem; color:var(--muted); line-height:1.5}
+  .action .gain{font-size:.75rem; color:var(--good); white-space:nowrap; font-variant-numeric:tabular-nums; padding-top:2px}
+  .gen{margin-top:26px; display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}  .gen-card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px}
+  .gen-card h3{margin:0 0 4px; font-size:.95rem}
+  .gen-card > p{font-size:.82rem; color:var(--muted); margin:0 0 12px}
+  .gen-card textarea{min-height:190px; font-size:.76rem}
+  .gen-tools{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px}
+  .gen-tools .micro{margin-left:auto}
+  .select{width:100%; font:inherit; color:var(--text); background:var(--bg-soft); border:1px solid var(--line); border-radius:9px; padding:9px 11px; font-size:.85rem}
+  .cta{border:1px solid var(--line); border-radius:var(--radius); padding:26px; background:linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow:var(--shadow); display:grid; gap:18px; grid-template-columns:1.4fr .9fr; align-items:center}
+  @media (max-width:760px){ .cta{grid-template-columns:1fr} }
+  .cta h2{margin:0 0 8px}
+  .cta .price{font-size:2rem; font-weight:700; letter-spacing:-.03em; margin:0 0 4px}
+  .cta .price small{font-size:.8rem; color:var(--muted); font-weight:500; display:block; margin-top:4px; letter-spacing:0}
+  .cta ul{display:grid; gap:7px; margin:0 0 4px; font-size:.86rem; color:var(--muted)}
+  .cta li{display:flex; gap:8px; align-items:flex-start}
+  .cta li::before{content:"✓"; color:var(--accent); font-weight:700; font-size:.8rem; margin-top:2px}
+  .cta .muted-small{font-size:.76rem; color:var(--muted-2); margin:8px 0 0}
+  .report-cta{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:22px; padding:16px 18px; border:1px dashed var(--line); border-radius:11px; background:var(--panel-2)}
+  .report-cta p{margin:0; font-size:.85rem; color:var(--muted); max-width:64ch}
+  .report-cta a{flex:none}
+
+  /* ---------- content bands ---------- */
+  .band{padding:54px 0; border-top:1px solid var(--line-soft)}
+  .band-head{max-width:70ch; margin-bottom:26px}
+  .band-head h2{margin-bottom:8px}
+  .band-head p{color:var(--muted); margin:0}
+  .grid-4{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:18px}
+  .card .k{display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:24px; padding:0 8px; border-radius:6px; background:var(--panel-3); color:var(--accent); font-size:.72rem; font-weight:700; margin-bottom:10px; letter-spacing:.03em}
+  .card h3{margin:0 0 6px; font-size:.98rem}
+  .card p{margin:0; font-size:.84rem; color:var(--muted)}
+  .faq{display:grid; gap:10px; max-width:820px}
+  .faq details{background:var(--panel); border:1px solid var(--line); border-radius:11px; padding:0}
+  .faq summary{cursor:pointer; padding:15px 18px; font-weight:600; font-size:.92rem; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; color:var(--accent); font-size:1.1rem; line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 18px 16px; color:var(--muted); font-size:.86rem}
+  .faq .a p:last-child{margin-bottom:0}
+  .limits{background:var(--bg-soft); border-top:1px solid var(--line-soft)}
+  .limits .grid{display:grid; gap:18px; grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .limits h2{font-size:1.2rem}
+  .limits p, .limits li{color:var(--muted); font-size:.85rem}
+  .limits ul{display:grid; gap:6px; margin-top:8px}
+  .limits li::before{content:"— "; color:var(--muted-2)}
+  footer{padding:28px 0 46px; border-top:1px solid var(--line-soft); color:var(--muted-2); font-size:.8rem}
+  .footer-inner{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; align-items:center}
+  .footer-links{display:flex; gap:16px; flex-wrap:wrap}
+  .footer-links a{color:var(--muted)}
+  .hidden{display:none!important}
+  noscript p{background:var(--warn-bg); color:var(--warn); padding:14px; border-radius:10px; font-size:.9rem}
+
+  @media (max-width:720px){
+    .site-nav{display:none}
+    .header-tools{margin-left:auto}
+    .hero{padding:46px 0 24px}
+    .panel-body{padding:18px}
+    .report{padding:18px}
+    .report-head{gap:16px}
+    .gauge-wrap,.gauge-wrap svg{width:104px;height:104px}
+    .gauge-score{font-size:1.6rem}
+    .action{grid-template-columns:24px 1fr; }
+    .action .gain{grid-column:2}
+  }
+  @media print{
+    .site-header,.tabs,.panel,.cta,.hero-stats,.report-tools,.gen-tools,.skip-link{display:none!important}
+    body{background:#fff;color:#111}
+    .report{border:0;box-shadow:none;padding:0}
+    .cat{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#audit" data-i18n="ui.skip">Skip to the checker</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="AEO Checker">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><strong>AEO Checker</strong><span class="brand-sub" data-i18n="ui.brandSub">AI search readiness</span></span>
+    </a>
+    <nav class="site-nav" aria-label="Main" data-i18n-aria="ui.navAria">
+      <a href="#how-it-works" data-i18n="ui.navWhat">What we check</a>
+      <a href="#fix-pack" data-i18n="ui.navFixPack">Fix Pack</a>
+      <a href="#faq" data-i18n="ui.navFaq">FAQ</a>
+    </nav>
+    <div class="header-tools">
+      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="ui.langAria">
+        <button type="button" class="lang-btn" data-lang-set="en" aria-pressed="true">EN</button>
+        <button type="button" class="lang-btn" data-lang-set="ko" aria-pressed="false">한국어</button>
+      </div>
+      <button id="theme-toggle" class="icon-btn" type="button" data-i18n-aria="ui.theme" aria-label="Toggle dark and light theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <p class="badge"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.badge">Free · No signup · Runs in your browser</span></p>
+      <h1 data-i18n="hero.h1">Is your website ready for AI search?</h1>
+      <p class="lede" data-i18n="hero.lede">ChatGPT, Perplexity, Claude and Gemini now answer with citations. This checker reads your robots.txt, llms.txt, structured data and page structure the way AI crawlers do — and scores your AEO readiness from 0 to 100 in seconds.</p>
+      <ul class="hero-stats">
+        <li data-i18n="hero.stat1">5 AI crawlers + Korean search bots</li>
+        <li data-i18n="hero.stat2">24 checks in 4 weighted categories</li>
+        <li data-i18n="hero.stat3">English and Korean reports</li>
+        <li data-i18n="hero.stat4">$0, no account</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="audit" id="audit">
+    <div class="wrap">
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="Input mode" data-i18n-aria="ui.tabsAria">
+          <button class="tab is-active" role="tab" id="tab-url" aria-selected="true" aria-controls="panel-url" data-tab="url" data-i18n="tab.url">Check a URL</button>
+          <button class="tab" role="tab" id="tab-paste" aria-selected="false" aria-controls="panel-paste" data-tab="paste" data-i18n="tab.paste">Paste your code</button>
+          <button class="tab" role="tab" id="tab-sample" aria-selected="false" aria-controls="panel-sample" data-tab="sample" data-i18n="tab.sample">Try a sample</button>
+          <button class="tab" role="tab" id="tab-checklist" aria-selected="false" aria-controls="panel-checklist" data-tab="checklist" data-i18n="tab.checklist">Quick checklist</button>
+        </div>
+        <div class="panel-body">
+
+          <div class="pane is-active" id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+            <form id="url-form" novalidate>
+              <div class="field">
+                <label for="url-input" data-i18n="url.label">Your website URL</label>
+                <div class="row">
+                  <div class="grow">
+                    <input id="url-input" type="url" inputmode="url" autocomplete="url" spellcheck="false"
+                           placeholder="https://your-site.com" data-i18n-placeholder="url.placeholder" aria-describedby="url-hint" />
+                  </div>
+                  <button type="submit" class="btn btn-primary" id="url-run" data-i18n="url.run">Run free audit</button>
+                </div>
+                <p class="micro" id="url-hint" style="margin-top:8px" data-i18n="url.hint">We try to fetch the page, /robots.txt and /llms.txt directly from your browser.</p>
+              </div>
+            </form>
+            <div class="note" id="url-fallback" hidden></div>
+            <details class="advanced">
+              <summary data-i18n="url.advanced">Advanced: use your own CORS proxy</summary>
+              <p class="micro" data-i18n="url.proxyHint">Paste a proxy prefix or a template containing {url}. Requests then go through that proxy, not through us.</p>
+              <input id="proxy-input" type="text" spellcheck="false" placeholder="https://your-proxy.example.com/?url={url}" aria-label="CORS proxy URL" />
+            </details>
+          </div>
+
+          <div class="pane" id="panel-paste" role="tabpanel" aria-labelledby="tab-paste">
+            <div class="field">
+              <label for="html-input"><span data-i18n="paste.htmlLabel">Page HTML</span><span class="hint" data-i18n="paste.htmlHint">Ctrl+U on your page, then Ctrl+A / Ctrl+C</span></label>
+              <textarea id="html-input" spellcheck="false" rows="8" placeholder="<!doctype html> …" data-i18n-placeholder="paste.htmlPlaceholder"></textarea>
+              <p class="micro" style="margin-top:6px"><button type="button" class="link-btn" data-fill="html" data-i18n="paste.example">Insert example HTML</button></p>
+            </div>
+            <div class="row">
+              <div class="field grow">
+                <label for="robots-input"><span>robots.txt</span><span class="hint" data-i18n="paste.robotsHint">your-site.com/robots.txt</span></label>
+                <textarea id="robots-input" spellcheck="false" rows="6" placeholder="User-agent: *&#10;Allow: /" data-i18n-placeholder="paste.robotsPlaceholder"></textarea>
+                <p class="micro" style="margin-top:6px"><button type="button" class="link-btn" data-fill="robots" data-i18n="paste.exampleRobots">Insert example robots.txt</button></p>
+              </div>
+              <div class="field grow">
+                <label for="llms-input"><span>llms.txt</span><span class="hint" data-i18n="paste.llmsHint">your-site.com/llms.txt</span></label>
+                <textarea id="llms-input" spellcheck="false" rows="6" placeholder="# Your site&#10;&#10;> One-line summary."></textarea>
+                <p class="micro" style="margin-top:6px"><button type="button" class="link-btn" data-fill="llms" data-i18n="paste.exampleLlms">Insert example llms.txt</button></p>
+              </div>
+            </div>
+            <p class="micro" data-i18n="paste.uploadHint">Have the files saved? Drop them here or choose them — robots.txt and llms.txt are routed automatically.</p>
+            <input id="file-input" type="file" multiple accept=".html,.htm,.txt,text/plain,text/html" aria-label="Upload HTML, robots.txt or llms.txt" style="margin:8px 0 14px" />
+            <div class="row">
+              <button type="button" class="btn btn-primary" id="paste-run" data-i18n="paste.run">Analyze pasted code</button>
+              <button type="button" class="btn btn-ghost" id="paste-clear" data-i18n="ui.clear">Clear</button>
+            </div>
+            <p class="note" data-i18n="paste.note">Empty fields count as “file not found”. Everything stays in this browser tab.</p>
+          </div>
+
+          <div class="pane" id="panel-sample" role="tabpanel" aria-labelledby="tab-sample">
+            <p class="micro" style="margin-bottom:14px" data-i18n="sample.intro">Load a complete example — HTML, robots.txt and llms.txt — and see a full report in one click.</p>
+            <div class="samples" id="sample-grid"></div>
+          </div>
+
+          <div class="pane" id="panel-checklist" role="tabpanel" aria-labelledby="tab-checklist">
+            <p class="micro" style="margin-bottom:14px" data-i18n="cl.intro">No access to the code? Tick what you know. This is a self-reported estimate, not a crawl.</p>
+            <ul class="checklist" id="checklist-list"></ul>
+            <button type="button" class="btn btn-primary" id="cl-run" data-i18n="cl.run">Estimate my score</button>
+          </div>
+
+        </div>
+      </div>
+
+      <p id="progress" class="progress" role="status" aria-live="polite"></p>
+
+      <section id="results" class="results" hidden>
+        <div id="report"></div>
+        <div id="generators"></div>
+      </section>
+    </div>
+  </section>
+
+  <section class="band" id="how-it-works">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 data-i18n="how.h2">What the score actually measures</h2>
+        <p data-i18n="how.lede">Four categories, 24 checks, 100 points. Every check maps to something an AI system reads before it can cite you — and to a fix you can ship today.</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <span class="k">30 pts</span>
+          <h3 data-i18n="how.c1.h">AI crawler access</h3>
+          <p data-i18n="how.c1.p">Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in — plus Naver Yeti and Kakao for Korean search. Includes a full rule parser with wildcards and longest-match precedence.</p>
+        </article>
+        <article class="card">
+          <span class="k">20 pts</span>
+          <h3 data-i18n="how.c2.h">llms.txt</h3>
+          <p data-i18n="how.c2.p">Whether the file exists and follows the llms.txt structure: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.</p>
+        </article>
+        <article class="card">
+          <span class="k">25 pts</span>
+          <h3 data-i18n="how.c3.h">Structured data</h3>
+          <p data-i18n="how.c3.p">JSON-LD is parsed for real: Organization, WebSite, Product, SoftwareApplication, LocalBusiness, FAQPage and HowTo — including @graph blocks and required fields.</p>
+        </article>
+        <article class="card">
+          <span class="k">25 pts</span>
+          <h3 data-i18n="how.c4.h">Answer-first content</h3>
+          <p data-i18n="how.c4.p">One H1, question-shaped H2s, a meta description, a canonical URL, a direct summary paragraph — and the language signals (lang, hreflang, inLanguage) that a bilingual site needs.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="fix-pack">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <p class="eyebrow" data-i18n="fp.eyebrow">One-time, no subscription</p>
+          <h2 data-i18n="fp.h2">The $29 AEO Fix Pack</h2>
+          <p data-i18n="fp.lede">A human audit that turns this score into shipped files: a custom llms.txt, a complete JSON-LD bundle, and a prioritized plan — built for bilingual English/Korean businesses that answer customers in both languages.</p>
+          <ul>
+            <li data-i18n="fp.b1">Full competitor prompt audit: the 20 buying questions your customers ask AI, and who gets cited today</li>
+            <li data-i18n="fp.b2">Custom llms.txt written from your real pages, in English and Korean</li>
+            <li data-i18n="fp.b3">JSON-LD bundle: Organization, LocalBusiness or Product, FAQPage, HowTo, with hreflang and inLanguage set</li>
+            <li data-i18n="fp.b4">30-day fix plan ordered by impact, with copy-paste snippets</li>
+            <li data-i18n="fp.b5">Delivered within 3 business days, one follow-up round included</li>
+          </ul>
+        </div>
+        <div>
+          <p class="price">$29 <small data-i18n="fp.priceNote">one-time · instant access after checkout</small></p>
+          <a class="btn btn-primary" id="gumroad-cta" href="#gumroad-placeholder" data-i18n="fp.cta">Get the Fix Pack — $29</a>
+          <p class="muted-small" id="gumroad-note" data-i18n="fp.note">Checkout runs on Gumroad. If the button says “not connected”, the product is not published yet.</p>
+          <span id="gumroad-placeholder" class="hidden" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="band-head">
+        <h2 data-i18n="faq.h2">Questions people ask before running it</h2>
+      </div>
+      <div class="faq" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="band limits" id="limits">
+    <div class="wrap">
+      <h2 data-i18n="limits.h2">What this tool can and cannot see</h2>
+      <div class="grid">
+        <div>
+          <p data-i18n="limits.p1">The score is computed from files you give it. It is a readiness check, not a ranking tracker: no tool can promise a citation in ChatGPT or Perplexity, because those answers depend on the model, the prompt and the sources it picks at that moment.</p>
+          <p data-i18n="limits.p2">When you check a URL, your browser requests the page directly. Sites that block cross-origin reads (most of them) cannot be fetched by any static page without a proxy — the checker says so and switches you to pasting the HTML instead of hiding the failure.</p>
+        </div>
+        <div>
+          <ul>
+            <li data-i18n="limits.l1">It does not execute your JavaScript or render client-side content.</li>
+            <li data-i18n="limits.l2">It cannot confirm that an AI company actually crawled you.</li>
+            <li data-i18n="limits.l3">It reads the first 4 paragraphs for the summary check, not the whole page.</li>
+            <li data-i18n="limits.l4">Korean crawler checks matter only if you serve Korean-language customers.</li>
+            <li data-i18n="limits.l5">Nothing is uploaded, stored or logged — there is no backend.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p style="margin:0" data-i18n="foot.copy">AEO Checker — free, bilingual, runs in your browser.</p>
+    <div class="footer-links">
+      <a href="#how-it-works" data-i18n="ui.navWhat">What we check</a>
+      <a href="#limits" data-i18n="foot.limits">Limits</a>
+      <a href="#fix-pack" data-i18n="ui.navFixPack">Fix Pack</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="robots.txt">robots.txt</a>
+    </div>
+  </div>
+</footer>
+
+<noscript><div class="wrap"><p>This checker needs JavaScript to parse your files. Nothing is uploaded either way.</p></div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* =========================================================
+     Config
+     ========================================================= */
+  const CONFIG = {
+    siteUrl: 'https://odongho132.github.io/aeo-checker/',
+    gumroadUrl: '',            // set to the Gumroad product URL to activate the $29 CTA
+    utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
+    requestTimeoutMs: 12000
+  };
+
+  const WEIGHTS = { crawler: 30, llms: 20, schema: 25, content: 25 };
+
+  /* =========================================================
+     i18n
+     ========================================================= */
+  const I18N = {
+    en: {
+      'ui.skip': 'Skip to the checker',
+      'ui.brandSub': 'AI search readiness',
+      'ui.navWhat': 'What we check',
+      'ui.navFixPack': 'Fix Pack',
+      'ui.navFaq': 'FAQ',
+      'ui.langAria': 'Language',
+      'ui.theme': 'Toggle dark and light theme',
+      'ui.tabsAria': 'Input mode',
+      'ui.navAria': 'Main',
+      'ui.clear': 'Clear',
+      'ui.copy': 'Copy',
+      'ui.copied': 'Copied',
+      'ui.download': 'Download',
+      'ui.startOver': 'Start over',
+
+      'hero.badge': 'Free · No signup · Runs in your browser',
+      'hero.h1': 'Is your website ready for AI search?',
+      'hero.lede': 'ChatGPT, Perplexity, Claude and Gemini now answer with citations. This checker reads your robots.txt, llms.txt, structured data and page structure the way AI crawlers do — and scores your AEO readiness from 0 to 100 in seconds.',
+      'hero.stat1': '5 AI crawlers + Korean search bots',
+      'hero.stat2': '24 checks in 4 weighted categories',
+      'hero.stat3': 'English and Korean reports',
+      'hero.stat4': '$0, no account',
+
+      'tab.url': 'Check a URL',
+      'tab.paste': 'Paste your code',
+      'tab.sample': 'Try a sample',
+      'tab.checklist': 'Quick checklist',
+
+      'url.label': 'Your website URL',
+      'url.placeholder': 'https://your-site.com',
+      'url.run': 'Run free audit',
+      'url.hint': 'We try to fetch the page, /robots.txt and /llms.txt directly from your browser.',
+      'url.advanced': 'Advanced: use your own CORS proxy',
+      'url.proxyHint': 'Paste a proxy prefix or a template containing {url}. Requests then go through that proxy, not through us.',
+
+      'paste.htmlLabel': 'Page HTML',
+      'paste.htmlHint': 'Ctrl+U on your page, then Ctrl+A / Ctrl+C',
+      'paste.htmlPlaceholder': '<!doctype html> …',
+      'paste.example': 'Insert example HTML',
+      'paste.robotsHint': 'your-site.com/robots.txt',
+      'paste.robotsPlaceholder': 'User-agent: *\nAllow: /',
+      'paste.exampleRobots': 'Insert example robots.txt',
+      'paste.llmsHint': 'your-site.com/llms.txt',
+      'paste.exampleLlms': 'Insert example llms.txt',
+      'paste.uploadHint': 'Have the files saved? Choose them here — robots.txt and llms.txt are routed automatically.',
+      'paste.run': 'Analyze pasted code',
+      'paste.note': 'Empty fields count as “file not found”. Everything stays in this browser tab.',
+
+      'sample.intro': 'Load a complete example — HTML, robots.txt and llms.txt — and see a full report in one click.',
+
+      'cl.intro': 'No access to the code? Tick what you know. This is a self-reported estimate, not a crawl.',
+      'cl.run': 'Estimate my score',
+
+      'how.h2': 'What the score actually measures',
+      'how.lede': 'Four categories, 24 checks, 100 points. Every check maps to something an AI system reads before it can cite you — and to a fix you can ship today.',
+      'how.c1.h': 'AI crawler access',
+      'how.c1.p': 'Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in — plus Naver Yeti and Kakao for Korean search. Includes a full rule parser with wildcards and longest-match precedence.',
+      'how.c2.h': 'llms.txt',
+      'how.c2.p': 'Whether the file exists and follows the llms.txt structure: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.',
+      'how.c3.h': 'Structured data',
+      'how.c3.p': 'JSON-LD is parsed for real: Organization, WebSite, Product, SoftwareApplication, LocalBusiness, FAQPage and HowTo — including @graph blocks and required fields.',
+      'how.c4.h': 'Answer-first content',
+      'how.c4.p': 'One H1, question-shaped H2s, a meta description, a canonical URL, a direct summary paragraph — and the language signals (lang, hreflang, inLanguage) that a bilingual site needs.',
+
+      'fp.eyebrow': 'One-time, no subscription',
+      'fp.h2': 'The $29 AEO Fix Pack',
+      'fp.lede': 'A human audit that turns this score into shipped files: a custom llms.txt, a complete JSON-LD bundle and a prioritized plan — built for bilingual English/Korean businesses that answer customers in both languages.',
+      'fp.b1': 'Full competitor prompt audit: the 20 buying questions your customers ask AI, and who gets cited today',
+      'fp.b2': 'Custom llms.txt written from your real pages, in English and Korean',
+      'fp.b3': 'JSON-LD bundle: Organization, LocalBusiness or Product, FAQPage, HowTo — with hreflang and inLanguage set',
+      'fp.b4': '30-day fix plan ordered by impact, with copy-paste snippets',
+      'fp.b5': 'Delivered within 3 business days, one follow-up round included',
+      'fp.priceNote': 'one-time · instant access after checkout',
+      'fp.cta': 'Get the Fix Pack — $29',
+      'fp.note': 'Checkout runs on Gumroad, with instant access to the intake form after payment.',
+      'fp.pending': 'The Gumroad link is not connected in this build, so checkout is closed. Everything else on this page works.',
+      'gen.faq.q1': 'How much does it cost?',
+      'gen.faq.q2': 'Where are you located?',
+
+      'faq.h2': 'Questions people ask before running it',
+      'faq.q1': 'How does the checker score my site?',
+      'faq.a1': 'It parses the robots.txt, llms.txt, JSON-LD and HTML you provide, runs 24 checks in four categories, and returns a weighted 0–100 score. AI crawler access is worth 30 points, llms.txt 20, structured data 25 and answer-first content 25. Missing inputs are excluded from the total and shown as not checked.',
+      'faq.q2': 'Does AEO replace SEO?',
+      'faq.a2': 'No. Answer engines still discover pages through normal search indexes. AEO adds the signals that decide whether an AI system can crawl, parse and quote your page: crawler permissions, llms.txt, structured data and short direct answers.',
+      'faq.q3': 'Why does a URL check sometimes fail?',
+      'faq.a3': 'Browsers block cross-origin reads, so a page without CORS headers cannot be fetched from this site. The checker says so instead of routing your URL through a third-party proxy, then offers a one-click switch to pasting the HTML, robots.txt and llms.txt.',
+      'faq.q4': 'Is my data uploaded anywhere?',
+      'faq.a4': 'No. The audit runs entirely in your browser. Pasted code stays in the page, and a URL check is a direct request from your browser to that site. There is no account, no server and no storage.',
+      'faq.q5': 'I run a small Korean business. Do I need llms.txt?',
+      'faq.a5': 'It is optional, and no AI company has promised to read it. It is also cheap: one file at the site root listing your key pages with one-line descriptions. For Korean customers, the larger wins are usually allowing Naver Yeti and Kakao crawlers, adding LocalBusiness JSON-LD with a Korean address, and writing one direct answer paragraph per service page.',
+      'faq.q6': 'What exactly do I get for $29?',
+      'faq.a6': 'A human audit delivered as files: a custom llms.txt in both languages, a JSON-LD bundle for your page types, a competitor prompt audit covering 20 buying questions, and a 30-day fix plan with snippets. One follow-up round is included within 14 days.',
+
+      'limits.h2': 'What this tool can and cannot see',
+      'limits.p1': 'The score is computed from files you give it. It is a readiness check, not a ranking tracker: no tool can promise a citation in ChatGPT or Perplexity, because those answers depend on the model, the prompt and the sources it picks at that moment.',
+      'limits.p2': 'When you check a URL, your browser requests the page directly. Sites that block cross-origin reads (most of them) cannot be fetched by any static page without a proxy — the checker says so and switches you to pasting the HTML instead of hiding the failure.',
+      'limits.l1': 'It does not execute your JavaScript or render client-side content.',
+      'limits.l2': 'It cannot confirm that an AI company actually crawled you.',
+      'limits.l3': 'It reads the first four paragraphs for the summary check, not the whole page.',
+      'limits.l4': 'Korean crawler checks matter only if you serve Korean-language customers.',
+      'limits.l5': 'Nothing is uploaded, stored or logged — there is no backend.',
+
+      'foot.copy': 'AEO Checker — free, bilingual, runs in your browser.',
+      'foot.limits': 'Limits',
+
+      'state.pass': 'Pass',
+      'state.warn': 'Warning',
+      'state.fail': 'Fail',
+      'state.skip': 'Not checked',
+      'state.allowed': 'allowed',
+      'state.blocked': 'blocked',
+
+      'grade.a': 'AI-search ready',
+      'grade.b': 'Strong foundation',
+      'grade.c': 'Getting there',
+      'grade.d': 'Needs work',
+      'grade.e': 'At risk of being invisible',
+      'grade.none': 'Not enough data',
+
+      'rep.eyebrow': 'AEO readiness score',
+      'rep.of': 'out of 100',
+      'rep.coverage.all': 'Scored on all four categories (100 points).',
+      'rep.coverage.partial': 'Scored on {n} of 4 categories — {list} not checked.',
+      'rep.source.url': 'Audited: {url}',
+      'rep.source.paste': 'Audited: pasted HTML',
+      'rep.source.sample': 'Demo sample: {name}',
+      'rep.source.checklist': 'Self-reported checklist — an estimate, not a crawl',
+      'rep.actions.h': 'Fix these first',
+      'rep.actions.sub': 'Ordered by the points each fix can recover.',
+      'rep.actions.none': 'Nothing to fix. Keep the files current as you add pages.',
+      'rep.gen.h': 'Copy-ready files',
+      'rep.gen.sub': 'Built from what you pasted. Edit the names and links before you publish.',
+      'rep.gen.llms.t': 'llms.txt draft',
+      'rep.gen.llms.p': 'Follows the llms.txt structure: H1, blockquote summary, H2 link lists.',
+      'rep.gen.schema.t': 'JSON-LD template',
+      'rep.gen.schema.p': 'Valid JSON-LD for the schema type you choose. Replace the example values.',
+      'rep.gen.schema.type': 'Schema type',
+      'rep.gen.llms.download': 'Download llms.txt',
+      'rep.gen.schema.download': 'Download JSON-LD',
+      'rep.gain': '+{n} pts',
+      'rep.gain.one': '+{n} pt',
+      'rep.copyReport': 'Copy report',
+      'rep.downloadReport': 'Download report',
+      'rep.reportTitle': 'AEO readiness report — {score}/100',
+      'rep.new': 'Start over',
+      'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a 30-day plan.',
+
+      'prog.fetch': 'Fetching {url} …',
+      'prog.fetchRobots': 'Reading robots.txt …',
+      'prog.fetchOk': 'Fetched. Scoring …',
+      'prog.done': 'Report ready.',
+      'prog.checklist': 'Estimating from your checklist …',
+      'prog.paste': 'Parsing your code …',
+      'prog.sample': 'Loading sample data …',
+      'prog.working': 'Working …',
+
+      'err.url': 'Enter a valid URL, for example https://your-site.com.',
+      'err.blocked.title': 'Your browser could not read that page',
+      'err.blocked.body': 'The request was blocked before any HTML came back. That is normal for sites without CORS headers, and it is not a problem with your site. Nothing was sent through a proxy of ours.',
+      'err.blocked.how': 'How to continue in 10 seconds',
+      'err.blocked.step1': 'Open your page and press Ctrl+U (Cmd+Option+U on Mac) to see the HTML.',
+      'err.blocked.step2': 'Press Ctrl+A, then Ctrl+C, and paste it into “Paste your code”.',
+      'err.blocked.paste': 'Paste the HTML instead',
+      'err.blocked.open': 'Open the page',
+      'err.blocked.robots': 'Open robots.txt',
+      'err.status': 'The server answered with HTTP {status}.',
+      'err.emptyHtml': 'Paste your page HTML to run the full audit.',
+      'err.network': 'Network error: {msg}',
+
+      'sample.saas.flag': 'English · B2B SaaS',
+      'sample.saas.name': 'Northwind Analytics',
+      'sample.saas.blurb': 'Product analytics SaaS with clean schema, a complete llms.txt and every AI crawler allowed.',
+      'sample.ecom.flag': 'English · E-commerce',
+      'sample.ecom.name': 'Harbor Supply Co.',
+      'sample.ecom.blurb': 'Online store that blocks two AI crawlers, has no llms.txt and ships incomplete product schema.',
+      'sample.clinic.flag': 'Korean · Korean-American clinic',
+      'sample.clinic.name': 'LA 한인내과',
+      'sample.clinic.blurb': 'Small local clinic site: no robots.txt, no llms.txt, no schema, thin content.',
+      'sample.kocom.flag': 'Korean · Bilingual commerce',
+      'sample.kocom.name': '고담커머스',
+      'sample.kocom.blurb': 'Korean store selling to Korea and the US: strong schema and llms.txt, but Naver Yeti is blocked, so Korean search cannot index it.',
+
+      'cl.1': 'robots.txt does not block GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended',
+      'cl.2': 'robots.txt links a sitemap',
+      'cl.3': 'robots.txt names the AI crawlers explicitly with Allow rules',
+      'cl.4': 'A live /llms.txt exists',
+      'cl.5': 'llms.txt has an H1 name, a “>” summary and at least two H2 sections',
+      'cl.6': 'At least one valid JSON-LD block exists',
+      'cl.7': 'Organization or WebSite schema is present',
+      'cl.8': 'FAQPage or HowTo schema is present',
+      'cl.9': 'Each page has exactly one H1',
+      'cl.10': 'H2s are written as the questions customers ask',
+      'cl.11': 'Every page has a 50–160 character meta description',
+      'cl.12': 'Each page opens with a direct answer paragraph of 25–90 words',
+
+      'chk.bot.GPTBot': 'GPTBot — OpenAI training crawl',
+      'chk.bot.OAI-SearchBot': 'OAI-SearchBot — ChatGPT search index',
+      'chk.bot.ClaudeBot': 'ClaudeBot — Anthropic crawl',
+      'chk.bot.PerplexityBot': 'PerplexityBot — Perplexity search',
+      'chk.bot.Google-Extended': 'Google-Extended — Gemini training and grounding',
+      'chk.bot.korean': 'Korean search crawlers — Naver Yeti, Kakao',
+      'chk.llms.exists': 'llms.txt exists',
+      'chk.llms.title': 'H1 site title',
+      'chk.llms.summary': 'Summary blockquote',
+      'chk.llms.sections': 'H2 sections',
+      'chk.llms.links': 'Described links',
+      'chk.schema.any': 'Valid JSON-LD',
+      'chk.schema.org': 'Organization or WebSite',
+      'chk.schema.primary': 'Page-level type',
+      'chk.schema.faq': 'FAQPage or HowTo',
+      'chk.schema.fields': 'Required fields',
+      'chk.h1': 'A single H1',
+      'chk.h2q': 'Question-shaped H2s',
+      'chk.meta-desc': 'Meta description',
+      'chk.canonical': 'Canonical URL',
+      'chk.summary': 'Direct answer up top',
+      'chk.words': 'Enough text to quote',
+      'chk.lang-title': 'Language and title tag',
+      'chk.lang-signals': 'hreflang / inLanguage',
+
+      'dt.bot.explicit': 'Allowed explicitly by a “User-agent: {bot}” group.',
+      'dt.bot.default': 'No group names {bot}, so the wildcard group applies and it is allowed.',
+      'dt.bot.none': 'No robots.txt, so every crawler is allowed by default.',
+      'dt.bot.blocked': 'Blocked by “{rule}”.',
+      'dt.bot.kr.all': 'All three crawlers (Yeti, kakaotalk-scrap, Daumoa) are allowed.',
+      'dt.bot.kr.some': '{allowed} of 3 allowed. Blocked: {blocked}.',
+      'dt.bot.kr.none': 'All three are blocked: {blocked}.',
+      'dt.bot.kr.yeti': 'Naver Yeti is blocked ({blocked}), so Korean search cannot index the site.',
+      'dt.llms.none': 'No llms.txt provided, so the file is treated as missing.',
+      'dt.llms.ok': '{chars} characters, {lines} lines.',
+      'dt.llms.title.ok': 'H1 title: “{title}”.',
+      'dt.llms.title.no': 'The file does not start with an H1 line (“# Site name”).',
+      'dt.llms.summary.ok': 'Summary: “{text}”.',
+      'dt.llms.summary.no': 'No “> summary” blockquote near the top.',
+      'dt.llms.sections.ok': '{n} H2 sections: {list}.',
+      'dt.llms.sections.no': 'No H2 sections found.',
+      'dt.llms.links.ok': '{n} links, {d} with a description.',
+      'dt.llms.links.partial': '{n} links, only {d} with a description.',
+      'dt.llms.links.no': 'No markdown links in the file.',
+      'dt.schema.any.ok': '{n} valid JSON-LD block(s). Types: {types}.',
+      'dt.schema.any.invalid': '{n} JSON-LD block(s) found, none parsed as valid JSON.',
+      'dt.schema.any.none': 'No JSON-LD found.',
+      'dt.schema.org.ok': 'Present: {types}.',
+      'dt.schema.org.no': 'Neither Organization nor WebSite is declared.',
+      'dt.schema.primary.ok': 'Page-level type: {types}.',
+      'dt.schema.primary.no': 'No Product, SoftwareApplication, LocalBusiness, Service, Article or FAQPage type.',
+      'dt.schema.faq.ok': 'Present: {types}.',
+      'dt.schema.faq.no': 'No FAQPage or HowTo block, so there is no answer-shaped markup to quote.',
+      'dt.schema.fields.ok': 'All required fields present.',
+      'dt.schema.fields.missing': 'Missing fields: {list}.',
+      'dt.schema.fields.none': 'No entities to validate.',
+      'dt.h1.ok': 'Exactly one H1: “{text}”.',
+      'dt.h1.many': '{n} H1 elements found — the first is “{text}”.',
+      'dt.h1.none': 'No H1 element.',
+      'dt.h2q.ok': 'Questions: {q} of {n} H2s ({pct}%).',
+      'dt.h2q.low': 'Questions: {q} of {n} H2s ({pct}%). Aim for half or more.',
+      'dt.h2q.none': '{n} H2s, none written as a question.',
+      'dt.desc.ok': '{n} characters: “{text}”.',
+      'dt.desc.short': 'Only {n} characters — too thin to summarise the page.',
+      'dt.desc.long': '{n} characters — search engines will cut it at about 160.',
+      'dt.desc.none': 'No meta description.',
+      'dt.canonical.ok': '{url}',
+      'dt.canonical.no': 'No canonical link.',
+      'dt.summary.ok': '{n} words: “{text}”.',
+      'dt.summary.short': 'The opening paragraph is only {n} words — too short to answer the question.',
+      'dt.summary.no': 'No direct-answer paragraph in the first four paragraphs.',
+      'dt.words.ok': '{n} words of visible text ({c} characters).',
+      'dt.words.low': '{n} words ({c} characters) — below the ~300 words (~900 Korean characters) an answer engine usually needs.',
+      'dt.words.none': 'Only {n} words ({c} characters) of visible text.',
+      'dt.lang-title.ok': 'lang="{lang}", title {n} characters.',
+      'dt.lang-title.partial': 'Only one of lang and a 15–65 character title is set.',
+      'dt.lang-title.no': 'No lang attribute and no usable title.',
+      'dt.lang-signals.ok': 'lang set, {n} hreflang alternates, inLanguage: {langs}.',
+      'dt.lang-signals.one': 'lang is set, but there is no hreflang and no inLanguage.',
+      'dt.lang-signals.no': 'No language signals at all.',
+      'dt.cl.pass': 'You marked this as done.',
+      'dt.cl.fail': 'You marked this as not done.',
+
+      'fix.bot.global': 'Add a dedicated “User-agent: {bot}” group with “Allow: /”. Search crawlers (OAI-SearchBot, PerplexityBot, Yeti) decide whether you can be cited; training tokens (GPTBot, ClaudeBot, Google-Extended) decide whether your content may be used.',
+      'fix.bot.korean': 'Allow Yeti (Naver), kakaotalk-scrap and Daumoa if you serve Korean customers. Naver is still the default search engine in Korea, and Kakao powers link previews in every Korean chat room.',
+      'fix.llms.exists': 'Publish a plain text file at /llms.txt with an H1 name, a “>” summary and links to your key pages. Start from the generator below.',
+      'fix.llms.title': 'Start the file with “# Your site name” on the first line.',
+      'fix.llms.summary': 'Add a blockquote right after the title: “> One sentence that says what you do, for whom, and where.”',
+      'fix.llms.sections': 'Group your links under at least two H2 headings, for example “## Key pages” and “## Optional”.',
+      'fix.llms.links': 'List pages as “- [Title](https://…): what the page answers”. Three or more described links make the file useful.',
+      'fix.schema.any': 'Add one JSON-LD block in <head>. Validate it with a JSON parser before shipping; a trailing comma makes the whole block invisible.',
+      'fix.schema.org': 'Declare Organization or WebSite with name and url so an engine can resolve who publishes the page.',
+      'fix.schema.primary': 'Add the schema that matches the page: SoftwareApplication for a tool, Product for a SKU, LocalBusiness for a clinic or shop, FAQPage for a Q&A page.',
+      'fix.schema.faq': 'Mark up the three questions customers ask most as FAQPage. Answer engines quote these blocks almost verbatim.',
+      'fix.schema.fields': 'Fill the required fields Google documents for each type: name and url for Organization, offers for Product, mainEntity for FAQPage.',
+      'fix.h1': 'Use one H1 per page, stating the page subject as a sentence a person would search for.',
+      'fix.h2q': 'Rewrite your H2s as questions: “How much does a checkup cost?”, “Do you accept Korean insurance?”. Answer in the first two sentences under each.',
+      'fix.meta-desc': 'Write a 120–155 character description with the promise and the place or category. It is what an engine shows before it clicks.',
+      'fix.canonical': 'Add <link rel="canonical" href="https://your-domain/page"> so duplicate URLs do not split the signal.',
+      'fix.summary': 'Open with 40–60 words that answer the page question directly, before any marketing paragraph. AI systems quote that block.',
+      'fix.words': 'Add real content: services, prices, process, staff, location, FAQs. Thin pages have nothing to quote.',
+      'fix.lang-title': 'Set <html lang="en"> or “ko”, and write a unique 15–65 character title.',
+      'fix.lang-signals': 'If you serve two languages, add hreflang alternates for each version and “inLanguage” in your JSON-LD. Korean + English sites need this to avoid being treated as one mixed page.',
+      'fix.generic': 'Fix this item and re-run the audit to confirm the points.',
+
+      'gen.placeholder.name': 'Your site',
+      'gen.placeholder.desc': 'One sentence: what you offer, for whom, and where.',
+      'gen.placeholder.answer': 'Short factual answer in 40–60 words.'
+    },
+
+    ko: {
+      'ui.skip': '검사기로 건너뛰기',
+      'ui.brandSub': 'AI 검색 준비도',
+      'ui.navWhat': '검사 항목',
+      'ui.navFixPack': 'Fix Pack',
+      'ui.navFaq': '자주 묻는 질문',
+      'ui.langAria': '언어',
+      'ui.theme': '다크·라이트 테마 전환',
+      'ui.tabsAria': '입력 방식',
+      'ui.navAria': '주요 메뉴',
+      'ui.clear': '지우기',
+      'ui.copy': '복사',
+      'ui.copied': '복사됨',
+      'ui.download': '내려받기',
+      'ui.startOver': '처음부터',
+
+      'hero.badge': '무료 · 가입 없음 · 브라우저에서 실행',
+      'hero.h1': '내 웹사이트는 AI 검색에 준비되어 있나요?',
+      'hero.lede': 'ChatGPT, Perplexity, Claude, Gemini는 이제 출처를 달아 답합니다. 이 검사기는 robots.txt, llms.txt, 구조화 데이터, 페이지 구조를 AI 크롤러가 읽는 방식 그대로 해석해 AEO 준비도를 100점 만점으로 수 초 안에 채점합니다.',
+      'hero.stat1': 'AI 크롤러 5종 + 한국 검색 봇',
+      'hero.stat2': '4개 항목 24개 검사',
+      'hero.stat3': '한국어·영문 리포트',
+      'hero.stat4': '$0, 계정 없음',
+
+      'tab.url': 'URL로 검사',
+      'tab.paste': '코드 붙여넣기',
+      'tab.sample': '샘플로 보기',
+      'tab.checklist': '간단 체크리스트',
+
+      'url.label': '웹사이트 주소',
+      'url.placeholder': 'https://your-site.com',
+      'url.run': '무료 진단 실행',
+      'url.hint': '브라우저에서 페이지와 /robots.txt, /llms.txt를 직접 가져오려고 시도합니다.',
+      'url.advanced': '고급: 직접 만든 CORS 프록시 사용',
+      'url.proxyHint': '{url} 자리표시자가 있는 프록시 주소나 접두사를 넣으세요. 요청은 저희가 아니라 그 프록시를 거칩니다.',
+
+      'paste.htmlLabel': '페이지 HTML',
+      'paste.htmlHint': '페이지에서 Ctrl+U 후 Ctrl+A / Ctrl+C',
+      'paste.htmlPlaceholder': '<!doctype html> …',
+      'paste.example': '예시 HTML 넣기',
+      'paste.robotsHint': 'your-site.com/robots.txt',
+      'paste.robotsPlaceholder': 'User-agent: *\nAllow: /',
+      'paste.exampleRobots': '예시 robots.txt 넣기',
+      'paste.llmsHint': 'your-site.com/llms.txt',
+      'paste.exampleLlms': '예시 llms.txt 넣기',
+      'paste.uploadHint': '파일이 저장되어 있다면 선택하세요. robots.txt와 llms.txt는 자동으로 구분합니다.',
+      'paste.run': '붙여넣은 코드 채점',
+      'paste.note': '비어 있는 칸은 “파일 없음”으로 계산합니다. 모든 처리는 이 브라우저 탭 안에서 끝납니다.',
+
+      'sample.intro': 'HTML·robots.txt·llms.txt가 갖춰진 예시를 불러와 한 번에 전체 리포트를 확인하세요.',
+
+      'cl.intro': '코드를 볼 수 없어도 됩니다. 아는 항목만 체크하세요. 실제 크롤링이 아닌 자기신고 추정치입니다.',
+      'cl.run': '내 점수 추정하기',
+
+      'how.h2': '점수는 무엇을 재나요',
+      'how.lede': '4개 항목, 24개 검사, 100점. 모든 검사는 AI가 인용하기 전에 실제로 읽는 신호와, 오늘 바로 반영할 수 있는 수정안에 연결됩니다.',
+      'how.c1.h': 'AI 크롤러 접근',
+      'how.c1.p': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended와 네이버 Yeti·카카오 봇을 허용하는지 봅니다. 와일드카드와 최장 일치 우선순위까지 실제 규칙대로 해석합니다.',
+      'how.c2.h': 'llms.txt',
+      'how.c2.p': '파일 존재 여부와 llms.txt 구조(H1 이름, 인용 요약, H2 섹션, 설명이 붙은 링크)를 확인합니다. 페이지 내용으로 초안을 만들어 주는 생성기도 있습니다.',
+      'how.c3.h': '구조화 데이터',
+      'how.c3.p': 'JSON-LD를 실제로 파싱합니다. Organization, WebSite, Product, SoftwareApplication, LocalBusiness, FAQPage, HowTo와 @graph, 필수 필드까지 확인합니다.',
+      'how.c4.h': '답변 우선 구조',
+      'how.c4.p': 'H1 하나, 질문형 H2, 메타 설명, canonical, 첫 문단의 직접 답변, 그리고 이중언어 사이트에 필요한 언어 신호(lang, hreflang, inLanguage)를 봅니다.',
+
+      'fp.eyebrow': '1회 결제, 구독 아님',
+      'fp.h2': '$29 AEO Fix Pack',
+      'fp.lede': '이 점수를 실제 파일로 바꿔 드리는 사람이 직접 하는 감사입니다. 맞춤 llms.txt, 완성된 JSON-LD 묶음, 우선순위 작업 계획까지 — 영어와 한국어 두 언어로 고객을 응대하는 비즈니스를 위해 만듭니다.',
+      'fp.b1': '경쟁 프롬프트 전수 감사: 고객이 AI에 묻는 구매 질문 20개와 지금 인용되는 경쟁사',
+      'fp.b2': '실제 페이지를 기반으로 쓴 맞춤 llms.txt (영문·국문)',
+      'fp.b3': 'JSON-LD 묶음: Organization, LocalBusiness/Product, FAQPage, HowTo + hreflang·inLanguage 설정',
+      'fp.b4': '효과 순서로 정리한 30일 수정 계획과 복사해 쓰는 코드 조각',
+      'fp.b5': '영업일 3일 내 전달, 1회 수정 라운드 포함',
+      'fp.priceNote': '1회 결제 · 결제 후 바로 이용',
+      'fp.cta': 'Fix Pack 받기 — $29',
+      'fp.note': '결제는 Gumroad에서 진행되며, 결제 후 바로 안내 양식을 받으실 수 있습니다.',
+      'fp.pending': '이 빌드에는 Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다. 페이지의 다른 기능은 모두 정상 동작합니다.',
+      'gen.faq.q1': '비용은 얼마인가요?',
+      'gen.faq.q2': '어디에 있나요?',
+
+      'faq.h2': '실행 전에 많이 묻는 질문들',
+      'faq.q1': '점수는 어떻게 계산되나요?',
+      'faq.a1': '제공한 robots.txt, llms.txt, JSON-LD, HTML을 파싱해 4개 항목 24개 검사를 돌리고 가중치를 적용해 100점 만점으로 환산합니다. AI 크롤러 접근 30점, llms.txt 20점, 구조화 데이터 25점, 답변 우선 구조 25점입니다. 입력이 없는 항목은 총점에서 제외하고 “미검사”로 표시합니다.',
+      'faq.q2': 'AEO가 SEO를 대체하나요?',
+      'faq.a2': '아닙니다. 답변 엔진도 일반 검색 색인을 통해 페이지를 발견합니다. AEO는 그 위에 “AI가 크롤링·파싱·인용할 수 있는가”를 결정하는 신호를 더합니다. 크롤러 허용, llms.txt, 구조화 데이터, 짧은 직접 답변이 그것입니다.',
+      'faq.q3': 'URL 검사가 실패하는 이유는 무엇인가요?',
+      'faq.a3': '브라우저는 교차 출처 읽기를 막습니다. CORS 헤더가 없는 페이지는 이 사이트에서 가져올 수 없습니다. 검사기는 URL을 제3자 프록시로 몰래 보내지 않고 그 사실을 알린 뒤, HTML·robots.txt·llms.txt를 붙여넣는 방식으로 한 번에 전환해 드립니다.',
+      'faq.q4': '제 데이터가 어디로 업로드되나요?',
+      'faq.a4': '업로드되지 않습니다. 진단은 전부 브라우저 안에서 실행됩니다. 붙여넣은 코드는 페이지를 떠나지 않고, URL 검사는 브라우저가 그 사이트로 직접 보내는 요청입니다. 계정도 서버도 저장도 없습니다.',
+      'faq.q5': '한국에서 작은 사업체를 하는데 llms.txt가 필요한가요?',
+      'faq.a5': '선택 사항이고, 아직 어떤 AI 기업도 llms.txt를 반드시 읽는다고 약속하지 않았습니다. 대신 비용은 거의 없습니다. 사이트 루트에 핵심 페이지와 한 줄 설명을 담은 파일 하나면 됩니다. 한국 고객에게는 보통 네이버 Yeti·카카오 크롤러 허용, 한국 주소가 들어간 LocalBusiness JSON-LD, 서비스 페이지마다 직접 답변 문단 하나를 넣는 것이 더 큰 효과를 냅니다.',
+      'faq.q6': '$29에 정확히 무엇을 받나요?',
+      'faq.a6': '사람이 직접 감사한 결과를 파일로 받습니다. 영문·국문 맞춤 llms.txt, 페이지 유형에 맞춘 JSON-LD 묶음, 구매 질문 20개를 다룬 경쟁 프롬프트 감사, 코드 조각이 포함된 30일 수정 계획입니다. 14일 안에 1회 수정 라운드가 포함됩니다.',
+
+      'limits.h2': '이 도구가 볼 수 있는 것과 없는 것',
+      'limits.p1': '점수는 제공된 파일로 계산됩니다. 순위 추적기가 아니라 준비도 검사입니다. 어떤 도구도 ChatGPT나 Perplexity의 인용을 보장할 수 없습니다. 답은 모델·프롬프트·그 순간 고른 출처에 따라 달라집니다.',
+      'limits.p2': 'URL을 검사하면 브라우저가 그 사이트로 직접 요청합니다. 교차 출처 읽기를 막는 사이트(대부분)는 프록시 없이는 어떤 정적 페이지도 가져올 수 없습니다. 이 검사기는 실패를 숨기지 않고 알린 뒤 HTML 붙여넣기로 안내합니다.',
+      'limits.l1': '자바스크립트를 실행하거나 클라이언트 렌더링 결과를 보지 않습니다.',
+      'limits.l2': 'AI 기업이 실제로 크롤링했는지는 확인할 수 없습니다.',
+      'limits.l3': '요약 검사는 첫 4개 문단만 봅니다.',
+      'limits.l4': '한국 크롤러 검사는 한국어 고객을 상대할 때만 의미가 있습니다.',
+      'limits.l5': '아무것도 업로드·저장·기록하지 않습니다. 백엔드가 없습니다.',
+
+      'foot.copy': 'AEO Checker — 무료, 이중언어, 브라우저에서 실행',
+      'foot.limits': '한계',
+
+      'state.pass': '통과',
+      'state.warn': '주의',
+      'state.fail': '실패',
+      'state.skip': '미검사',
+      'state.allowed': '허용',
+      'state.blocked': '차단',
+
+      'grade.a': 'AI 검색 준비 완료',
+      'grade.b': '탄탄한 기반',
+      'grade.c': '가능성 있음',
+      'grade.d': '손볼 곳 많음',
+      'grade.e': 'AI 답변에서 보이지 않을 위험',
+      'grade.none': '데이터 부족',
+
+      'rep.eyebrow': 'AEO 준비도 점수',
+      'rep.of': '100점 만점',
+      'rep.coverage.all': '4개 항목 전부(100점)로 채점했습니다.',
+      'rep.coverage.partial': '4개 항목 중 {n}개로 채점했습니다 — {list} 미확인.',
+      'rep.source.url': '검사 대상: {url}',
+      'rep.source.paste': '검사 대상: 붙여넣은 HTML',
+      'rep.source.sample': '데모 샘플: {name}',
+      'rep.source.checklist': '자기신고 체크리스트 — 크롤링이 아닌 추정치',
+      'rep.actions.h': '먼저 고칠 것',
+      'rep.actions.sub': '회수 가능한 점수가 큰 순서입니다.',
+      'rep.actions.none': '고칠 것이 없습니다. 페이지를 추가할 때 파일만 최신으로 유지하세요.',
+      'rep.gen.h': '바로 쓰는 파일',
+      'rep.gen.sub': '붙여넣은 내용으로 만들었습니다. 공개 전에 이름과 링크를 고치세요.',
+      'rep.gen.llms.t': 'llms.txt 초안',
+      'rep.gen.llms.p': 'llms.txt 구조(H1, 인용 요약, H2 링크 목록)를 따릅니다.',
+      'rep.gen.schema.t': 'JSON-LD 템플릿',
+      'rep.gen.schema.p': '선택한 스키마 유형의 유효한 JSON-LD입니다. 예시 값을 바꾸세요.',
+      'rep.gen.schema.type': '스키마 유형',
+      'rep.gen.llms.download': 'llms.txt 내려받기',
+      'rep.gen.schema.download': 'JSON-LD 내려받기',
+      'rep.gain': '+{n}점',
+      'rep.gain.one': '+{n}점',
+      'rep.copyReport': '리포트 복사',
+      'rep.downloadReport': '리포트 내려받기',
+      'rep.reportTitle': 'AEO 준비도 리포트 — {score}/100',
+      'rep.new': '처음부터',
+      'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 30일 계획이 포함됩니다.',
+
+      'prog.fetch': '{url} 가져오는 중 …',
+      'prog.fetchRobots': 'robots.txt 읽는 중 …',
+      'prog.fetchOk': '가져왔습니다. 채점 중 …',
+      'prog.done': '리포트가 준비되었습니다.',
+      'prog.checklist': '체크리스트로 추정 중 …',
+      'prog.paste': '입력한 코드를 분석 중 …',
+      'prog.sample': '샘플 데이터를 불러오는 중 …',
+      'prog.working': '처리 중 …',
+
+      'err.url': '주소를 확인하세요. 예: https://your-site.com',
+      'err.blocked.title': '브라우저가 이 페이지를 읽지 못했습니다',
+      'err.blocked.body': 'HTML이 오기 전에 요청이 차단되었습니다. CORS 헤더가 없는 사이트에서 흔한 일이며 사이트 자체의 문제가 아닙니다. 저희 프록시로 URL을 보내지 않았습니다.',
+      'err.blocked.how': '10초면 이어서 할 수 있습니다',
+      'err.blocked.step1': '페이지에서 Ctrl+U (맥은 Cmd+Option+U)로 HTML 소스를 엽니다.',
+      'err.blocked.step2': 'Ctrl+A, Ctrl+C로 복사한 뒤 “코드 붙여넣기”에 붙여넣습니다.',
+      'err.blocked.paste': 'HTML 붙여넣기로 전환',
+      'err.blocked.open': '페이지 열기',
+      'err.blocked.robots': 'robots.txt 열기',
+      'err.status': '서버가 HTTP {status}로 응답했습니다.',
+      'err.emptyHtml': '전체 진단을 하려면 페이지 HTML을 붙여넣으세요.',
+      'err.network': '네트워크 오류: {msg}',
+
+      'sample.saas.flag': '영문 · B2B SaaS',
+      'sample.saas.name': 'Northwind Analytics',
+      'sample.saas.blurb': '스키마와 llms.txt가 완비되고 모든 AI 크롤러를 허용한 제품 분석 SaaS.',
+      'sample.ecom.flag': '영문 · 이커머스',
+      'sample.ecom.name': 'Harbor Supply Co.',
+      'sample.ecom.blurb': 'AI 크롤러 두 종을 차단하고 llms.txt가 없으며 상품 스키마가 불완전한 쇼핑몰.',
+      'sample.clinic.flag': '한국어 · 한인 병원',
+      'sample.clinic.name': 'LA 한인내과',
+      'sample.clinic.blurb': 'robots.txt도 llms.txt도 스키마도 없고 본문이 짧은 동네 병원 사이트.',
+      'sample.kocom.flag': '한국어 · 이중언어 커머스',
+      'sample.kocom.name': '고담커머스',
+      'sample.kocom.blurb': '한국과 미국에 판매하는 스토어. 스키마와 llms.txt는 탄탄하지만 네이버 Yeti를 차단해 한국 검색에 잡히지 않습니다.',
+
+      'cl.1': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended를 막지 않는다',
+      'cl.2': 'robots.txt에 사이트맵이 연결되어 있다',
+      'cl.3': 'robots.txt에 AI 크롤러를 Allow로 명시했다',
+      'cl.4': '/llms.txt가 실제로 열린다',
+      'cl.5': 'llms.txt에 H1 이름, “>” 요약, H2 섹션 2개 이상이 있다',
+      'cl.6': '유효한 JSON-LD 블록이 하나 이상 있다',
+      'cl.7': 'Organization 또는 WebSite 스키마가 있다',
+      'cl.8': 'FAQPage 또는 HowTo 스키마가 있다',
+      'cl.9': '모든 페이지에 H1이 정확히 하나다',
+      'cl.10': 'H2를 고객이 묻는 질문 형태로 썼다',
+      'cl.11': '모든 페이지에 50~160자 메타 설명이 있다',
+      'cl.12': '각 페이지가 25~90단어의 직접 답변 문단으로 시작한다',
+
+      'chk.bot.GPTBot': 'GPTBot — OpenAI 학습 크롤러',
+      'chk.bot.OAI-SearchBot': 'OAI-SearchBot — ChatGPT 검색 색인',
+      'chk.bot.ClaudeBot': 'ClaudeBot — Anthropic 크롤러',
+      'chk.bot.PerplexityBot': 'PerplexityBot — Perplexity 검색',
+      'chk.bot.Google-Extended': 'Google-Extended — Gemini 학습·그라운딩',
+      'chk.bot.korean': '한국 검색 크롤러 — 네이버 Yeti, 카카오',
+      'chk.llms.exists': 'llms.txt 존재',
+      'chk.llms.title': 'H1 사이트 이름',
+      'chk.llms.summary': '요약 인용문',
+      'chk.llms.sections': 'H2 섹션',
+      'chk.llms.links': '설명이 붙은 링크',
+      'chk.schema.any': '유효한 JSON-LD',
+      'chk.schema.org': 'Organization 또는 WebSite',
+      'chk.schema.primary': '페이지 유형 스키마',
+      'chk.schema.faq': 'FAQPage 또는 HowTo',
+      'chk.schema.fields': '필수 필드',
+      'chk.h1': 'H1 하나',
+      'chk.h2q': '질문형 H2',
+      'chk.meta-desc': '메타 설명',
+      'chk.canonical': 'canonical URL',
+      'chk.summary': '첫 부분의 직접 답변',
+      'chk.words': '인용할 만한 본문 분량',
+      'chk.lang-title': '언어 속성과 제목',
+      'chk.lang-signals': 'hreflang / inLanguage',
+
+      'dt.bot.explicit': '“User-agent: {bot}” 그룹에서 명시적으로 허용했습니다.',
+      'dt.bot.default': '{bot}을(를) 지정한 그룹이 없어 와일드카드 그룹이 적용되며, 허용됩니다.',
+      'dt.bot.none': 'robots.txt가 없어 모든 크롤러가 기본 허용됩니다.',
+      'dt.bot.blocked': '“{rule}” 규칙으로 차단되었습니다.',
+      'dt.bot.kr.all': '세 크롤러(Yeti, kakaotalk-scrap, Daumoa) 모두 허용됩니다.',
+      'dt.bot.kr.some': '3개 중 {allowed}개 허용. 차단: {blocked}.',
+      'dt.bot.kr.none': '세 크롤러 모두 차단: {blocked}.',
+      'dt.bot.kr.yeti': '네이버 Yeti가 차단되어({blocked}) 한국 검색에 잡히지 않습니다.',
+      'dt.llms.none': 'llms.txt가 없어 파일이 없는 것으로 계산했습니다.',
+      'dt.llms.ok': '{chars}자, {lines}줄.',
+      'dt.llms.title.ok': 'H1 제목: “{title}”.',
+      'dt.llms.title.no': '파일이 H1 줄(“# 사이트 이름”)로 시작하지 않습니다.',
+      'dt.llms.summary.ok': '요약: “{text}”.',
+      'dt.llms.summary.no': '상단에 “> 요약” 인용문이 없습니다.',
+      'dt.llms.sections.ok': 'H2 섹션 {n}개: {list}.',
+      'dt.llms.sections.no': 'H2 섹션이 없습니다.',
+      'dt.llms.links.ok': '링크 {n}개, 그중 {d}개에 설명이 있습니다.',
+      'dt.llms.links.partial': '링크 {n}개, 설명이 있는 것은 {d}개뿐입니다.',
+      'dt.llms.links.no': '마크다운 링크가 없습니다.',
+      'dt.schema.any.ok': '유효한 JSON-LD 블록 {n}개. 유형: {types}.',
+      'dt.schema.any.invalid': 'JSON-LD 블록 {n}개를 찾았지만 유효한 JSON이 없습니다.',
+      'dt.schema.any.none': 'JSON-LD가 없습니다.',
+      'dt.schema.org.ok': '있음: {types}.',
+      'dt.schema.org.no': 'Organization도 WebSite도 선언되지 않았습니다.',
+      'dt.schema.primary.ok': '페이지 유형: {types}.',
+      'dt.schema.primary.no': 'Product, SoftwareApplication, LocalBusiness, Service, Article, FAQPage 유형이 없습니다.',
+      'dt.schema.faq.ok': '있음: {types}.',
+      'dt.schema.faq.no': 'FAQPage나 HowTo가 없어 인용할 답변형 마크업이 없습니다.',
+      'dt.schema.fields.ok': '필수 필드가 모두 있습니다.',
+      'dt.schema.fields.missing': '빠진 필드: {list}.',
+      'dt.schema.fields.none': '검사할 엔터티가 없습니다.',
+      'dt.h1.ok': 'H1이 정확히 하나: “{text}”.',
+      'dt.h1.many': 'H1이 {n}개입니다 — 첫 번째는 “{text}”.',
+      'dt.h1.none': 'H1이 없습니다.',
+      'dt.h2q.ok': '질문형 H2: {n}개 중 {q}개({pct}%).',
+      'dt.h2q.low': '질문형 H2: {n}개 중 {q}개({pct}%). 절반 이상을 권합니다.',
+      'dt.h2q.none': 'H2 {n}개 모두 질문형이 아닙니다.',
+      'dt.desc.ok': '{n}자: “{text}”.',
+      'dt.desc.short': '{n}자뿐이라 페이지를 요약하기에 짧습니다.',
+      'dt.desc.long': '{n}자 — 검색 결과에서는 약 160자에서 잘립니다.',
+      'dt.desc.none': '메타 설명이 없습니다.',
+      'dt.canonical.ok': '{url}',
+      'dt.canonical.no': 'canonical 링크가 없습니다.',
+      'dt.summary.ok': '{n}단어: “{text}”.',
+      'dt.summary.short': '첫 문단이 {n}단어뿐이라 질문에 답하기에 짧습니다.',
+      'dt.summary.no': '첫 4개 문단에 직접 답변 문단이 없습니다.',
+      'dt.words.ok': '본문 {n}단어({c}자).',
+      'dt.words.low': '{n}단어({c}자) — 답변 엔진이 보통 필요로 하는 300단어(한국어 약 900자)에 못 미칩니다.',
+      'dt.words.none': '본문이 {n}단어({c}자)뿐입니다.',
+      'dt.lang-title.ok': 'lang="{lang}", 제목 {n}자.',
+      'dt.lang-title.partial': 'lang 속성과 15~65자 제목 중 하나만 충족합니다.',
+      'dt.lang-title.no': 'lang 속성도 쓸 만한 제목도 없습니다.',
+      'dt.lang-signals.ok': 'lang 설정, hreflang {n}개, inLanguage: {langs}.',
+      'dt.lang-signals.one': 'lang은 있지만 hreflang과 inLanguage가 없습니다.',
+      'dt.lang-signals.no': '언어 신호가 전혀 없습니다.',
+      'dt.cl.pass': '완료했다고 표시했습니다.',
+      'dt.cl.fail': '아직 안 했다고 표시했습니다.',
+
+      'fix.bot.global': '“User-agent: {bot}” 전용 그룹에 “Allow: /”를 넣으세요. 검색 크롤러(OAI-SearchBot, PerplexityBot, Yeti)는 인용 가능 여부를, 학습 토큰(GPTBot, ClaudeBot, Google-Extended)은 콘텐츠 사용 가능 여부를 결정합니다.',
+      'fix.bot.korean': '한국 고객을 상대한다면 Yeti(네이버), kakaotalk-scrap, Daumoa를 허용하세요. 네이버는 한국의 기본 검색 엔진이고, 카카오는 모든 국내 채팅방의 링크 미리보기를 만듭니다.',
+      'fix.llms.exists': '/llms.txt에 H1 이름, “>” 요약, 핵심 페이지 링크를 담은 텍스트 파일을 올리세요. 아래 생성기로 초안을 만들 수 있습니다.',
+      'fix.llms.title': '첫 줄을 “# 사이트 이름”으로 시작하세요.',
+      'fix.llms.summary': '제목 바로 아래에 인용문을 넣으세요: “> 무엇을, 누구에게, 어디서 제공하는지 한 문장.”',
+      'fix.llms.sections': '링크를 H2 제목 두 개 이상으로 묶으세요. 예: “## 핵심 페이지”, “## 선택 사항”.',
+      'fix.llms.links': '“- [제목](https://…): 그 페이지가 답하는 내용” 형식으로 적으세요. 설명이 붙은 링크 3개 이상이면 유용합니다.',
+      'fix.schema.any': '<head>에 JSON-LD 블록 하나를 넣으세요. 배포 전에 JSON 파서로 검사하세요. 쉼표 하나 때문에 블록 전체가 무시됩니다.',
+      'fix.schema.org': 'Organization 또는 WebSite에 name과 url을 넣어 누가 페이지를 발행하는지 알 수 있게 하세요.',
+      'fix.schema.primary': '페이지에 맞는 스키마를 넣으세요. 도구는 SoftwareApplication, 상품은 Product, 병원·매장은 LocalBusiness, Q&A는 FAQPage입니다.',
+      'fix.schema.faq': '고객이 가장 많이 묻는 질문 3개를 FAQPage로 마크업하세요. 답변 엔진은 이 블록을 거의 그대로 인용합니다.',
+      'fix.schema.fields': '유형별 필수 필드를 채우세요. Organization은 name·url, Product는 offers, FAQPage는 mainEntity입니다.',
+      'fix.h1': '페이지마다 H1 하나에, 사람이 검색할 법한 문장으로 주제를 적으세요.',
+      'fix.h2q': 'H2를 질문으로 바꾸세요. “검진 비용은 얼마인가요?”, “한국 보험도 받나요?”. 각 질문 아래 두 문장 안에 답하세요.',
+      'fix.meta-desc': '120~155자로 약속과 지역·업종을 담으세요. 엔진이 클릭 전에 보여 주는 문장입니다.',
+      'fix.canonical': '<link rel="canonical" href="https://your-domain/page">를 넣어 중복 URL이 신호를 나누지 않게 하세요.',
+      'fix.summary': '홍보 문단보다 먼저 40~60단어로 페이지 질문에 직접 답하세요. AI 시스템은 그 블록을 인용합니다.',
+      'fix.words': '서비스, 가격, 절차, 인력, 위치, FAQ 같은 실제 내용을 채우세요. 얇은 페이지는 인용할 것이 없습니다.',
+      'fix.lang-title': '<html lang="ko"> 또는 “en”을 지정하고, 페이지마다 15~65자 고유 제목을 쓰세요.',
+      'fix.lang-signals': '두 언어를 운영한다면 각 버전에 hreflang을 추가하고 JSON-LD에 “inLanguage”를 넣으세요. 한영 사이트는 이 신호가 없으면 하나의 뒤섞인 페이지로 취급될 수 있습니다.',
+      'fix.generic': '이 항목을 고친 뒤 다시 진단해 점수를 확인하세요.',
+
+      'gen.placeholder.name': '사이트 이름',
+      'gen.placeholder.desc': '무엇을, 누구에게, 어디서 제공하는지 한 문장.',
+      'gen.placeholder.answer': '40~60단어의 짧고 사실적인 답변.'
+    }
+  };
+
+  const FAQ_ITEMS = [
+    ['faq.q1', 'faq.a1'], ['faq.q2', 'faq.a2'], ['faq.q3', 'faq.a3'],
+    ['faq.q4', 'faq.a4'], ['faq.q5', 'faq.a5'], ['faq.q6', 'faq.a6']
+  ];
+
+  function detectInitialLang() {
+    try {
+      if (typeof location !== 'undefined' && location.search) {
+        const qp = new URLSearchParams(location.search).get('lang');
+        if (qp === 'ko' || qp === 'en') return qp;
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      const saved = localStorage.getItem('aeo-lang');
+      if (saved === 'ko' || saved === 'en') return saved;
+    } catch (e) { /* ignore */ }
+    try {
+      if ((navigator.language || 'en').toLowerCase().indexOf('ko') === 0) return 'ko';
+    } catch (e) { /* ignore */ }
+    return 'en';
+  }
+
+  let LANG = detectInitialLang();
+
+  function t(key, params) {
+    const d = I18N[LANG] || I18N.en;
+    let s = d[key] != null ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
+    if (params) {
+      s = String(s).replace(/\{(\w+)\}/g, function (m, k) {
+        return params[k] != null ? String(params[k]) : m;
+      });
+    }
+    return s;
+  }
+
+  function getLang() { return LANG; }
+
+  function setLang(lang, opts) {
+    LANG = (lang === 'ko') ? 'ko' : 'en';
+    if (typeof document !== 'undefined' && document.documentElement) {
+      document.documentElement.setAttribute('lang', LANG);
+      if (!opts || opts.persist !== false) {
+        try { localStorage.setItem('aeo-lang', LANG); } catch (e) { /* ignore */ }
+      }
+      applyI18n();
+    }
+    return LANG;
+  }
+
+  /* =========================================================
+     Small helpers
+     ========================================================= */
+  function escapeHtml(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function cleanText(s) {
+    return String(s == null ? '' : s).replace(/\s+/g, ' ').trim();
+  }
+
+  function truncate(s, n) {
+    const str = cleanText(s);
+    return str.length > n ? str.slice(0, n - 1).trim() + '…' : str;
+  }
+
+  const QUESTION_START_EN = /^(how|what|why|when|where|who|which|can|could|do|does|did|is|are|was|were|should|will|would|may|must)\b/i;
+  const QUESTION_START_KO = /^(뭐|무엇|어떻게|왜|언제|어디|누가|누구|얼마|가능|혹시|몇)/;
+  const QUESTION_END_KO = /(나요|까요|가요|인가요|있나요|되나요|할까요|일까요|인지요)\s*$/;
+
+  function isQuestion(text) {
+    const s = cleanText(text);
+    if (!s) return false;
+    if (s.endsWith('?')) return true;
+    if (QUESTION_START_EN.test(s)) return true;
+    if (QUESTION_START_KO.test(s)) return true;
+    // Korean question endings do not always carry a question mark
+    return QUESTION_END_KO.test(s);
+  }
+
+  function classifyGrade(score) {
+    if (score == null || isNaN(score)) return { key: 'none', tone: 'skip', letter: '–' };
+    const s = Math.max(0, Math.min(100, score));
+    if (s >= 90) return { key: 'a', tone: 'good', letter: 'A' };
+    if (s >= 75) return { key: 'b', tone: 'good', letter: 'B' };
+    if (s >= 55) return { key: 'c', tone: 'warn', letter: 'C' };
+    if (s >= 35) return { key: 'd', tone: 'warn', letter: 'D' };
+    return { key: 'e', tone: 'bad', letter: 'E' };
+  }
+
+  function normalizeUrl(input) {
+    let s = String(input == null ? '' : input).trim();
+    if (!s) return { ok: false, error: 'empty' };
+    if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
+    try {
+      const u = new URL(s);
+      if (!/^https?:$/.test(u.protocol)) return { ok: false, error: 'protocol' };
+      if (!u.hostname || u.hostname.indexOf('.') === -1) return { ok: false, error: 'host' };
+      return { ok: true, url: u.toString(), origin: u.origin };
+    } catch (e) {
+      return { ok: false, error: 'parse' };
+    }
+  }
+
+  /* =========================================================
+     robots.txt parsing
+     ========================================================= */
+  function pathToRegExp(p) {
+    const anchored = p.endsWith('$');
+    const body = anchored ? p.slice(0, -1) : p;
+    let out = '';
+    for (const ch of body) {
+      if (ch === '*') out += '.*';
+      else if ('\\^$.|?*+()[]{}'.indexOf(ch) !== -1) out += '\\' + ch;
+      else out += ch;
+    }
+    return new RegExp('^' + out + (anchored ? '$' : ''));
+  }
+
+  function parseRobotsTxt(text) {
+    const groups = [];
+    const sitemaps = [];
+    let current = null;
+    let inAgents = false;
+    const lines = String(text == null ? '' : text).replace(/^\uFEFF/, '').split(/\r?\n/);
+
+    for (const raw of lines) {
+      const line = raw.replace(/#.*$/, '').trim();
+      if (!line) continue;
+      const ci = line.indexOf(':');
+      if (ci < 0) continue;
+      const field = line.slice(0, ci).trim().toLowerCase();
+      const value = line.slice(ci + 1).trim();
+
+      if (field === 'user-agent') {
+        if (!inAgents || !current) {
+          current = { agents: [], rules: [] };
+          groups.push(current);
+        }
+        if (value) current.agents.push(value.toLowerCase());
+        inAgents = true;
+      } else if (field === 'allow' || field === 'disallow') {
+        if (!current) {
+          current = { agents: ['*'], rules: [] };
+          groups.push(current);
+        }
+        current.rules.push({ type: field, path: value });
+        inAgents = false;
+      } else if (field === 'sitemap') {
+        if (value) sitemaps.push(value);
+        inAgents = false;
+      } else {
+        inAgents = false;
+      }
+    }
+    return { groups, sitemaps, hasContent: groups.length > 0 || sitemaps.length > 0 };
+  }
+
+  function applicableGroups(groups, bot) {
+    const b = String(bot).toLowerCase();
+    const specific = groups.filter(function (g) {
+      return g.agents.some(function (a) { return a && a !== '*' && (b === a || b.indexOf(a) === 0); });
+    });
+    if (specific.length) return { groups: specific, explicit: true };
+    const wildcard = groups.filter(function (g) { return g.agents.indexOf('*') !== -1; });
+    return { groups: wildcard, explicit: false };
+  }
+
+  function matchRule(rules, path) {
+    let best = null;
+    for (const r of rules) {
+      if (!r.path) continue;
+      let re;
+      try { re = pathToRegExp(r.path); } catch (e) { continue; }
+      if (re.test(path)) {
+        const len = r.path.replace(/\$$/, '').length;
+        if (!best || len > best.len || (len === best.len && r.type === 'allow')) {
+          best = { rule: r, len: len };
+        }
+      }
+    }
+    return best ? best.rule : null;
+  }
+
+  const GLOBAL_BOTS = [
+    { token: 'GPTBot', labelKey: 'chk.bot.GPTBot' },
+    { token: 'OAI-SearchBot', labelKey: 'chk.bot.OAI-SearchBot' },
+    { token: 'ClaudeBot', labelKey: 'chk.bot.ClaudeBot' },
+    { token: 'PerplexityBot', labelKey: 'chk.bot.PerplexityBot' },
+    { token: 'Google-Extended', labelKey: 'chk.bot.Google-Extended' }
+  ];
+  const KOREAN_BOTS = ['Yeti', 'kakaotalk-scrap', 'Daumoa'];
+
+  function evaluateCrawlerAccess(robotsText) {
+    const src = String(robotsText == null ? '' : robotsText);
+    const hasRobots = src.trim().length > 0;
+    const parsed = parseRobotsTxt(src);
+    const checks = [];
+    let points = 0;
+
+    function read(bot) {
+      if (!hasRobots) return { allowed: true, explicit: false, rule: null };
+      const sel = applicableGroups(parsed.groups, bot);
+      const rule = matchRule(sel.groups.reduce(function (acc, g) { return acc.concat(g.rules); }, []), '/');
+      return {
+        allowed: rule ? rule.type === 'allow' : true,
+        explicit: sel.explicit,
+        rule: rule ? rule.path : null
+      };
+    }
+
+    for (const bot of GLOBAL_BOTS) {
+      const r = read(bot.token);
+      let status, pts, detailKey, detailParams;
+      if (!hasRobots) {
+        status = 'warn'; pts = 3; detailKey = 'dt.bot.none';
+      } else if (!r.allowed) {
+        status = 'fail'; pts = 0; detailKey = 'dt.bot.blocked'; detailParams = { rule: r.rule };
+      } else if (r.explicit) {
+        status = 'pass'; pts = 4; detailKey = 'dt.bot.explicit'; detailParams = { bot: bot.token };
+      } else {
+        status = 'warn'; pts = 3; detailKey = 'dt.bot.default'; detailParams = { bot: bot.token };
+      }
+      points += pts;
+      checks.push({
+        id: 'bot-' + bot.token.toLowerCase(),
+        labelKey: bot.labelKey,
+        status: status, points: pts, max: 4,
+        detailKey: detailKey, detailParams: detailParams,
+        fixKey: 'fix.bot.global', fixParams: { bot: bot.token },
+        bot: bot.token, allowed: r.allowed, rule: r.rule
+      });
+    }
+
+    const kr = KOREAN_BOTS.map(function (b) { return { bot: b, r: read(b) }; });
+    const krAllowed = kr.filter(function (x) { return x.r.allowed; });
+    const krBlocked = kr.filter(function (x) { return !x.r.allowed; }).map(function (x) { return x.bot; });
+    const yetiBlocked = krBlocked.indexOf('Yeti') !== -1;
+    let krStatus, krPts, krDetail, krParams;
+    if (!hasRobots) {
+      krStatus = 'warn'; krPts = 8; krDetail = 'dt.bot.none';
+    } else if (krAllowed.length === 3) {
+      krStatus = 'pass'; krPts = 10; krDetail = 'dt.bot.kr.all';
+    } else if (yetiBlocked) {
+      krStatus = 'fail'; krPts = 0; krDetail = 'dt.bot.kr.yeti';
+      krParams = { blocked: krBlocked.join(', ') };
+    } else {
+      krStatus = 'warn'; krPts = 5; krDetail = 'dt.bot.kr.some';
+      krParams = { allowed: krAllowed.length, blocked: krBlocked.join(', ') };
+    }
+    points += krPts;
+    checks.push({
+      id: 'bot-korean',
+      labelKey: 'chk.bot.korean',
+      status: krStatus, points: krPts, max: 10,
+      detailKey: krDetail, detailParams: krParams,
+      fixKey: 'fix.bot.korean',
+      bots: KOREAN_BOTS, allowed: krAllowed.length === 3, rule: null
+    });
+
+    const status = worstStatus(checks);
+    return {
+      hasRobots: hasRobots,
+      sitemaps: parsed.sitemaps,
+      groups: parsed.groups,
+      checks: checks,
+      points: points,
+      max: 30,
+      status: status
+    };
+  }
+
+  /* =========================================================
+     HTML analysis
+     ========================================================= */
+  const REQUIRED_FIELDS = {
+    Organization: ['name', 'url'],
+    WebSite: ['name', 'url'],
+    SoftwareApplication: ['name', 'offers'],
+    Product: ['name', 'offers'],
+    LocalBusiness: ['name', 'address'],
+    Service: ['name'],
+    FAQPage: ['mainEntity'],
+    HowTo: ['name', 'step'],
+    Article: ['headline'],
+    BlogPosting: ['headline'],
+    NewsArticle: ['headline'],
+    WebPage: ['name'],
+    Person: ['name'],
+    BreadcrumbList: ['itemListElement']
+  };
+
+  const PRIMARY_TYPES = ['Product', 'SoftwareApplication', 'LocalBusiness', 'Service', 'Article', 'BlogPosting', 'NewsArticle', 'FAQPage', 'HowTo', 'Event', 'Course', 'MedicalWebPage'];
+
+  function normalizeType(t) {
+    const s = String(t || '');
+    const parts = s.split('/');
+    return parts[parts.length - 1];
+  }
+
+  function collectEntities(node, out) {
+    if (!node) return;
+    if (Array.isArray(node)) {
+      for (const item of node) collectEntities(item, out);
+      return;
+    }
+    if (typeof node !== 'object') return;
+    if (Array.isArray(node['@graph'])) collectEntities(node['@graph'], out);
+    const type = node['@type'];
+    if (type) {
+      const types = Array.isArray(type) ? type : [type];
+      out.push({ types: types.map(normalizeType), node: node });
+    }
+    for (const key of Object.keys(node)) {
+      if (key === '@graph') continue;
+      const v = node[key];
+      if (v && typeof v === 'object') collectEntities(v, out);
+    }
+  }
+
+  function hasFieldValue(node, field) {
+    if (!node) return false;
+    const v = node[field];
+    if (v == null) return false;
+    if (typeof v === 'string') return v.trim().length > 0;
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === 'object') {
+      if (typeof v['@value'] === 'string') return v['@value'].trim().length > 0;
+      return Object.keys(v).length > 0;
+    }
+    return true;
+  }
+
+  function analyzeHtml(html) {
+    const src = String(html == null ? '' : html);
+    if (!src.trim()) return { ok: false, error: 'empty' };
+
+    let doc;
+    try {
+      doc = new DOMParser().parseFromString(src, 'text/html');
+    } catch (e) {
+      return { ok: false, error: 'parse' };
+    }
+    if (!doc) return { ok: false, error: 'parse' };
+
+    const body = doc.body || doc.documentElement;
+    const metaContent = function (name) {
+      const metas = doc.querySelectorAll('meta');
+      for (const m of metas) {
+        const n = (m.getAttribute('name') || '').toLowerCase();
+        if (n === name) return m.getAttribute('content') || '';
+      }
+      return '';
+    };
+
+    const title = cleanText(doc.title || '');
+    const description = cleanText(metaContent('description'));
+    let canonical = '';
+    for (const l of doc.querySelectorAll('link')) {
+      if ((l.getAttribute('rel') || '').toLowerCase() === 'canonical') {
+        canonical = l.getAttribute('href') || '';
+        break;
+      }
+    }
+
+    let ogCount = 0;
+    let twitterCard = '';
+    for (const m of doc.querySelectorAll('meta')) {
+      const prop = (m.getAttribute('property') || '').toLowerCase();
+      const name = (m.getAttribute('name') || '').toLowerCase();
+      if (prop.indexOf('og:') === 0) ogCount++;
+      if (name === 'twitter:card') twitterCard = m.getAttribute('content') || '';
+    }
+
+    const h1 = [];
+    for (const el of doc.querySelectorAll('h1')) {
+      const txt = cleanText(el.textContent);
+      if (txt) h1.push(txt);
+    }
+    const h2 = [];
+    for (const el of doc.querySelectorAll('h2')) {
+      const txt = cleanText(el.textContent);
+      if (txt) h2.push(txt);
+    }
+    const questionH2 = h2.filter(isQuestion);
+
+    const paragraphs = [];
+    for (const p of body.querySelectorAll('p')) {
+      const txt = cleanText(p.textContent);
+      if (txt) paragraphs.push({ text: txt, words: txt.split(/\s+/).filter(Boolean).length });
+    }
+
+    let summaryText = '';
+    let summaryWords = 0;
+    for (const p of paragraphs.slice(0, 4)) {
+      if (p.words >= 25) { summaryText = p.text; summaryWords = p.words; break; }
+    }
+    if (!summaryText) {
+      for (const el of body.querySelectorAll('[class],[id]')) {
+        const cls = (el.getAttribute('class') || '') + ' ' + (el.getAttribute('id') || '');
+        if (/summary|lead|answer|tldr|intro|dek/i.test(cls)) {
+          const txt = cleanText(el.textContent);
+          const w = txt.split(/\s+/).filter(Boolean).length;
+          if (w >= 10) { summaryText = txt; summaryWords = w; break; }
+        }
+      }
+    }
+
+    const clone = body.cloneNode(true);
+    for (const junk of clone.querySelectorAll('script,style,noscript,template,svg,iframe')) {
+      junk.parentNode.removeChild(junk);
+    }
+    const visible = cleanText(clone.textContent || '');
+    const wordCount = visible ? visible.split(/\s+/).filter(Boolean).length : 0;
+
+    const hreflang = [];
+    for (const l of doc.querySelectorAll('link')) {
+      const rel = (l.getAttribute('rel') || '').toLowerCase();
+      const hl = l.getAttribute('hreflang');
+      if (rel === 'alternate' && hl) hreflang.push({ hreflang: hl, href: l.getAttribute('href') || '' });
+    }
+
+    const jsonLd = { blocks: 0, valid: 0, parseErrors: [], entities: [], types: [] };
+    const scripts = doc.querySelectorAll('script');
+    for (const s of scripts) {
+      const type = (s.getAttribute('type') || '').toLowerCase().trim();
+      if (type !== 'application/ld+json') continue;
+      const txt = s.textContent || '';
+      if (!txt.trim()) continue;
+      jsonLd.blocks++;
+      try {
+        const data = JSON.parse(txt);
+        const ents = [];
+        collectEntities(data, ents);
+        jsonLd.valid++;
+        for (const e of ents) jsonLd.entities.push(e);
+      } catch (err) {
+        jsonLd.parseErrors.push({ message: String(err && err.message || 'invalid JSON'), snippet: truncate(txt, 120) });
+      }
+    }
+    const typeSet = [];
+    for (const e of jsonLd.entities) {
+      for (const ty of e.types) if (typeSet.indexOf(ty) === -1) typeSet.push(ty);
+    }
+    jsonLd.types = typeSet;
+
+    const missingFields = [];
+    for (const e of jsonLd.entities) {
+      for (const ty of e.types) {
+        const req = REQUIRED_FIELDS[ty];
+        if (!req) continue;
+        const missing = req.filter(function (f) { return !hasFieldValue(e.node, f); });
+        if (missing.length) missingFields.push({ type: ty, missing: missing });
+      }
+    }
+
+    const inLanguage = [];
+    for (const e of jsonLd.entities) {
+      const v = e.node && e.node.inLanguage;
+      if (!v) continue;
+      const arr = Array.isArray(v) ? v : [v];
+      for (const l of arr) {
+        const val = typeof l === 'string' ? l : (l && (l.alternateName || l.name || l['@value'])) || '';
+        if (val && inLanguage.indexOf(val) === -1) inLanguage.push(val);
+      }
+    }
+
+    const links = [];
+    const seenHref = {};
+    for (const a of body.querySelectorAll('a[href]')) {
+      const href = a.getAttribute('href') || '';
+      const txt = cleanText(a.textContent);
+      if (!href || href.charAt(0) === '#' || /^javascript:/i.test(href)) continue;
+      if (txt.length < 3 || txt.length > 70) continue;
+      if (seenHref[href]) continue;
+      seenHref[href] = true;
+      links.push({ text: txt, href: href });
+      if (links.length >= 12) break;
+    }
+
+    let imagesTotal = 0;
+    let imagesNoAlt = 0;
+    for (const img of doc.querySelectorAll('img')) {
+      imagesTotal++;
+      if (!img.getAttribute('alt')) imagesNoAlt++;
+    }
+
+    const lang = (doc.documentElement.getAttribute('lang') || '').trim();
+    const robotsMeta = (metaContent('robots') + ' ' + metaContent('googlebot')).toLowerCase();
+
+    return {
+      ok: true,
+      title: title,
+      titleLength: title.length,
+      description: description,
+      descriptionLength: description.length,
+      canonical: canonical,
+      lang: lang,
+      noindex: robotsMeta.indexOf('noindex') !== -1,
+      ogCount: ogCount,
+      twitterCard: twitterCard,
+      h1: h1,
+      h2: h2,
+      h3Count: doc.querySelectorAll('h3').length,
+      questionH2Count: questionH2.length,
+      questionRatio: h2.length ? questionH2.length / h2.length : 0,
+      paragraphs: paragraphs.length,
+      summaryText: summaryText,
+      summaryWords: summaryWords,
+      wordCount: wordCount,
+      charCount: visible.length,
+      hreflang: hreflang,
+      inLanguage: inLanguage,
+      jsonLd: jsonLd,
+      missingFields: missingFields,
+      links: links,
+      imagesTotal: imagesTotal,
+      imagesNoAlt: imagesNoAlt
+    };
+  }
+
+  /* =========================================================
+     llms.txt analysis
+     ========================================================= */
+  const LINK_RE = /^\s*[-*]\s+\[([^\]]+)\]\(([^)\s]+)\)\s*(?::\s*(.+))?$/;
+
+  function analyzeLlmsTxt(text) {
+    const src = String(text == null ? '' : text).replace(/^\uFEFF/, '');
+    const exists = src.trim().length > 0;
+    const lines = src.split(/\r?\n/);
+    let title = '';
+    let summary = '';
+    const sections = [];
+    const links = [];
+
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (!title) {
+        const m = line.match(/^#\s+(.+)$/);
+        if (m) { title = cleanText(m[1]); continue; }
+      }
+      const h2 = line.match(/^##\s+(.+)$/);
+      if (h2) { sections.push(cleanText(h2[1])); continue; }
+      if (!summary) {
+        const bq = line.match(/^>\s*(.+)$/);
+        if (bq) { summary = cleanText(bq[1]); continue; }
+      }
+      const lk = line.match(LINK_RE);
+      if (lk) {
+        links.push({ title: cleanText(lk[1]), href: lk[2], desc: cleanText(lk[3] || '') });
+      }
+    }
+
+    const described = links.filter(function (l) { return l.desc.length > 0; }).length;
+    const hasOptional = sections.some(function (s) { return /optional|선택/i.test(s); });
+    const checks = [];
+
+    checks.push({
+      id: 'llms-exists', labelKey: 'chk.llms.exists',
+      status: exists ? 'pass' : 'fail', points: exists ? 5 : 0, max: 5,
+      detailKey: exists ? 'dt.llms.ok' : 'dt.llms.none',
+      detailParams: exists ? { chars: src.trim().length, lines: lines.length } : null,
+      fixKey: 'fix.llms.exists'
+    });
+    checks.push({
+      id: 'llms-title', labelKey: 'chk.llms.title',
+      status: title ? 'pass' : 'fail', points: title ? 4 : 0, max: 4,
+      detailKey: title ? 'dt.llms.title.ok' : 'dt.llms.title.no',
+      detailParams: title ? { title: truncate(title, 80) } : null,
+      fixKey: 'fix.llms.title'
+    });
+    checks.push({
+      id: 'llms-summary', labelKey: 'chk.llms.summary',
+      status: summary ? 'pass' : 'fail', points: summary ? 3 : 0, max: 3,
+      detailKey: summary ? 'dt.llms.summary.ok' : 'dt.llms.summary.no',
+      detailParams: summary ? { text: truncate(summary, 100) } : null,
+      fixKey: 'fix.llms.summary'
+    });
+    const secPts = sections.length >= 1 ? 3 : 0;
+    checks.push({
+      id: 'llms-sections', labelKey: 'chk.llms.sections',
+      status: secPts ? 'pass' : (sections.length ? 'warn' : 'fail'),
+      points: secPts, max: 3,
+      detailKey: secPts || sections.length ? 'dt.llms.sections.ok' : 'dt.llms.sections.no',
+      detailParams: sections.length ? { n: sections.length, list: truncate(sections.join(', '), 90) } : null,
+      fixKey: 'fix.llms.sections'
+    });
+    let linkPts = 0, linkStatus = 'fail', linkKey = 'dt.llms.links.no';
+    if (links.length >= 3 && described >= 3) { linkPts = 5; linkStatus = 'pass'; linkKey = 'dt.llms.links.ok'; }
+    else if (links.length >= 1) { linkPts = 2; linkStatus = 'warn'; linkKey = 'dt.llms.links.partial'; }
+    checks.push({
+      id: 'llms-links', labelKey: 'chk.llms.links',
+      status: linkStatus, points: linkPts, max: 5,
+      detailKey: linkKey,
+      detailParams: links.length ? { n: links.length, d: described } : null,
+      fixKey: 'fix.llms.links'
+    });
+
+    const points = checks.reduce(function (a, c) { return a + c.points; }, 0);
+    return {
+      exists: exists,
+      title: title,
+      summary: summary,
+      sections: sections,
+      links: links,
+      describedLinks: described,
+      hasOptionalSection: hasOptional,
+      checks: checks,
+      points: points,
+      max: 20,
+      status: worstStatus(checks)
+    };
+  }
+
+  /* =========================================================
+     Schema + content checks
+     ========================================================= */
+  function worstStatus(checks) {
+    let s = 'pass';
+    for (const c of checks) {
+      if (c.status === 'fail') return 'fail';
+      if (c.status === 'warn') s = 'warn';
+      if (c.status === 'skip' && s === 'pass') s = 'skip';
+    }
+    return s;
+  }
+
+  function buildSchemaChecks(page) {
+    const jl = page.jsonLd;
+    const checks = [];
+    const types = jl.types || [];
+    const hasOrg = types.indexOf('Organization') !== -1 || types.indexOf('WebSite') !== -1;
+    const primary = types.filter(function (ty) { return PRIMARY_TYPES.indexOf(ty) !== -1; });
+    const answer = types.filter(function (ty) { return ty === 'FAQPage' || ty === 'HowTo'; });
+    const hasEntities = jl.entities.length > 0;
+
+    let anyStatus, anyPts, anyKey, anyParams;
+    if (jl.valid > 0) {
+      anyStatus = 'pass'; anyPts = 7; anyKey = 'dt.schema.any.ok';
+      anyParams = { n: jl.valid, types: truncate(types.join(', ') || '—', 80) };
+    } else if (jl.blocks > 0) {
+      anyStatus = 'fail'; anyPts = 0; anyKey = 'dt.schema.any.invalid'; anyParams = { n: jl.blocks };
+    } else {
+      anyStatus = 'fail'; anyPts = 0; anyKey = 'dt.schema.any.none';
+    }
+    checks.push({ id: 'schema-any', labelKey: 'chk.schema.any', status: anyStatus, points: anyPts, max: 7, detailKey: anyKey, detailParams: anyParams, fixKey: 'fix.schema.any' });
+
+    checks.push({
+      id: 'schema-org', labelKey: 'chk.schema.org',
+      status: hasOrg ? 'pass' : 'fail', points: hasOrg ? 5 : 0, max: 5,
+      detailKey: hasOrg ? 'dt.schema.org.ok' : 'dt.schema.org.no',
+      detailParams: hasOrg ? { types: types.filter(function (x) { return x === 'Organization' || x === 'WebSite'; }).join(', ') } : null,
+      fixKey: 'fix.schema.org'
+    });
+
+    checks.push({
+      id: 'schema-primary', labelKey: 'chk.schema.primary',
+      status: primary.length ? 'pass' : 'fail', points: primary.length ? 6 : 0, max: 6,
+      detailKey: primary.length ? 'dt.schema.primary.ok' : 'dt.schema.primary.no',
+      detailParams: primary.length ? { types: primary.join(', ') } : null,
+      fixKey: 'fix.schema.primary'
+    });
+
+    checks.push({
+      id: 'schema-faq', labelKey: 'chk.schema.faq',
+      status: answer.length ? 'pass' : 'fail', points: answer.length ? 4 : 0, max: 4,
+      detailKey: answer.length ? 'dt.schema.faq.ok' : 'dt.schema.faq.no',
+      detailParams: answer.length ? { types: answer.join(', ') } : null,
+      fixKey: 'fix.schema.faq'
+    });
+
+    let fieldPts = 0, fieldStatus = 'fail', fieldKey = 'dt.schema.fields.none', fieldParams = null;
+    const miss = page.missingFields || [];
+    if (hasEntities && miss.length === 0) { fieldPts = 3; fieldStatus = 'pass'; fieldKey = 'dt.schema.fields.ok'; }
+    else if (miss.length > 0 && miss.length <= 2) {
+      fieldPts = 1; fieldStatus = 'warn'; fieldKey = 'dt.schema.fields.missing';
+      fieldParams = { list: truncate(miss.map(function (m) { return m.type + ': ' + m.missing.join('/'); }).join('; '), 110) };
+    } else if (miss.length > 2) {
+      fieldPts = 0; fieldStatus = 'fail'; fieldKey = 'dt.schema.fields.missing';
+      fieldParams = { list: truncate(miss.map(function (m) { return m.type + ': ' + m.missing.join('/'); }).join('; '), 110) };
+    }
+    checks.push({ id: 'schema-fields', labelKey: 'chk.schema.fields', status: fieldStatus, points: fieldPts, max: 3, detailKey: fieldKey, detailParams: fieldParams, fixKey: 'fix.schema.fields' });
+
+    return checks;
+  }
+
+  function buildContentChecks(page) {
+    const checks = [];
+
+    let h1Status, h1Pts, h1Key, h1Params;
+    if (page.h1.length === 1) {
+      h1Status = 'pass'; h1Pts = 4; h1Key = 'dt.h1.ok'; h1Params = { text: truncate(page.h1[0], 80) };
+    } else if (page.h1.length > 1) {
+      h1Status = 'fail'; h1Pts = 0; h1Key = 'dt.h1.many'; h1Params = { n: page.h1.length, text: truncate(page.h1[0], 60) };
+    } else {
+      h1Status = 'fail'; h1Pts = 0; h1Key = 'dt.h1.none';
+    }
+    checks.push({ id: 'h1', labelKey: 'chk.h1', status: h1Status, points: h1Pts, max: 4, detailKey: h1Key, detailParams: h1Params, fixKey: 'fix.h1' });
+
+    const q = page.questionH2Count, n = page.h2.length;
+    const pct = Math.round(page.questionRatio * 100);
+    let h2Status, h2Pts, h2Key;
+    if (q >= 2 && page.questionRatio >= 0.4) { h2Status = 'pass'; h2Pts = 4; h2Key = 'dt.h2q.ok'; }
+    else if (q >= 1 && page.questionRatio >= 0.2) { h2Status = 'warn'; h2Pts = 2; h2Key = 'dt.h2q.low'; }
+    else { h2Status = 'fail'; h2Pts = 0; h2Key = n ? 'dt.h2q.none' : 'dt.h2q.none'; }
+    checks.push({ id: 'h2q', labelKey: 'chk.h2q', status: h2Status, points: h2Pts, max: 4, detailKey: h2Key, detailParams: { q: q, n: n, pct: pct }, fixKey: 'fix.h2q' });
+
+    let dStatus, dPts, dKey, dParams;
+    const dl = page.descriptionLength;
+    if (dl >= 50 && dl <= 160) { dStatus = 'pass'; dPts = 4; dKey = 'dt.desc.ok'; dParams = { n: dl, text: truncate(page.description, 90) }; }
+    else if (dl > 0 && dl < 50) { dStatus = 'warn'; dPts = 2; dKey = 'dt.desc.short'; dParams = { n: dl }; }
+    else if (dl > 160) { dStatus = 'warn'; dPts = 2; dKey = 'dt.desc.long'; dParams = { n: dl }; }
+    else { dStatus = 'fail'; dPts = 0; dKey = 'dt.desc.none'; }
+    checks.push({ id: 'meta-desc', labelKey: 'chk.meta-desc', status: dStatus, points: dPts, max: 4, detailKey: dKey, detailParams: dParams, fixKey: 'fix.meta-desc' });
+
+    checks.push({
+      id: 'canonical', labelKey: 'chk.canonical',
+      status: page.canonical ? 'pass' : 'fail', points: page.canonical ? 3 : 0, max: 3,
+      detailKey: page.canonical ? 'dt.canonical.ok' : 'dt.canonical.no',
+      detailParams: page.canonical ? { url: truncate(page.canonical, 90) } : null,
+      fixKey: 'fix.canonical'
+    });
+
+    let sStatus, sPts, sKey, sParams;
+    if (page.summaryWords >= 25) { sStatus = 'pass'; sPts = 4; sKey = 'dt.summary.ok'; sParams = { n: page.summaryWords, text: truncate(page.summaryText, 90) }; }
+    else if (page.summaryWords > 0) { sStatus = 'warn'; sPts = 2; sKey = 'dt.summary.short'; sParams = { n: page.summaryWords }; }
+    else { sStatus = 'fail'; sPts = 0; sKey = 'dt.summary.no'; }
+    checks.push({ id: 'summary', labelKey: 'chk.summary', status: sStatus, points: sPts, max: 4, detailKey: sKey, detailParams: sParams, fixKey: 'fix.summary' });
+
+    let wStatus, wPts, wKey;
+    const korean = (page.lang || '').toLowerCase().indexOf('ko') === 0;
+    const enoughText = page.wordCount >= 300 || (korean && page.charCount >= 900);
+    const someText = page.wordCount >= 150 || (korean && page.charCount >= 450);
+    if (enoughText) { wStatus = 'pass'; wPts = 2; wKey = 'dt.words.ok'; }
+    else if (someText) { wStatus = 'warn'; wPts = 1; wKey = 'dt.words.low'; }
+    else { wStatus = 'fail'; wPts = 0; wKey = 'dt.words.none'; }
+    checks.push({ id: 'words', labelKey: 'chk.words', status: wStatus, points: wPts, max: 2, detailKey: wKey, detailParams: { n: page.wordCount, c: page.charCount }, fixKey: 'fix.words' });
+
+    const goodTitle = page.titleLength >= 15 && page.titleLength <= 65;
+    let ltStatus, ltPts, ltKey, ltParams;
+    if (page.lang && goodTitle) { ltStatus = 'pass'; ltPts = 2; ltKey = 'dt.lang-title.ok'; ltParams = { lang: page.lang, n: page.titleLength }; }
+    else if (page.lang || goodTitle) { ltStatus = 'warn'; ltPts = 1; ltKey = 'dt.lang-title.partial'; }
+    else { ltStatus = 'fail'; ltPts = 0; ltKey = 'dt.lang-title.no'; }
+    checks.push({ id: 'lang-title', labelKey: 'chk.lang-title', status: ltStatus, points: ltPts, max: 2, detailKey: ltKey, detailParams: ltParams, fixKey: 'fix.lang-title' });
+
+    const hl = page.hreflang.length;
+    const il = page.inLanguage;
+    let lsStatus, lsPts, lsKey, lsParams;
+    if (hl >= 2 || il.length > 0) { lsStatus = 'pass'; lsPts = 2; lsKey = 'dt.lang-signals.ok'; lsParams = { n: hl, langs: truncate(il.join(', ') || (page.lang || '—'), 40) }; }
+    else if (page.lang) { lsStatus = 'warn'; lsPts = 0; lsKey = 'dt.lang-signals.one'; }
+    else { lsStatus = 'fail'; lsPts = 0; lsKey = 'dt.lang-signals.no'; }
+    checks.push({ id: 'lang-signals', labelKey: 'chk.lang-signals', status: lsStatus, points: lsPts, max: 2, detailKey: lsKey, detailParams: lsParams, fixKey: 'fix.lang-signals' });
+
+    return checks;
+  }
+
+  /* =========================================================
+     Score report
+     ========================================================= */
+  function scoreReport(input) {
+    input = input || {};
+    const html = typeof input.html === 'string' && input.html.trim() ? input.html : null;
+    const robots = typeof input.robotsTxt === 'string' ? input.robotsTxt : null;
+    const llms = typeof input.llmsTxt === 'string' ? input.llmsTxt : null;
+
+    const page = html !== null ? analyzeHtml(html) : null;
+    const crawler = robots !== null ? evaluateCrawlerAccess(robots) : null;
+    const llmsInfo = llms !== null ? analyzeLlmsTxt(llms) : null;
+
+    const categories = [];
+
+    if (crawler) {
+      categories.push({
+        id: 'crawler', labelKey: 'how.c1.h', weight: WEIGHTS.crawler,
+        earned: crawler.points, max: WEIGHTS.crawler,
+        status: worstStatus(crawler.checks), checks: crawler.checks
+      });
+    } else {
+      categories.push({ id: 'crawler', labelKey: 'how.c1.h', weight: WEIGHTS.crawler, earned: 0, max: WEIGHTS.crawler, status: 'skip', skipped: true, checks: [] });
+    }
+
+    if (llmsInfo) {
+      categories.push({
+        id: 'llms', labelKey: 'how.c2.h', weight: WEIGHTS.llms,
+        earned: llmsInfo.points, max: WEIGHTS.llms,
+        status: worstStatus(llmsInfo.checks), checks: llmsInfo.checks
+      });
+    } else {
+      categories.push({ id: 'llms', labelKey: 'how.c2.h', weight: WEIGHTS.llms, earned: 0, max: WEIGHTS.llms, status: 'skip', skipped: true, checks: [] });
+    }
+
+    if (page) {
+      const schemaChecks = buildSchemaChecks(page);
+      categories.push({
+        id: 'schema', labelKey: 'how.c3.h', weight: WEIGHTS.schema,
+        earned: schemaChecks.reduce(function (a, c) { return a + c.points; }, 0), max: WEIGHTS.schema,
+        status: worstStatus(schemaChecks), checks: schemaChecks
+      });
+      const contentChecks = buildContentChecks(page);
+      categories.push({
+        id: 'content', labelKey: 'how.c4.h', weight: WEIGHTS.content,
+        earned: contentChecks.reduce(function (a, c) { return a + c.points; }, 0), max: WEIGHTS.content,
+        status: worstStatus(contentChecks), checks: contentChecks
+      });
+    } else {
+      categories.push({ id: 'schema', labelKey: 'how.c3.h', weight: WEIGHTS.schema, earned: 0, max: WEIGHTS.schema, status: 'skip', skipped: true, checks: [] });
+      categories.push({ id: 'content', labelKey: 'how.c4.h', weight: WEIGHTS.content, earned: 0, max: WEIGHTS.content, status: 'skip', skipped: true, checks: [] });
+    }
+
+    for (const c of categories) {
+      c.earned = Math.max(0, Math.min(c.max, c.earned));
+      if (!c.skipped) c.status = c.earned === c.max ? 'pass' : (worstStatus(c.checks) === 'pass' ? 'warn' : worstStatus(c.checks));
+    }
+
+    const scored = categories.filter(function (c) { return !c.skipped; });
+    const available = scored.reduce(function (a, c) { return a + c.max; }, 0);
+    const earned = scored.reduce(function (a, c) { return a + c.earned; }, 0);
+    const score = available > 0 ? Math.max(0, Math.min(100, Math.round(100 * earned / available))) : null;
+    let grade = classifyGrade(score);
+    // A whole failing category contradicts an "AI-search ready" grade.
+    if (grade.key === 'a' && scored.some(function (c) { return c.status === 'fail'; })) {
+      grade = { key: 'b', tone: 'good', letter: 'B' };
+    }
+
+    const actions = [];
+    for (const c of categories) {
+      for (const ch of c.checks) {
+        if (ch.status === 'fail' || ch.status === 'warn') {
+          const gain = ch.max - ch.points;
+          if (gain > 0) {
+            actions.push({
+              id: ch.id, category: c.id, status: ch.status,
+              labelKey: ch.labelKey, fixKey: ch.fixKey, fixParams: ch.fixParams,
+              gain: gain
+            });
+          }
+        }
+      }
+    }
+    actions.sort(function (a, b) {
+      if (b.gain !== a.gain) return b.gain - a.gain;
+      return a.status === 'fail' ? -1 : 1;
+    });
+
+    return {
+      score: score,
+      grade: grade,
+      earned: earned,
+      available: available,
+      categories: categories,
+      actions: actions.slice(0, 8),
+      skipped: categories.filter(function (c) { return c.skipped; }).map(function (c) { return c.labelKey; }),
+      facts: page ? {
+        title: page.title,
+        wordCount: page.wordCount,
+        h1: page.h1.length,
+        h2: page.h2.length,
+        questionH2: page.questionH2Count,
+        schemaTypes: page.jsonLd.types,
+        hreflang: page.hreflang.length,
+        descriptionLength: page.descriptionLength,
+        canonical: page.canonical
+      } : null,
+      meta: input.meta || {}
+    };
+  }
+
+  /* =========================================================
+     Checklist scoring
+     ========================================================= */
+  const CHECKLIST = [
+    { id: 'cl1', cat: 'crawler', points: 18, key: 'cl.1', fixKey: 'fix.bot.global', fixParams: { bot: 'GPTBot' } },
+    { id: 'cl2', cat: 'crawler', points: 6, key: 'cl.2', fixKey: 'fix.llms.sections' },
+    { id: 'cl3', cat: 'crawler', points: 6, key: 'cl.3', fixKey: 'fix.bot.global', fixParams: { bot: 'GPTBot' } },
+    { id: 'cl4', cat: 'llms', points: 8, key: 'cl.4', fixKey: 'fix.llms.exists' },
+    { id: 'cl5', cat: 'llms', points: 12, key: 'cl.5', fixKey: 'fix.llms.summary' },
+    { id: 'cl6', cat: 'schema', points: 8, key: 'cl.6', fixKey: 'fix.schema.any' },
+    { id: 'cl7', cat: 'schema', points: 6, key: 'cl.7', fixKey: 'fix.schema.org' },
+    { id: 'cl8', cat: 'schema', points: 11, key: 'cl.8', fixKey: 'fix.schema.faq' },
+    { id: 'cl9', cat: 'content', points: 6, key: 'cl.9', fixKey: 'fix.h1' },
+    { id: 'cl10', cat: 'content', points: 7, key: 'cl.10', fixKey: 'fix.h2q' },
+    { id: 'cl11', cat: 'content', points: 6, key: 'cl.11', fixKey: 'fix.meta-desc' },
+    { id: 'cl12', cat: 'content', points: 6, key: 'cl.12', fixKey: 'fix.summary' }
+  ];
+
+  const CAT_LABELS = { crawler: 'how.c1.h', llms: 'how.c2.h', schema: 'how.c3.h', content: 'how.c4.h' };
+
+  function scoreChecklist(answers) {
+    answers = answers || {};
+    const cats = ['crawler', 'llms', 'schema', 'content'].map(function (id) {
+      const items = CHECKLIST.filter(function (i) { return i.cat === id; });
+      const checks = items.map(function (it) {
+        const done = !!answers[it.id];
+        return {
+          id: it.id, labelKey: it.key, status: done ? 'pass' : 'fail',
+          points: done ? it.points : 0, max: it.points,
+          detailKey: done ? 'dt.cl.pass' : 'dt.cl.fail',
+          fixKey: it.fixKey, fixParams: it.fixParams
+        };
+      });
+      const earned = checks.reduce(function (a, c) { return a + c.points; }, 0);
+      const max = items.reduce(function (a, i) { return a + i.points; }, 0);
+      return {
+        id: id, labelKey: CAT_LABELS[id], earned: earned, max: max,
+        status: earned === max ? 'pass' : (earned === 0 ? 'fail' : 'warn'),
+        checks: checks
+      };
+    });
+    const earned = cats.reduce(function (a, c) { return a + c.earned; }, 0);
+    const score = Math.round(earned);
+    const actions = [];
+    for (const c of cats) for (const ch of c.checks) {
+      if (ch.status !== 'pass') actions.push({ id: ch.id, category: c.id, status: 'fail', labelKey: ch.labelKey, fixKey: ch.fixKey, fixParams: ch.fixParams, gain: ch.max });
+    }
+    actions.sort(function (a, b) { return b.gain - a.gain; });
+    return {
+      score: score, grade: classifyGrade(score), earned: earned, available: 100,
+      categories: cats, actions: actions.slice(0, 8), skipped: [],
+      facts: null, meta: { source: 'checklist' }, checklist: true
+    };
+  }
+
+  /* =========================================================
+     Generators
+     ========================================================= */
+  function mdSafe(s) {
+    const bs = String.fromCharCode(92);
+    return cleanText(s)
+      .split('[').join(bs + '[')
+      .split(']').join(bs + ']')
+      .split(bs + '](').join(bs + '] ' + bs + '(');
+  }
+
+  function generateLlmsTxt(opts) {
+    opts = opts || {};
+    const name = mdSafe(opts.name || t('gen.placeholder.name'));
+    const summary = cleanText(opts.summary || t('gen.placeholder.desc'));
+    const details = cleanText(opts.details || '');
+    const sections = Array.isArray(opts.sections) && opts.sections.length ? opts.sections : [{ heading: 'Key pages', links: opts.links || [] }];
+    const lines = ['# ' + name, '', '> ' + summary, ''];
+    if (details) { lines.push(details, ''); }
+    for (const sec of sections) {
+      lines.push('## ' + cleanText(sec.heading || 'Key pages'), '');
+      const links = Array.isArray(sec.links) ? sec.links : [];
+      if (!links.length) {
+        lines.push('- [' + name + '](https://example.com/): Replace with your main page.');
+      } else {
+        for (const l of links) {
+          const title = mdSafe(l.title || 'Page');
+          const href = String(l.href || l.url || 'https://example.com/').trim();
+          const desc = cleanText(l.desc || '');
+          lines.push('- [' + title + '](' + href + ')' + (desc ? ': ' + desc : ''));
+        }
+      }
+      lines.push('');
+    }
+    if (opts.optional && opts.optional.length) {
+      lines.push('## Optional', '');
+      for (const l of opts.optional) {
+        lines.push('- [' + mdSafe(l.title || 'Page') + '](' + String(l.href || '').trim() + ')' + (l.desc ? ': ' + cleanText(l.desc) : ''));
+      }
+      lines.push('');
+    }
+    return lines.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  }
+
+  function generateJsonLd(type, data) {
+    data = data || {};
+    const ctx = 'https://schema.org';
+    const name = cleanText(data.name || 'Your site');
+    const url = cleanText(data.url || 'https://example.com/');
+    const desc = cleanText(data.description || t('gen.placeholder.desc'));
+    switch (type) {
+      case 'Organization':
+        return {
+          '@context': ctx, '@type': 'Organization',
+          name: name, url: url, description: desc,
+          logo: data.logo || 'https://example.com/logo.png',
+          sameAs: data.sameAs || ['https://www.instagram.com/yourbrand']
+        };
+      case 'WebSite':
+        return { '@context': ctx, '@type': 'WebSite', name: name, url: url, description: desc, inLanguage: data.inLanguage || 'en' };
+      case 'SoftwareApplication':
+        return {
+          '@context': ctx, '@type': 'SoftwareApplication', name: name, url: url,
+          applicationCategory: data.applicationCategory || 'BusinessApplication',
+          operatingSystem: data.operatingSystem || 'Web',
+          description: desc,
+          offers: { '@type': 'Offer', price: String(data.price != null ? data.price : '0'), priceCurrency: data.currency || 'USD' }
+        };
+      case 'Product':
+        return {
+          '@context': ctx, '@type': 'Product', name: name, url: url, description: desc,
+          image: data.image || 'https://example.com/product.jpg',
+          brand: { '@type': 'Brand', name: data.brand || name },
+          offers: {
+            '@type': 'Offer', price: String(data.price != null ? data.price : '29.00'),
+            priceCurrency: data.currency || 'USD',
+            availability: 'https://schema.org/InStock', url: url
+          }
+        };
+      case 'LocalBusiness': {
+        const addr = data.address || {};
+        return {
+          '@context': ctx, '@type': data.businessType || 'LocalBusiness', name: name, url: url, description: desc,
+          telephone: data.telephone || '+1-000-000-0000',
+          address: {
+            '@type': 'PostalAddress',
+            streetAddress: addr.street || '123 Example St',
+            addressLocality: addr.city || 'Los Angeles',
+            addressRegion: addr.region || 'CA',
+            postalCode: addr.postalCode || '90001',
+            addressCountry: addr.country || 'US'
+          },
+          openingHours: data.openingHours || 'Mo-Fr 09:00-18:00',
+          inLanguage: data.inLanguage || 'ko'
+        };
+      }
+      case 'FAQPage': {
+        const faqs = Array.isArray(data.faqs) && data.faqs.length ? data.faqs : [
+          { q: t('gen.faq.q1'), a: t('gen.placeholder.answer') },
+          { q: t('gen.faq.q2'), a: t('gen.placeholder.answer') }
+        ];
+        return {
+          '@context': ctx, '@type': 'FAQPage',
+          mainEntity: faqs.map(function (f) {
+            return {
+              '@type': 'Question', name: cleanText(f.q),
+              acceptedAnswer: { '@type': 'Answer', text: cleanText(f.a) }
+            };
+          })
+        };
+      }
+      case 'HowTo':
+        return {
+          '@context': ctx, '@type': 'HowTo', name: name, description: desc,
+          step: (Array.isArray(data.steps) && data.steps.length ? data.steps : ['Step one', 'Step two', 'Step three']).map(function (s, i) {
+            return { '@type': 'HowToStep', position: i + 1, name: cleanText(s), text: cleanText(s) };
+          })
+        };
+      default:
+        return { '@context': ctx, '@type': 'Thing', name: name, url: url };
+    }
+  }
+
+  /* =========================================================
+     Rendering
+     ========================================================= */
+  function gainText(n) {
+    return t(n === 1 ? 'rep.gain.one' : 'rep.gain', { n: n });
+  }
+
+  function statusLabel(s) {
+    return t('state.' + (s || 'skip'));
+  }
+
+  function pctOf(cat) {
+    if (!cat || !cat.max) return 0;
+    return Math.max(0, Math.min(100, Math.round(100 * cat.earned / cat.max)));
+  }
+
+  function renderReport(report) {
+    if (!report) return '';
+    const score = report.score;
+    const grade = report.grade;
+    const tone = grade.tone;
+    const C = 2 * Math.PI * 54;
+    const dash = score == null ? C : C * (1 - Math.max(0, Math.min(100, score)) / 100);
+    const scoreText = score == null ? '—' : String(score);
+
+    let html = '<div class="report">';
+
+    html += '<div class="report-head">';
+    html += '<div class="gauge-wrap"><svg viewBox="0 0 132 132" role="img" aria-label="' + escapeHtml(t('rep.eyebrow') + ': ' + scoreText) + '">';
+    html += '<circle class="gauge-track" cx="66" cy="66" r="54"></circle>';
+    html += '<circle class="gauge-value" cx="66" cy="66" r="54" stroke-dasharray="' + C.toFixed(2) + '" stroke-dashoffset="' + dash.toFixed(2) + '"></circle>';
+    html += '</svg><div class="gauge-label"><span class="gauge-score">' + escapeHtml(scoreText) + '</span><span class="gauge-max">' + escapeHtml(t('rep.of')) + '</span></div></div>';
+
+    html += '<div class="report-headline">';
+    html += '<p class="eyebrow">' + escapeHtml(t('rep.eyebrow')) + '</p>';
+    html += '<div class="report-grade"><h2>' + escapeHtml(t('grade.' + grade.key)) + '</h2>';
+    html += '<span class="chip ' + (tone === 'skip' ? 'skip' : tone) + '">' + escapeHtml(grade.letter) + '</span>';
+    html += '</div>';
+
+    const meta = report.meta || {};
+    let sourceLine = t('rep.source.paste');
+    if (meta.source === 'url' && meta.url) sourceLine = t('rep.source.url', { url: meta.url });
+    else if (meta.source === 'sample' && meta.sampleNameKey) sourceLine = t('rep.source.sample', { name: t(meta.sampleNameKey) });
+    else if (meta.source === 'checklist') sourceLine = t('rep.source.checklist');
+    html += '<p class="report-meta">' + escapeHtml(sourceLine) + '</p>';
+
+    const skippedNames = (report.skipped || []).map(function (k) { return t(k); });
+    if (skippedNames.length) {
+      html += '<p class="report-meta">' + escapeHtml(t('rep.coverage.partial', { n: 4 - skippedNames.length, list: skippedNames.join(', ') })) + '</p>';
+    } else {
+      html += '<p class="report-meta">' + escapeHtml(t('rep.coverage.all')) + '</p>';
+    }
+
+    html += '<div class="report-tools">';
+    html += '<button type="button" class="btn btn-ghost btn-small" data-report-action="copy">' + escapeHtml(t('rep.copyReport')) + '</button>';
+    html += '<button type="button" class="btn btn-ghost btn-small" data-report-action="download">' + escapeHtml(t('rep.downloadReport')) + '</button>';
+    html += '<button type="button" class="btn btn-ghost btn-small" data-report-action="reset">' + escapeHtml(t('rep.new')) + '</button>';
+    html += '</div></div></div>';
+
+    html += '<div class="cats">';
+    for (const cat of report.categories) {
+      const pct = cat.skipped ? 0 : pctOf(cat);
+      const barClass = cat.status === 'fail' ? 'bad' : (cat.status === 'warn' ? 'warn' : '');
+      html += '<article class="cat">';
+      html += '<div class="cat-head"><h3>' + escapeHtml(t(cat.labelKey)) + '</h3>';
+      html += '<span class="cat-pts">' + (cat.skipped ? escapeHtml(t('state.skip')) : escapeHtml(cat.earned + ' / ' + cat.max)) + '</span></div>';
+      html += '<div class="bar ' + barClass + '"><i style="width:' + pct + '%"></i></div>';
+      if (cat.skipped) {
+        html += '<p class="check-detail">' + escapeHtml(t('state.skip')) + '</p>';
+      } else {
+        html += '<ul class="checks">';
+        for (const ch of cat.checks) {
+          html += '<li class="check ' + ch.status + '"><span class="mark" aria-hidden="true"></span><div>';
+          html += '<p class="check-label">' + escapeHtml(t(ch.labelKey, ch.labelParams)) + '</p>';
+          html += '<p class="check-detail">' + escapeHtml(t(ch.detailKey, ch.detailParams)) + '</p>';
+          html += '</div><span class="check-pts">' + escapeHtml(ch.points + '/' + ch.max) + '</span></li>';
+        }
+        html += '</ul>';
+      }
+      html += '</article>';
+    }
+    html += '</div>';
+
+    html += '<div class="actions"><h3>' + escapeHtml(t('rep.actions.h')) + '</h3>';
+    html += '<p class="sub">' + escapeHtml(t('rep.actions.sub')) + '</p>';
+    if (!report.actions.length) {
+      html += '<p class="check-detail">' + escapeHtml(t('rep.actions.none')) + '</p>';
+    } else {
+      html += '<ol class="action-list">';
+      for (const a of report.actions) {
+        html += '<li class="action"><div><h4>' + escapeHtml(t(a.labelKey)) + '</h4><p>' + escapeHtml(t(a.fixKey, a.fixParams)) + '</p></div>';
+        html += '<span class="gain">' + escapeHtml(gainText(a.gain)) + '</span></li>';
+      }
+      html += '</ol>';
+    }
+    html += '</div>';
+
+    html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p>';
+    html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a></div>';
+
+    html += '</div>';
+    return html;
+  }
+
+  function renderGenerators(gen) {
+    gen = gen || {};
+    const types = ['Organization', 'WebSite', 'SoftwareApplication', 'Product', 'LocalBusiness', 'FAQPage', 'HowTo'];
+    const selected = gen.type || 'Organization';
+    let html = '<div class="gen" id="gen-wrap">';
+    html += '<h3 style="grid-column:1/-1;margin:0">' + escapeHtml(t('rep.gen.h')) + '</h3>';
+    html += '<p class="micro" style="grid-column:1/-1;margin:-6px 0 0">' + escapeHtml(t('rep.gen.sub')) + '</p>';
+
+    html += '<section class="gen-card"><h3>' + escapeHtml(t('rep.gen.llms.t')) + '</h3><p>' + escapeHtml(t('rep.gen.llms.p')) + '</p>';
+    html += '<textarea id="gen-llms" spellcheck="false" aria-label="' + escapeHtml(t('rep.gen.llms.t')) + '">' + escapeHtml(gen.llms || '') + '</textarea>';
+    html += '<div class="gen-tools"><button type="button" class="btn btn-ghost btn-small" data-gen-copy="gen-llms">' + escapeHtml(t('ui.copy')) + '</button>';
+    html += '<button type="button" class="btn btn-ghost btn-small" data-gen-download="llms">' + escapeHtml(t('rep.gen.llms.download')) + '</button></div></section>';
+
+    html += '<section class="gen-card"><h3>' + escapeHtml(t('rep.gen.schema.t')) + '</h3><p>' + escapeHtml(t('rep.gen.schema.p')) + '</p>';
+    html += '<label class="micro" for="gen-type">' + escapeHtml(t('rep.gen.schema.type')) + '</label>';
+    html += '<select class="select" id="gen-type" style="margin:6px 0 10px">';
+    for (const ty of types) {
+      html += '<option value="' + ty + '"' + (ty === selected ? ' selected' : '') + '>' + ty + '</option>';
+    }
+    html += '</select>';
+    html += '<textarea id="gen-jsonld" spellcheck="false" aria-label="' + escapeHtml(t('rep.gen.schema.t')) + '">' + escapeHtml(gen.jsonld || '') + '</textarea>';
+    html += '<div class="gen-tools"><button type="button" class="btn btn-ghost btn-small" data-gen-copy="gen-jsonld">' + escapeHtml(t('ui.copy')) + '</button>';
+    html += '<button type="button" class="btn btn-ghost btn-small" data-gen-download="jsonld">' + escapeHtml(t('rep.gen.schema.download')) + '</button></div></section>';
+
+    html += '</div>';
+    return html;
+  }
+
+  function reportToText(report) {
+    if (!report) return '';
+    const lines = [];
+    lines.push(t('rep.reportTitle', { score: report.score == null ? '—' : report.score }));
+    lines.push(t('grade.' + report.grade.key));
+    lines.push('');
+    for (const cat of report.categories) {
+      lines.push('[' + t(cat.labelKey) + '] ' + (cat.skipped ? t('state.skip') : cat.earned + '/' + cat.max));
+      for (const ch of cat.checks) {
+        lines.push('  - ' + t('state.' + ch.status) + ': ' + t(ch.labelKey) + ' — ' + t(ch.detailKey, ch.detailParams));
+      }
+    }
+    if (report.actions.length) {
+      lines.push('');
+      lines.push(t('rep.actions.h'));
+      report.actions.forEach(function (a, i) {
+        lines.push((i + 1) + '. ' + t(a.labelKey) + ' (' + gainText(a.gain) + ') — ' + t(a.fixKey, a.fixParams));
+      });
+    }
+    lines.push('');
+    lines.push('AEO Checker · ' + CONFIG.siteUrl);
+    return lines.join('\n');
+  }
+
+  /* =========================================================
+     Samples
+     ========================================================= */
+  const SAAS_HTML = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta charset="utf-8">',
+    '<title>Northwind Analytics — product analytics for B2B SaaS</title>',
+    '<meta name="description" content="Northwind Analytics is warehouse-native product analytics for B2B SaaS teams: activation, retention and funnel answers without a data team.">',
+    '<link rel="canonical" href="https://northwind.example.com/">',
+    '<link rel="alternate" hreflang="en" href="https://northwind.example.com/">',
+    '<link rel="alternate" hreflang="ko" href="https://northwind.example.com/ko/">',
+    '<meta property="og:title" content="Northwind Analytics">',
+    '<meta property="og:description" content="Product analytics for B2B SaaS teams.">',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"Northwind Analytics","url":"https://northwind.example.com/"},{"@type":"SoftwareApplication","name":"Northwind Analytics","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ko"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long does setup take?","acceptedAnswer":{"@type":"Answer","text":"Most teams connect their warehouse and see the first funnel in under 30 minutes."}},{"@type":"Question","name":"Does Northwind replace Amplitude?","acceptedAnswer":{"@type":"Answer","text":"It can. Northwind covers funnels, retention and cohorts natively and imports Amplitude history on request."}}]}]}<\/script>',
+    '</head><body>',
+    '<header><nav><a href="/product">Product</a> <a href="/pricing">Pricing</a> <a href="/docs">Docs</a></nav></header>',
+    '<main>',
+    '<h1>Product analytics that answers why activation dropped</h1>',
+    '<p>Northwind Analytics is a warehouse-native product analytics platform for B2B SaaS teams. It connects to Snowflake, BigQuery or Postgres, models your product events automatically, and gives one answer to the question your board asks every Monday: why did activation drop last week, and which cohort changed first. Most teams replace three tools and a spreadsheet within a month.</p>',
+    '<h2>How does Northwind connect to my warehouse?</h2>',
+    '<p>You grant read access to your warehouse and Northwind builds a read-only schema beside your existing tables. No events are copied out of your account, so customer data never leaves your infrastructure. Setup is a 12-minute wizard, and the first funnel usually renders before the call ends.</p>',
+    '<h2>What does Northwind cost?</h2>',
+    '<p>There is a free tier for teams under 10,000 monthly tracked users. Paid plans start at 190 dollars a month with unlimited seats, and usage is billed per tracked event above the plan limit. Annual billing removes two months from the price, and every plan includes the warehouse connector.</p>',
+    '<h2>Can I compare Northwind with Amplitude?</h2>',
+    '<p>Yes. The comparison page lists every event, chart and export that maps one to one, plus the two things Northwind does not do yet: marketing attribution and session replay. Teams that need both usually keep a light analytics tool and send Northwind only product events.</p>',
+    '<h2>How fast is setup for a data team?</h2>',
+    '<p>A data engineer connects the warehouse, confirms the event schema, and invites product managers. The first hour produces a funnel, a retention curve and a cohort table. If your event naming is a mess, the modelling step takes a day, and Northwind flags duplicate and orphaned events during import.</p>',
+    '<h2>Who is Northwind built for?</h2>',
+    '<p>Product managers, growth teams and founders at B2B SaaS companies with 5 to 500 employees. If your questions sound like which onboarding step loses the most accounts, or which plan churns first, Northwind is built to answer them in one screen instead of four dashboards.</p>',
+    '</main><footer><p>Northwind Analytics, 2026.</p></footer></body></html>'
+  ].join('\n');
+
+  const SAAS_ROBOTS = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: GPTBot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    'User-agent: Yeti',
+    'Allow: /',
+    '',
+    'User-agent: kakaotalk-scrap',
+    'Allow: /',
+    '',
+    'User-agent: Daumoa',
+    'Allow: /',
+    '',
+    'Sitemap: https://northwind.example.com/sitemap.xml'
+  ].join('\n');
+
+  const SAAS_LLMS = [
+    '# Northwind Analytics',
+    '',
+    '> Northwind Analytics is warehouse-native product analytics for B2B SaaS teams that answers why activation dropped without a data team.',
+    '',
+    'Northwind connects to Snowflake, BigQuery and Postgres, models product events automatically, and ships funnel and retention reports that a product manager can read alone.',
+    '',
+    '## Key pages',
+    '',
+    '- [Product overview](https://northwind.example.com/product): What Northwind does and who it is for.',
+    '- [Pricing](https://northwind.example.com/pricing): Free tier, paid plans from $190/month, usage limits.',
+    '- [Documentation](https://northwind.example.com/docs): Setup guides and event schema reference.',
+    '- [Compare with Amplitude](https://northwind.example.com/vs/amplitude): Feature and pricing comparison.',
+    '',
+    '## Optional',
+    '',
+    '- [Changelog](https://northwind.example.com/changelog): Release notes.'
+  ].join('\n');
+
+  const ECOM_HTML = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta charset="utf-8">',
+    '<title>Harbor Supply Co. — workwear and boots</title>',
+    '<meta name="description" content="Harbor Supply Co. sells American-made workwear, boots and waxed canvas bags from a shop in Portland, Oregon, with free shipping over $75.">',
+    '<link rel="canonical" href="https://harbor.example.com/">',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Harbor Waxed Canvas Tote","description":"A 22oz waxed canvas tote with leather handles.","brand":{"@type":"Brand","name":"Harbor Supply Co."}}<\/script>',
+    '</head><body>',
+    '<h1>Harbor Supply Co.</h1>',
+    '<h1>Workwear that outlasts the job</h1>',
+    '<p>Harbor Supply Co. is a small Portland shop selling American-made workwear, boots and waxed canvas bags. Everything we stock is chosen by two people who have repaired more jackets than they have sold. Shipping is free over 75 dollars, returns run 30 days, and the shop answers email within one business day.</p>',
+    '<h2>Featured products</h2>',
+    '<p>Waxed canvas totes, logger boots, wool shirts and selvedge denim. New stock arrives on Fridays.</p>',
+    '<h2>Why shop with us</h2>',
+    '<p>We repair what we sell. Bring a torn seam back within a year and we mend it in the shop, free.</p>',
+    '<h2>Shipping and returns</h2>',
+    '<p>Orders leave Portland within two business days. Returns are accepted for 30 days if tags are on.</p>',
+    '</body></html>'
+  ].join('\n');
+
+  const ECOM_ROBOTS = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: GPTBot',
+    'Disallow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Disallow: /',
+    '',
+    'Sitemap: https://harbor.example.com/sitemap.xml'
+  ].join('\n');
+
+  const CLINIC_HTML = [
+    '<!doctype html><html lang="ko"><head>',
+    '<meta charset="utf-8">',
+    '<title>LA 한인내과</title>',
+    '</head><body>',
+    '<h1>LA 한인내과</h1>',
+    '<p>LA 코리아타운에서 20년째 진료하고 있습니다. 감기, 건강검진, 당뇨, 고혈압 상담을 봅니다. 예약은 전화로 해 주세요.</p>',
+    '<p>주소는 3450 W 6th St, Los Angeles, CA 90020 입니다.</p>',
+    '</body></html>'
+  ].join('\n');
+
+  const KOCOM_HTML = [
+    '<!doctype html><html lang="ko"><head>',
+    '<meta charset="utf-8">',
+    '<title>고담커머스 — 한국 식품 미국 직배송</title>',
+    '<meta name="description" content="고담커머스는 한국 라면, 김치, 소스와 과자를 미국으로 직배송합니다. 로스앤젤레스에서 2일, 전국 4일 안에 도착하고 60달러 이상 무료배송입니다.">',
+    '<link rel="canonical" href="https://gotham.example.kr/">',
+    '<link rel="alternate" hreflang="ko" href="https://gotham.example.kr/">',
+    '<link rel="alternate" hreflang="en" href="https://gotham.example.kr/en/">',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"고담커머스","url":"https://gotham.example.kr/","inLanguage":["ko","en"]},{"@type":"Product","name":"한국 라면 모둠 세트","brand":{"@type":"Brand","name":"고담커머스"},"offers":{"@type":"Offer","price":"24.00","priceCurrency":"USD","availability":"https://schema.org/InStock"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"미국까지 얼마나 걸리나요?","acceptedAnswer":{"@type":"Answer","text":"로스앤젤레스는 2일, 나머지 지역은 4일 안에 도착합니다."}}]}]}<\/script>',
+    '</head><body>',
+    '<h1>한국 식품을 미국으로, 4일 안에</h1>',
+    '<p>고담커머스는 한국 라면, 김치, 소스, 과자를 미국으로 직배송하는 온라인 스토어입니다. 로스앤젤레스에서는 2일, 나머지 지역은 4일 안에 도착합니다. 60달러 이상 주문하면 배송비가 무료이고, 냉장 포장이 필요한 김치와 반찬은 아이스팩으로 보냅니다. 한국에서 매주 들어오는 신상품도 함께 소개합니다.</p>',
+    '<h2>배송은 얼마나 걸리나요?</h2>',
+    '<p>로스앤젤레스는 결제 후 2일, 그 외 지역은 4일 안에 도착합니다. 주말에 주문하면 월요일에 출고됩니다.</p>',
+    '<h2>무료배송 기준은 무엇인가요?</h2>',
+    '<p>상품 금액 60달러 이상이면 미국 전역 배송비가 무료입니다. 60달러 미만은 지역에 따라 7~12달러가 붙습니다.</p>',
+    '<h2>김치도 신선하게 오나요?</h2>',
+    '<p>김치와 반찬은 아이스팩과 단열 포장으로 보내며, 여름에는 2일 배송 지역만 판매합니다. 도착 후 냉장 보관해 주세요.</p>',
+    '<h2>한국어로 문의할 수 있나요?</h2>',
+    '<p>네. 카카오톡 채널과 이메일 모두 한국어로 답합니다. 환불과 교환은 수령 후 7일 안에 요청할 수 있습니다.</p>',
+    '</body></html>'
+  ].join('\n');
+
+  const KOCOM_ROBOTS = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: GPTBot',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    'User-agent: Yeti',
+    'Disallow: /',
+    '',
+    'Sitemap: https://gotham.example.kr/sitemap.xml'
+  ].join('\n');
+
+  const KOCOM_LLMS = [
+    '# 고담커머스',
+    '',
+    '> 고담커머스는 한국 라면·김치·소스·과자를 미국으로 직배송하는 온라인 스토어입니다.',
+    '',
+    '미국 전역 4일 배송, 60달러 이상 무료배송. 한국어와 영어로 상담합니다.',
+    '',
+    '## 핵심 페이지',
+    '',
+    '- [전체 상품](https://gotham.example.kr/shop): 라면, 김치, 소스, 과자 카테고리.',
+    '- [배송 안내](https://gotham.example.kr/shipping): 지역별 도착 예정일과 배송비.',
+    '- [자주 묻는 질문](https://gotham.example.kr/faq): 환불, 교환, 냉장 포장 안내.',
+    '',
+    '## 선택 사항',
+    '',
+    '- [브랜드 소개](https://gotham.example.kr/about): 회사와 물류 센터 소개.'
+  ].join('\n');
+
+  const SAMPLES = [
+    { id: 'saas', flagKey: 'sample.saas.flag', nameKey: 'sample.saas.name', blurbKey: 'sample.saas.blurb', html: SAAS_HTML, robotsTxt: SAAS_ROBOTS, llmsTxt: SAAS_LLMS },
+    { id: 'ecom', flagKey: 'sample.ecom.flag', nameKey: 'sample.ecom.name', blurbKey: 'sample.ecom.blurb', html: ECOM_HTML, robotsTxt: ECOM_ROBOTS, llmsTxt: '' },
+    { id: 'clinic', flagKey: 'sample.clinic.flag', nameKey: 'sample.clinic.name', blurbKey: 'sample.clinic.blurb', html: CLINIC_HTML, robotsTxt: '', llmsTxt: '' },
+    { id: 'kocom', flagKey: 'sample.kocom.flag', nameKey: 'sample.kocom.name', blurbKey: 'sample.kocom.blurb', html: KOCOM_HTML, robotsTxt: KOCOM_ROBOTS, llmsTxt: KOCOM_LLMS }
+  ];
+
+  /* =========================================================
+     App state + DOM
+     ========================================================= */
+  const state = {
+    report: null,
+    gen: { type: 'Organization', llms: '', jsonld: '' },
+    lastInput: null
+  };
+
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+
+  function applyI18n() {
+    if (typeof document === 'undefined') return;
+    $$('[data-i18n]').forEach(function (el) {
+      const key = el.getAttribute('data-i18n');
+      const val = t(key);
+      if (val) el.textContent = val;
+    });
+    $$('[data-i18n-placeholder]').forEach(function (el) {
+      el.setAttribute('placeholder', t(el.getAttribute('data-i18n-placeholder')));
+    });
+    $$('[data-i18n-aria]').forEach(function (el) {
+      el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    $$('[data-lang-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === LANG ? 'true' : 'false');
+    });
+    const title = $('title');
+    if (title) title.textContent = LANG === 'ko'
+      ? 'AEO 준비도 검사기 — AI 검색 무료 진단'
+      : 'AEO Readiness Checker — Free AI Search Audit';
+    const desc = document.querySelector('meta[name="description"]');
+    if (desc) desc.setAttribute('content', LANG === 'ko'
+      ? '무료 AEO 준비도 검사기: AI 크롤러, llms.txt, JSON-LD 스키마, 답변 우선 구조를 0~100점으로 진단하고 우선순위 수정안을 제시합니다.'
+      : 'Free AEO readiness checker: score your site 0–100 for AI crawlers, llms.txt, JSON-LD schema and answer-first content — plus prioritized fixes.');
+    renderSamples();
+    renderChecklist();
+    renderFaq();
+    if (state.report) {
+      const reportEl = $('#report');
+      if (reportEl) reportEl.innerHTML = renderReport(state.report);
+      refreshGenerators();
+    }
+    updateGumroad();
+  }
+
+  function renderSamples() {
+    const grid = $('#sample-grid');
+    if (!grid) return;
+    grid.innerHTML = SAMPLES.map(function (s) {
+      return '<button type="button" class="sample" data-sample="' + s.id + '">' +
+        '<span class="s-flag">' + escapeHtml(t(s.flagKey)) + '</span>' +
+        '<h3>' + escapeHtml(t(s.nameKey)) + '</h3>' +
+        '<p>' + escapeHtml(t(s.blurbKey)) + '</p></button>';
+    }).join('');
+  }
+
+  function renderChecklist() {
+    const list = $('#checklist-list');
+    if (!list) return;
+    const prev = {};
+    $$('#checklist-list input[type=checkbox]').forEach(function (i) { prev[i.value] = i.checked; });
+    list.innerHTML = CHECKLIST.map(function (item) {
+      return '<li><input type="checkbox" id="' + item.id + '" value="' + item.id + '"' + (prev[item.id] ? ' checked' : '') + '>' +
+        '<label for="' + item.id + '">' + escapeHtml(t(item.key)) + '</label></li>';
+    }).join('');
+  }
+
+  function renderFaq() {
+    const box = $('#faq-list');
+    if (!box) return;
+    box.innerHTML = FAQ_ITEMS.map(function (pair) {
+      return '<details><summary>' + escapeHtml(t(pair[0])) + '</summary><div class="a"><p>' + escapeHtml(t(pair[1])) + '</p></div></details>';
+    }).join('');
+  }
+
+  function setProgress(msg, kind) {
+    const el = $('#progress');
+    if (!el) return;
+    el.textContent = msg || '';
+    el.className = 'progress' + (kind ? ' ' + kind : '');
+  }
+
+  function showResults() {
+    const el = $('#results');
+    if (el) el.hidden = false;
+  }
+
+  function scrollToResults() {
+    const el = $('#results');
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { /* jsdom */ }
+    }
+  }
+
+  function buildGenerators(input) {
+    const page = input && input.html ? analyzeHtml(input.html) : null;
+    let llms = '';
+    let jsonld = '';
+    if (page && page.ok) {
+      const links = page.links.slice(0, 6).map(function (l) {
+        return { title: l.text, href: l.href.indexOf('http') === 0 ? l.href : ('https://example.com' + (l.href.charAt(0) === '/' ? l.href : '/' + l.href)), desc: '' };
+      });
+      llms = generateLlmsTxt({
+        name: page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name'),
+        summary: page.description || (page.summaryText ? truncate(page.summaryText, 160) : t('gen.placeholder.desc')),
+        links: links
+      });
+      const faqs = page.h2.filter(isQuestion).slice(0, 3).map(function (q) {
+        return { q: q, a: t('gen.placeholder.answer') };
+      });
+      jsonld = JSON.stringify(generateJsonLd(state.gen.type, {
+        name: page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name'),
+        url: page.canonical || 'https://example.com/',
+        description: page.description || t('gen.placeholder.desc'),
+        faqs: faqs,
+        inLanguage: page.inLanguage.length ? page.inLanguage : (page.lang || 'en')
+      }), null, 2);
+    }
+    state.gen.llms = llms;
+    state.gen.jsonld = jsonld;
+  }
+
+  function refreshGenerators() {
+    const box = $('#generators');
+    if (!box) return;
+    if (!state.report || state.report.checklist) { box.innerHTML = ''; return; }
+    const prevLlms = $('#gen-llms');
+    const prevJson = $('#gen-jsonld');
+    if (prevLlms) state.gen.llms = prevLlms.value;
+    if (prevJson) state.gen.jsonld = prevJson.value;
+    box.innerHTML = renderGenerators(state.gen);
+  }
+
+  function runAudit(input) {
+    const report = scoreReport(input);
+    report.meta = input.meta || {};
+    state.report = report;
+    state.lastInput = input;
+    buildGenerators(input);
+    const reportEl = $('#report');
+    if (reportEl) reportEl.innerHTML = renderReport(report);
+    refreshGenerators();
+    showResults();
+    setProgress(t('prog.done'), 'ok');
+    scrollToResults();
+    return report;
+  }
+
+  /* =========================================================
+     URL fetching
+     ========================================================= */
+  function proxied(url, prefix) {
+    const p = String(prefix || '').trim();
+    if (!p) return url;
+    if (p.indexOf('{url}') !== -1) return p.replace('{url}', encodeURIComponent(url));
+    return p + encodeURIComponent(url);
+  }
+
+  function fetchWithTimeout(url) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, CONFIG.requestTimeoutMs);
+    return fetch(url, {
+      mode: 'cors', credentials: 'omit', redirect: 'follow',
+      signal: ctrl ? ctrl.signal : undefined,
+      headers: { 'Accept': 'text/html,text/plain,*/*' }
+    }).then(function (res) {
+      clearTimeout(timer);
+      return res;
+    }, function (err) {
+      clearTimeout(timer);
+      throw err;
+    });
+  }
+
+  function renderBlocked(url, detail) {
+    const box = $('#url-fallback');
+    if (!box) return;
+    const robotsUrl = url.replace(/\/[^/]*$/, '/robots.txt');
+    box.hidden = false;
+    box.innerHTML =
+      '<strong>' + escapeHtml(t('err.blocked.title')) + '</strong>' +
+      '<p style="margin:8px 0 6px">' + escapeHtml(t('err.blocked.body')) + (detail ? ' ' + escapeHtml(detail) : '') + '</p>' +
+      '<p style="margin:0 0 6px"><strong>' + escapeHtml(t('err.blocked.how')) + '</strong></p>' +
+      '<ol style="margin:0 0 10px 18px;padding:0;color:var(--muted);font-size:.83rem">' +
+      '<li>' + escapeHtml(t('err.blocked.step1')) + '</li>' +
+      '<li>' + escapeHtml(t('err.blocked.step2')) + '</li></ol>' +
+      '<div class="row">' +
+      '<button type="button" class="btn btn-primary btn-small" data-fallback="paste">' + escapeHtml(t('err.blocked.paste')) + '</button>' +
+      '<a class="btn btn-ghost btn-small" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('err.blocked.open')) + '</a>' +
+      '<a class="btn btn-ghost btn-small" href="' + escapeHtml(robotsUrl) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('err.blocked.robots')) + '</a>' +
+      '</div>';
+  }
+
+  function hideBlocked() {
+    const box = $('#url-fallback');
+    if (box) { box.hidden = true; box.innerHTML = ''; }
+  }
+
+  function auditUrl(raw) {
+    const norm = normalizeUrl(raw);
+    if (!norm.ok) {
+      setProgress(t('err.url'), 'error');
+      return Promise.resolve(null);
+    }
+    hideBlocked();
+    const proxy = $('#proxy-input') ? $('#proxy-input').value : '';
+    const btn = $('#url-run');
+    if (btn) btn.disabled = true;
+    setProgress(t('prog.fetch', { url: norm.url }));
+
+    return fetchWithTimeout(proxied(norm.url, proxy)).then(function (res) {
+      if (!res.ok) throw new Error(t('err.status', { status: res.status }));
+      const ct = (res.headers && res.headers.get ? res.headers.get('content-type') : '') || '';
+      if (ct && ct.indexOf('html') === -1 && ct.indexOf('text/plain') === -1) {
+        throw new Error('Unsupported content type: ' + ct);
+      }
+      return res.text();
+    }).then(function (html) {
+      setProgress(t('prog.fetchRobots'));
+      const robotsUrl = norm.origin + '/robots.txt';
+      const llmsUrl = norm.origin + '/llms.txt';
+      const tryFile = function (u) {
+        return fetchWithTimeout(proxied(u, proxy)).then(function (r) {
+          if (r.status === 404) return '';
+          if (!r.ok) return null;
+          return r.text();
+        }).catch(function () { return null; });
+      };
+      return Promise.all([tryFile(robotsUrl), tryFile(llmsUrl)]).then(function (files) {
+        setProgress(t('prog.fetchOk'));
+        return runAudit({
+          html: html,
+          robotsTxt: files[0],
+          llmsTxt: files[1],
+          meta: { source: 'url', url: norm.url }
+        });
+      });
+    }).catch(function (err) {
+      setProgress(t('err.network', { msg: err && err.message ? err.message : 'blocked' }), 'error');
+      renderBlocked(norm.url, '');
+      return null;
+    }).then(function (result) {
+      if (btn) btn.disabled = false;
+      return result;
+    });
+  }
+
+  /* =========================================================
+     Clipboard + downloads
+     ========================================================= */
+  function copyText(text, btn) {
+    const done = function () {
+      if (btn) {
+        const old = btn.textContent;
+        btn.textContent = t('ui.copied');
+        setTimeout(function () { btn.textContent = old; }, 1500);
+      }
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text, done); });
+    } else {
+      fallbackCopy(text, done);
+    }
+  }
+
+  function fallbackCopy(text, done) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (done) done();
+    } catch (e) { /* ignore */ }
+  }
+
+  function download(filename, text) {
+    try {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    } catch (e) { /* ignore */ }
+  }
+
+  /* =========================================================
+     Gumroad CTA
+     ========================================================= */
+  function updateGumroad() {
+    const cta = $('#gumroad-cta');
+    if (!cta) return;
+    if (CONFIG.gumroadUrl) {
+      const sep = CONFIG.gumroadUrl.indexOf('?') === -1 ? '?' : '&';
+      cta.setAttribute('href', CONFIG.gumroadUrl + sep + CONFIG.utmCampaign);
+      cta.setAttribute('target', '_blank');
+      cta.setAttribute('rel', 'noopener noreferrer');
+      cta.removeAttribute('data-pending');
+    } else {
+      cta.setAttribute('href', '#gumroad-placeholder');
+      cta.setAttribute('data-pending', 'true');
+    }
+  }
+
+  /* =========================================================
+     Wire up
+     ========================================================= */
+  function switchTab(name) {
+    $$('.tab').forEach(function (b) {
+      const on = b.getAttribute('data-tab') === name;
+      b.classList.toggle('is-active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $$('.pane').forEach(function (p) {
+      p.classList.toggle('is-active', p.id === 'panel-' + name);
+    });
+  }
+
+  function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    try { localStorage.setItem('aeo-theme', theme); } catch (e) { /* ignore */ }
+    const btn = $('#theme-toggle');
+    if (btn) btn.setAttribute('aria-pressed', theme === 'light' ? 'true' : 'false');
+  }
+
+  function init() {
+    // language (already detected at parse time so the first paint is right)
+    LANG = detectInitialLang();
+    document.documentElement.setAttribute('lang', LANG);
+
+    // theme
+    let theme = 'dark';
+    try {
+      const savedTheme = localStorage.getItem('aeo-theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') theme = savedTheme;
+      else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) theme = 'light';
+    } catch (e) { /* ignore */ }
+    document.documentElement.setAttribute('data-theme', theme);
+
+    applyI18n();
+    updateGumroad();
+
+    // tabs
+    $$('.tab').forEach(function (b) {
+      b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+    });
+
+    // language buttons
+    $$('[data-lang-set]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        setLang(b.getAttribute('data-lang-set'));
+        setProgress('');
+      });
+    });
+
+    // theme
+    const themeBtn = $('#theme-toggle');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', function () {
+        const cur = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        applyTheme(cur);
+        themeBtn.textContent = cur === 'light' ? '☀' : '◐';
+      });
+    }
+
+    // url form
+    const urlForm = $('#url-form');
+    if (urlForm) {
+      urlForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const v = $('#url-input') ? $('#url-input').value : '';
+        auditUrl(v);
+      });
+    }
+
+    // paste
+    const pasteRun = $('#paste-run');
+    if (pasteRun) {
+      pasteRun.addEventListener('click', function () {
+        const html = $('#html-input').value;
+        if (!html.trim()) { setProgress(t('err.emptyHtml'), 'error'); return; }
+        setProgress(t('prog.paste'));
+        runAudit({
+          html: html,
+          robotsTxt: $('#robots-input').value,
+          llmsTxt: $('#llms-input').value,
+          meta: { source: 'paste' }
+        });
+      });
+    }
+    const pasteClear = $('#paste-clear');
+    if (pasteClear) {
+      pasteClear.addEventListener('click', function () {
+        ['html-input', 'robots-input', 'llms-input'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        setProgress('');
+      });
+    }
+
+    // fill examples
+    $$('[data-fill]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const kind = b.getAttribute('data-fill');
+        if (kind === 'html') $('#html-input').value = SAAS_HTML;
+        if (kind === 'robots') $('#robots-input').value = SAAS_ROBOTS;
+        if (kind === 'llms') $('#llms-input').value = SAAS_LLMS;
+      });
+    });
+
+    // file input
+    const fileInput = $('#file-input');
+    if (fileInput) {
+      fileInput.addEventListener('change', function () {
+        const files = Array.prototype.slice.call(fileInput.files || []);
+        let pending = files.length;
+        if (!pending) return;
+        files.forEach(function (f) {
+          const reader = new FileReader();
+          reader.onload = function () {
+            const name = (f.name || '').toLowerCase();
+            const text = String(reader.result || '');
+            if (name.indexOf('robots') !== -1) $('#robots-input').value = text;
+            else if (name.indexOf('llms') !== -1) $('#llms-input').value = text;
+            else $('#html-input').value = text;
+            pending--;
+            if (pending === 0) setProgress(t('prog.paste'));
+          };
+          reader.readAsText(f);
+        });
+      });
+    }
+
+    // samples
+    document.addEventListener('click', function (e) {
+      const btn = e.target.closest ? e.target.closest('[data-sample]') : null;
+      if (btn) {
+        const id = btn.getAttribute('data-sample');
+        const s = SAMPLES.filter(function (x) { return x.id === id; })[0];
+        if (!s) return;
+        setProgress(t('prog.sample'));
+        $('#html-input').value = s.html;
+        $('#robots-input').value = s.robotsTxt;
+        $('#llms-input').value = s.llmsTxt;
+        runAudit({
+          html: s.html, robotsTxt: s.robotsTxt, llmsTxt: s.llmsTxt,
+          meta: { source: 'sample', sampleNameKey: s.nameKey }
+        });
+      }
+
+      const fb = e.target.closest ? e.target.closest('[data-fallback]') : null;
+      if (fb && fb.getAttribute('data-fallback') === 'paste') {
+        switchTab('paste');
+        const url = $('#url-input').value;
+        setProgress('');
+        const hint = $('#progress');
+        if (hint) hint.textContent = t('err.emptyHtml');
+        if (url) $('#html-input').focus();
+      }
+
+      const copyBtn = e.target.closest ? e.target.closest('[data-gen-copy]') : null;
+      if (copyBtn) {
+        const id = copyBtn.getAttribute('data-gen-copy');
+        const ta = document.getElementById(id);
+        if (ta) copyText(ta.value, copyBtn);
+      }
+
+      const dlBtn = e.target.closest ? e.target.closest('[data-gen-download]') : null;
+      if (dlBtn) {
+        const kind = dlBtn.getAttribute('data-gen-download');
+        if (kind === 'llms') download('llms.txt', state.gen.llms || '');
+        else download('schema.jsonld', state.gen.jsonld || '');
+      }
+
+      const repBtn = e.target.closest ? e.target.closest('[data-report-action]') : null;
+      if (repBtn && state.report) {
+        const action = repBtn.getAttribute('data-report-action');
+        if (action === 'copy') copyText(reportToText(state.report), repBtn);
+        if (action === 'download') download('aeo-report.txt', reportToText(state.report));
+        if (action === 'reset') {
+          state.report = null;
+          $('#results').hidden = true;
+          $('#report').innerHTML = '';
+          $('#generators').innerHTML = '';
+          setProgress('');
+          switchTab('url');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+    });
+
+    // schema type change
+    document.addEventListener('change', function (e) {
+      if (e.target && e.target.id === 'gen-type' && state.report) {
+        state.gen.type = e.target.value;
+        const page = state.lastInput && state.lastInput.html ? analyzeHtml(state.lastInput.html) : null;
+        const faqs = page && page.ok ? page.h2.filter(isQuestion).slice(0, 3).map(function (q) { return { q: q, a: t('gen.placeholder.answer') }; }) : null;
+        const json = generateJsonLd(state.gen.type, {
+          name: page && page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name'),
+          url: page && page.canonical ? page.canonical : 'https://example.com/',
+          description: page && page.description ? page.description : t('gen.placeholder.desc'),
+          faqs: faqs,
+          inLanguage: page && page.inLanguage.length ? page.inLanguage : (page && page.lang ? page.lang : 'en')
+        });
+        state.gen.jsonld = JSON.stringify(json, null, 2);
+        const ta = $('#gen-jsonld');
+        if (ta) ta.value = state.gen.jsonld;
+      }
+    });
+
+    // checklist
+    const clRun = $('#cl-run');
+    if (clRun) {
+      clRun.addEventListener('click', function () {
+        const answers = {};
+        $$('#checklist-list input[type=checkbox]').forEach(function (i) { answers[i.value] = i.checked; });
+        setProgress(t('prog.checklist'));
+        const report = scoreChecklist(answers);
+        state.report = report;
+        state.lastInput = null;
+        state.gen = { type: 'Organization', llms: '', jsonld: '' };
+        $('#report').innerHTML = renderReport(report);
+        $('#generators').innerHTML = '';
+        showResults();
+        setProgress(t('prog.done'), 'ok');
+        scrollToResults();
+      });
+    }
+
+    // CTA pending
+    const cta = $('#gumroad-cta');
+    if (cta) {
+      cta.addEventListener('click', function (e) {
+        if (cta.getAttribute('data-pending') === 'true') {
+          e.preventDefault();
+          const note = $('#gumroad-note');
+          if (note) note.textContent = t('fp.pending');
+        }
+      });
+    }
+
+    // theme icon initial
+    if (themeBtn) themeBtn.textContent = document.documentElement.getAttribute('data-theme') === 'light' ? '☀' : '◐';
+  }
+
+  /* =========================================================
+     Export
+     ========================================================= */
+  const AEO = {
+    version: '1.0.0',
+    CONFIG: CONFIG,
+    WEIGHTS: WEIGHTS,
+    I18N: I18N,
+    CHECKLIST: CHECKLIST,
+    SAMPLES: SAMPLES,
+    GLOBAL_BOTS: GLOBAL_BOTS,
+    KOREAN_BOTS: KOREAN_BOTS,
+    REQUIRED_FIELDS: REQUIRED_FIELDS,
+    t: t,
+    getLang: getLang,
+    setLang: setLang,
+    escapeHtml: escapeHtml,
+    cleanText: cleanText,
+    isQuestion: isQuestion,
+    classifyGrade: classifyGrade,
+    normalizeUrl: normalizeUrl,
+    parseRobotsTxt: parseRobotsTxt,
+    matchRule: matchRule,
+    pathToRegExp: pathToRegExp,
+    evaluateCrawlerAccess: evaluateCrawlerAccess,
+    analyzeHtml: analyzeHtml,
+    analyzeLlmsTxt: analyzeLlmsTxt,
+    scoreReport: scoreReport,
+    scoreChecklist: scoreChecklist,
+    generateLlmsTxt: generateLlmsTxt,
+    generateJsonLd: generateJsonLd,
+    renderReport: renderReport,
+    renderGenerators: renderGenerators,
+    reportToText: reportToText,
+    worstStatus: worstStatus
+  };
+
+  if (typeof window !== 'undefined') window.AEO = AEO;
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading' && !document.body) {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      // The script sits at the end of <body>: every element it needs already exists.
+      init();
+    }
+  }
+})();
+
+</script>
+</body>
+</html>
