@@ -1048,6 +1048,186 @@ ok(tocTotal >= 30 && tocTotal <= 40, 'the four steps add up inside the promised 
 ok(guideText.indexOf('30~40분') !== -1, 'the 30–40 minute promise is still stated in the lede');
 
 /* =========================================================
+   14. English AEO guide page (guide-en.html)
+   ========================================================= */
+section('14. English AEO guide page');
+
+const GUIDE_EN_PATH = path.join(ROOT, 'guide-en.html');
+const guideEnExists = fs.existsSync(GUIDE_EN_PATH);
+ok(guideEnExists, 'guide-en.html exists');
+const guideEn = guideEnExists ? fs.readFileSync(GUIDE_EN_PATH, 'utf8') : '';
+const guideEnDoc = new JSDOM(guideEn, { url: 'https://odongho132.github.io/aeo-checker/guide-en.html' }).window.document;
+const guideEnText = guideEnDoc.body.textContent.replace(/\s+/g, ' ');
+const normText = (s) => String(s).replace(/\s+/g, ' ').trim();
+
+// 14a. head: language, canonical, meta
+eq(guideEnDoc.documentElement.getAttribute('lang'), 'en', 'guide-en html lang is en');
+eq(
+  guideEnDoc.querySelector('link[rel="canonical"]').getAttribute('href'),
+  'https://odongho132.github.io/aeo-checker/guide-en.html',
+  'guide-en canonical URL'
+);
+const guideEnDesc = guideEnDoc.querySelector('meta[name="description"]').getAttribute('content');
+ok(guideEnDesc.length >= 80 && guideEnDesc.length <= 200, 'guide-en meta description 80-200 chars:', guideEnDesc.length);
+eq(guideEnDoc.querySelectorAll('h1').length, 1, 'guide-en has exactly one H1');
+ok(!!guideEnDoc.querySelector('meta[property="og:title"]'), 'guide-en has an og:title');
+eq(guideEnDoc.querySelector('meta[property="og:locale"]').getAttribute('content'), 'en_US', 'guide-en og:locale is en_US');
+
+// 14b. hreflang cross-links between guide-en and guide-ko
+const altMap = (d) => Object.fromEntries([...d.querySelectorAll('link[rel="alternate"][hreflang]')].map((l) => [l.getAttribute('hreflang'), l.getAttribute('href')]));
+const altEn = altMap(guideEnDoc);
+const altKo = altMap(guideDoc);
+eq(altEn.en, 'https://odongho132.github.io/aeo-checker/guide-en.html', 'guide-en declares itself as en');
+eq(altEn.ko, 'https://odongho132.github.io/aeo-checker/guide-ko.html', 'guide-en points to guide-ko as ko');
+eq(altEn['x-default'], 'https://odongho132.github.io/aeo-checker/guide-en.html', 'guide-en sets x-default to itself');
+eq(altKo.ko, 'https://odongho132.github.io/aeo-checker/guide-ko.html', 'guide-ko declares itself as ko');
+eq(altKo.en, 'https://odongho132.github.io/aeo-checker/guide-en.html', 'guide-ko points to guide-en as en');
+eq(altKo['x-default'], altEn['x-default'], 'guide-ko uses the same x-default as guide-en');
+ok(!!guideEnDoc.querySelector('header a[href="guide-ko.html"]'), 'guide-en header links to guide-ko');
+ok(!!guideEnDoc.querySelector('footer a[href="guide-ko.html"]'), 'guide-en footer links to guide-ko');
+ok(!!guideDoc.querySelector('header a[href="guide-en.html"]'), 'guide-ko header links to guide-en');
+ok(!!guideDoc.querySelector('footer a[href="guide-en.html"]'), 'guide-ko footer links to guide-en');
+
+// 14c. JSON-LD validity and content
+const guideEnLd = [...guideEnDoc.querySelectorAll('script[type="application/ld+json"]')];
+eq(guideEnLd.length, 1, 'guide-en ships one JSON-LD block');
+let guideEnGraph = null;
+let guideEnLdOk = true;
+try {
+  const parsed = JSON.parse(guideEnLd[0].textContent);
+  guideEnGraph = parsed['@graph'] || [parsed];
+} catch (e) {
+  guideEnLdOk = false;
+  console.error('  x guide-en JSON-LD does not parse — ' + e.message);
+}
+ok(guideEnLdOk, 'guide-en JSON-LD parses as JSON');
+if (guideEnGraph) {
+  const byType = (t) => guideEnGraph.find((n) => n['@type'] === t);
+  const article = byType('Article');
+  const faqLd = byType('FAQPage');
+  ok(!!article, 'guide-en JSON-LD has an Article node');
+  ok(!!faqLd, 'guide-en JSON-LD has a FAQPage node');
+  eq(article && article.inLanguage, 'en', 'guide-en Article inLanguage is en');
+  eq(faqLd && faqLd.inLanguage, 'en', 'guide-en FAQPage inLanguage is en');
+  ok(article && typeof article.headline === 'string' && article.headline.length > 10, 'guide-en Article has a headline');
+  ok(article && /^\d{4}-\d{2}-\d{2}$/.test(article.datePublished || ''), 'guide-en Article has an ISO datePublished');
+  ok(article && !!article.author, 'guide-en Article names an author');
+  ok(article && !!article.publisher, 'guide-en Article names a publisher');
+  ok(faqLd && Array.isArray(faqLd.mainEntity) && faqLd.mainEntity.length >= 4, 'guide-en FAQPage has at least four questions');
+  const faqCountEn = guideEnDoc.querySelectorAll('.faq details').length;
+  eq(faqLd.mainEntity.length, faqCountEn, 'guide-en FAQPage questions match the visible FAQ entries (' + faqCountEn + ')');
+  ok(faqLd.mainEntity.every((q) => guideEnText.indexOf(q.name) !== -1), 'every guide-en FAQPage question is visible on the page');
+  ok(faqLd.mainEntity.every((q) => guideEnText.indexOf(normText(q.acceptedAnswer.text)) !== -1), 'every guide-en FAQPage answer matches the visible text');
+  const visibleSummaries = [...guideEnDoc.querySelectorAll('.faq summary')].map((s) => s.textContent.trim());
+  ok(faqLd.mainEntity.every((q) => visibleSummaries.includes(q.name)), 'every guide-en visible FAQ summary is in the JSON-LD');
+}
+
+// 14d. CTA links
+const guideEnLinks = [...guideEnDoc.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+ok(guideEnLinks.includes('./'), 'guide-en links back to the checker (./)');
+ok(
+  guideEnLinks.some((h) => h.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack') === 0),
+  'guide-en links to the $29 Fix Pack on Gumroad'
+);
+const fixLinkEn = [...guideEnDoc.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('https://odongho.gumroad.com/l/aeo-fix-pack') === 0);
+ok(!!fixLinkEn && fixLinkEn.getAttribute('target') === '_blank', 'guide-en Fix Pack link opens in a new tab');
+ok(!!fixLinkEn && fixLinkEn.getAttribute('rel') === 'noopener noreferrer', 'guide-en Fix Pack link sets rel=noopener noreferrer');
+ok(!!fixLinkEn && fixLinkEn.getAttribute('href').indexOf('utm_medium=guide_en') !== -1, 'guide-en Fix Pack link carries the guide_en UTM tag');
+ok(!![...guideEnDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribute('href') === './'), 'guide-en has a primary CTA button to the free checker');
+ok(guideEnText.indexOf('$29') !== -1, 'guide-en states the $29 Fix Pack price');
+
+// 14e. content coverage: crawlers, schema types, platforms, bilingual signals
+['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
+  ok(guideEnText.indexOf(bot) !== -1, 'guide-en names the ' + bot + ' crawler');
+});
+['LocalBusiness', 'Product', 'Organization', 'FAQPage', 'HowTo'].forEach((t) => {
+  ok(guideEnText.indexOf(t) !== -1, 'guide-en covers the ' + t + ' schema type');
+});
+ok(guideEnText.indexOf('hreflang') !== -1 && guideEnText.indexOf('inLanguage') !== -1, 'guide-en covers hreflang and inLanguage');
+ok(guideEnText.indexOf('NAP') !== -1, 'guide-en covers NAP consistency');
+ok(guideEnText.indexOf('robots.txt') !== -1 && guideEnText.indexOf('llms.txt') !== -1, 'guide-en covers robots.txt and llms.txt');
+['Squarespace', 'Wix', 'WordPress'].forEach((p) => {
+  ok(guideEnText.indexOf(p) !== -1, 'guide-en gives ' + p + ' guidance');
+});
+ok(/serving Korean customers|serve Korean customers/i.test(guideEnText), 'guide-en scopes Yeti / kakaotalk-scrap to sites serving Korean customers');
+ok(/match(es)? what (visitors|is) (actually )?(see|visible)|match(es)? what is visible/i.test(guideEnText), 'guide-en says structured data must match visible on-page info');
+
+// 14f. priority order and llms.txt framing
+const guideEnH2 = [...guideEnDoc.querySelectorAll('main h2')].map((h) => normText(h.textContent));
+const idxHeading = (re) => guideEnH2.findIndex((h) => re.test(h));
+const enIRobots = idxHeading(/robots\.txt/i);
+const enISchema = idxHeading(/JSON-LD/i);
+const enIStructure = idxHeading(/Answer-first/i);
+const enILlms = idxHeading(/llms\.txt/i);
+const enILimits = idxHeading(/does not promise/i);
+ok(enIRobots > -1 && enISchema > enIRobots, 'guide-en puts robots.txt before structured data');
+ok(enIStructure > enISchema, 'guide-en puts structured data before answer-first structure');
+ok(enILlms > enIStructure, 'guide-en puts llms.txt after the required steps');
+ok(enILlms > -1 && /optional|not required/i.test(guideEnH2[enILlms]), 'guide-en labels llms.txt optional in its heading: ' + guideEnH2[enILlms]);
+ok(enILimits > enILlms, 'guide-en ends with the what-this-guide-does-not-promise section');
+ok(/optional/i.test(guideEnText) && /llms\.txt/.test(guideEnText), 'guide-en labels llms.txt optional');
+ok(/Google has said it does not crawl llms\.txt/i.test(guideEnText) && /not required for Google AI search/i.test(guideEnText), 'guide-en cites Google that llms.txt is not required for Google AI search');
+
+// 14g. what this guide does not promise / no ranking or citation guarantees
+const limitsEl = guideEnDoc.querySelector('#limits');
+ok(!!limitsEl, 'guide-en has a #limits section');
+ok(!!limitsEl && /what this guide does not promise/i.test(limitsEl.textContent), 'guide-en has the "What this guide does not promise" section');
+const guaranteeSentences = guideEnText.split(/(?<=[.!?])\s+/).filter((s) => /guarantee/i.test(s));
+ok(guaranteeSentences.length >= 1, 'guide-en explicitly addresses guarantees');
+ok(
+  guaranteeSentences.every((s) => /\b(no|not|nothing|never|cannot|can't|isn't|doesn't|don't)\b/i.test(s)),
+  'every mention of guarantee in guide-en is a denial',
+  guaranteeSentences.slice(0, 3).join(' | ')
+);
+ok(!/\b(we|this guide|this page|the fix pack)\s+(guarantee|promise)s?\b/i.test(guideEnText), 'guide-en makes no affirmative guarantee');
+ok(!/#1\s*(ranking|spot)|guaranteed\s+(rank|ranking|rankings|citations?|visibility)|100%\s+(visibility|ranking)/i.test(guideEnText), 'guide-en has no absolute ranking or citation promises');
+ok(!/rank(ing)?\s+(on\s+)?page\s+one|top of google/i.test(guideEnText), 'guide-en has no page-one ranking promise');
+
+// 14h. self-contained page
+const guideEnExternal = [...guideEnDoc.querySelectorAll('script[src], link[rel="stylesheet"], img[src], iframe[src], video[src], audio[src]')]
+  .map((el) => el.getAttribute('src') || el.getAttribute('href'))
+  .filter((u) => /^https?:/.test(u || ''));
+eq(guideEnExternal.length, 0, 'guide-en loads nothing from another origin', guideEnExternal.slice(0, 4).join(', '));
+ok(guideEn.length < 120000, 'guide-en stays a single reasonably sized file:', guideEn.length);
+ok(guideEn.indexOf('data-theme') !== -1, 'guide-en reuses the dark/light theme tokens');
+ok(guideEn.indexOf("localStorage") !== -1 && guideEn.indexOf('aeo-theme') !== -1, 'guide-en shares the aeo-theme toggle');
+
+// 14i. discovery files and the link from index.html
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/guide-en.html</loc>') !== -1, 'sitemap.xml lists guide-en.html');
+ok(sitemapXml.indexOf('hreflang="en" href="https://odongho132.github.io/aeo-checker/guide-en.html"') !== -1, 'sitemap.xml gives guide-en.html an en alternate');
+ok(sitemapXml.indexOf('hreflang="ko" href="https://odongho132.github.io/aeo-checker/guide-ko.html"') !== -1, 'sitemap.xml cross-links the guides (ko alternate present)');
+ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-en.html') !== -1, 'llms.txt links guide-en.html');
+ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-en\.html\): .+/m.test(llmsTxt), 'llms.txt guide-en entry is a described link line');
+ok(html.indexOf('href="guide-en.html"') !== -1, 'index.html links to guide-en.html');
+ok(!!udoc.querySelector('footer a[href="guide-en.html"]'), 'the guide-en footer link is rendered in the shipped page');
+ok(!!A.I18N.en['foot.guide_en'] && !!A.I18N.ko['foot.guide_en'], 'the guide-en footer link is translated in both languages');
+eq(A.I18N.en['foot.guide_en'], 'English AEO guide', 'EN guide-en footer label');
+eq(A.I18N.ko['foot.guide_en'], '영문 AEO 가이드', 'KO guide-en footer label');
+eq(A.analyzeLlmsTxt(llmsTxt).points, 10, 'llms.txt still scores full points after the English guide entry');
+ok(!!udoc.querySelector('footer a[href="guide-ko.html"]'), 'the Korean guide footer link is still present');
+
+// 14j. checklist time estimates add up (llms.txt is optional and quick)
+const checklistEn = [...guideEnDoc.querySelectorAll('.checklist li')];
+eq(checklistEn.length, 7, 'guide-en checklist has 7 items');
+const checklistEnTimes = checklistEn.map((li) => li.querySelector('.time').textContent.trim());
+ok(checklistEnTimes.every((s) => /\d+\s*min/.test(s)), 'every guide-en checklist item shows a minute estimate');
+const checklistEnMinutes = checklistEnTimes.map((s) => Number(s.match(/(\d+)\s*min/)[1]));
+const checklistEnTotal = checklistEnMinutes.reduce((a, b) => a + b, 0);
+eq(checklistEnTotal, 55, 'guide-en checklist item times sum to 55 minutes (50 required + 5 optional)');
+const checklistEnH2 = [...guideEnDoc.querySelectorAll('h2')].find((h) => /checklist/i.test(h.textContent));
+ok(!!checklistEnH2, 'guide-en checklist section has a heading');
+ok(!!checklistEnH2 && checklistEnH2.textContent.indexOf('55') !== -1, 'guide-en checklist heading shows the actual sum (55-minute checklist)');
+const llmsChecklistEn = checklistEn.find((li) => li.textContent.indexOf('llms.txt') !== -1);
+ok(/optional/i.test(llmsChecklistEn.querySelector('.time').textContent), 'guide-en llms.txt checklist item is marked optional');
+ok(/optional/i.test(llmsChecklistEn.querySelector('strong').textContent), 'guide-en llms.txt checklist label still says optional');
+const tocEn = [...guideEnDoc.querySelectorAll('.toc li')];
+const tocEnMinutes = tocEn.map((li) => (li.textContent.match(/(\d+)\s*min/) || [])[1]).filter(Boolean).map(Number);
+const tocEnTotal = tocEnMinutes.reduce((a, b) => a + b, 0);
+ok(tocEnTotal >= 30 && tocEnTotal <= 40, 'guide-en step times add up inside the promised range (' + tocEnTotal + ' min)');
+ok(/about 30 minutes/i.test(guideEnText) && /about 35/i.test(guideEnText), 'guide-en states the required and optional time totals in the lede');
+ok(tocEn.some((li) => /does not promise/i.test(li.textContent)), 'guide-en table of contents links the limits section');
+
+/* =========================================================
    Done
    ========================================================= */
 console.log('\n' + '─'.repeat(56));

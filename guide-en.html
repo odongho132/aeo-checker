@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AEO Guide for Small &amp; Bilingual Businesses — What to Fix First</title>
+<meta name="description" content="Practical AEO order for small businesses: open robots.txt to AI crawlers, add JSON-LD, answer-first structure, hreflang and NAP, then optional llms.txt. Squarespace, Wix and WordPress notes." />
+<link rel="canonical" href="https://odongho132.github.io/aeo-checker/guide-en.html" />
+<link rel="alternate" hreflang="en" href="https://odongho132.github.io/aeo-checker/guide-en.html" />
+<link rel="alternate" hreflang="ko" href="https://odongho132.github.io/aeo-checker/guide-ko.html" />
+<link rel="alternate" hreflang="x-default" href="https://odongho132.github.io/aeo-checker/guide-en.html" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#0a0d13" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AEO Checker" />
+<meta property="og:title" content="AEO Guide for Small &amp; Bilingual Businesses — What to Fix First" />
+<meta property="og:description" content="Crawler access first, then structured data, then answer-first structure with bilingual signals and NAP. llms.txt is optional. Squarespace, Wix and WordPress notes included." />
+<meta property="og:url" content="https://odongho132.github.io/aeo-checker/guide-en.html" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:locale:alternate" content="ko_KR" />
+<meta property="og:image" content="https://odongho132.github.io/aeo-checker/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AEO Guide for Small and Bilingual Businesses" />
+<meta property="article:published_time" content="2026-12-15" />
+<meta property="article:modified_time" content="2026-12-15" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AEO Guide for Small &amp; Bilingual Businesses — What to Fix First" />
+<meta name="twitter:description" content="robots.txt, JSON-LD, answer-first structure, hreflang and NAP — what small and bilingual sites should fix first, and why llms.txt is optional." />
+<meta name="twitter:image" content="https://odongho132.github.io/aeo-checker/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d13'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%235eead4' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%235eead4'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://odongho132.github.io/aeo-checker/guide-en.html#article",
+      "headline": "AEO Guide for Small & Bilingual Businesses — What to Fix First",
+      "description": "A practical AEO order for small and bilingual businesses: robots.txt crawler access, JSON-LD structured data, answer-first structure with hreflang and NAP, and the optional llms.txt step.",
+      "inLanguage": "en",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "url": "https://odongho132.github.io/aeo-checker/guide-en.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://odongho132.github.io/aeo-checker/guide-en.html"
+      },
+      "image": "https://odongho132.github.io/aeo-checker/og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "AEO Checker",
+        "url": "https://odongho132.github.io/aeo-checker/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AEO Checker",
+        "url": "https://odongho132.github.io/aeo-checker/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://odongho132.github.io/aeo-checker/og.png"
+        }
+      },
+      "about": [
+        "Answer engine optimization (AEO)",
+        "Structured data",
+        "JSON-LD",
+        "Small business SEO",
+        "Bilingual websites"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://odongho132.github.io/aeo-checker/#website",
+        "name": "AEO Readiness Checker",
+        "url": "https://odongho132.github.io/aeo-checker/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://odongho132.github.io/aeo-checker/guide-en.html#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does AEO replace SEO?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. AI answer engines still find pages through ordinary search indexes. AEO adds crawler access, structured data, short direct answers and language signals on top of SEO. If a page is not indexed, there is no source for an AI to cite."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for Squarespace, Wix or WordPress?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, with platform limits. On Wix you can edit robots.txt in the Robots.txt Editor under SEO & GEO. On Squarespace robots.txt is generated for you and cannot be edited, so check that both crawler-blocking switches in Settings > Crawlers are off instead. On WordPress, a physical robots.txt overrides the virtual one, so check which file your site actually serves. All three can output JSON-LD through code injection, an SEO plugin or built-in settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to make an llms.txt file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. llms.txt is a proposal, not a standard, and Google has said it does not crawl llms.txt and it is not required for Google AI search. Finish crawler access, structured data and answer-first structure first; treat llms.txt as an optional extra if time remains."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need separate pages for English and Korean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ideally yes: give each language its own URL and point them at each other with hreflang, including a self-reference and an x-default. Mixing languages on one page or relying only on an auto-translate widget blurs the language signal. Then set each page's lang attribute and JSON-LD inLanguage to the language it is actually written in."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What mistakes are most common for small and bilingual businesses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Three repeat: writing the business name and address differently on each channel, treating a Google-Extended block as a Google Search block (it only controls Gemini training and grounding), and missing Open Graph tags, which leaves shared links with a blank or plain preview. On Squarespace, another common one is leaving an AI crawler block switched on and then wondering why AI answer engines cannot read the site."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will being cited in AI answers improve my rankings?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily, and it is not something anyone can promise. Public metrics for AI citations are still limited. This guide does not guarantee visibility, citations or rankings; it covers getting the site into a state that AI systems can read and quote more easily."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (same as index.html) ---------- */
+  :root{
+    --bg:#090c12; --bg-soft:#0d1219; --panel:#111826; --panel-2:#151e2e; --panel-3:#1a2436;
+    --line:#222c3d; --line-soft:#1b2433; --text:#e9eef7; --muted:#93a1b8; --muted-2:#6f7d94;
+    --accent:#5eead4; --accent-2:#7aa2ff; --accent-ink:#04201c;
+    --good:#34d399; --good-bg:rgba(52,211,153,.12); --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12);
+    --bad:#f87171; --bad-bg:rgba(248,113,113,.12);
+    --radius:16px; --radius-sm:10px; --shadow:0 18px 40px -24px rgba(0,0,0,.7);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f5f7fb; --bg-soft:#eef2f8; --panel:#ffffff; --panel-2:#f6f8fc; --panel-3:#eef2f8;
+    --line:#dde4ee; --line-soft:#e7ecf4; --text:#101725; --muted:#55637a; --muted-2:#7a879b;
+    --accent:#0f9c86; --accent-2:#3558d4; --accent-ink:#ffffff;
+    --good:#0f9d63; --good-bg:rgba(15,157,99,.1); --warn:#b06a00; --warn-bg:rgba(176,106,0,.12);
+    --bad:#c9403a; --bad-bg:rgba(201,64,58,.1);
+    --shadow:0 18px 40px -28px rgba(16,23,37,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+    font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 50% -240px, rgba(94,234,212,.14), transparent 70%);
+  }
+  html[data-theme="light"] body{ background-image:radial-gradient(900px 520px at 50% -260px, rgba(15,156,134,.12), transparent 70%); }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  p{margin:0 0 1em}
+  h1,h2,h3{margin:0 0 .5em; line-height:1.25; letter-spacing:-.02em; font-weight:650}
+  h1{font-size:clamp(1.9rem,4vw,3rem)}
+  h2{font-size:clamp(1.3rem,2.2vw,1.75rem)}
+  h3{font-size:1.04rem}
+  ul,ol{margin:0 0 1em; padding:0; list-style:none}
+  .wrap{width:100%; max-width:880px; margin:0 auto; padding:0 20px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+  /* header */
+  .site-header{position:sticky; top:0; z-index:30; border-bottom:1px solid var(--line-soft); background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px)}
+  .header-inner{display:flex; align-items:center; gap:16px; min-height:64px; max-width:1120px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .brand-mark{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:linear-gradient(145deg, var(--accent), var(--accent-2)); color:#04120f; font-size:18px; font-weight:700}
+  .brand-text{display:flex; flex-direction:column; line-height:1.15}
+  .brand-text strong{font-size:.98rem}
+  .brand-sub{font-size:.72rem; color:var(--muted-2)}
+  .header-tools{display:flex; align-items:center; gap:8px; margin-left:auto}
+  .lang-link{align-self:center; font-size:.8rem; color:var(--muted); white-space:nowrap}
+  .lang-link:hover{color:var(--text); text-decoration:none}
+  .btn{appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-size:.9rem; font-weight:600; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid transparent; cursor:pointer; text-decoration:none}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:linear-gradient(145deg,var(--accent),#4ad9c4); color:var(--accent-ink); box-shadow:0 10px 24px -14px rgba(94,234,212,.8)}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .btn-ghost{background:var(--panel-2); color:var(--text); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-small{padding:7px 12px; font-size:.8rem; border-radius:8px}
+  .icon-btn{width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--muted); font-size:15px; cursor:pointer}
+  .icon-btn:hover{color:var(--text); border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding:64px 0 10px}
+  .badge{display:inline-flex; align-items:center; gap:8px; margin:0 0 18px; padding:6px 13px; border:1px solid var(--line); border-radius:999px; background:var(--panel-2); color:var(--muted); font-size:.78rem}
+  .badge .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(94,234,212,.14)}
+  .hero h1{margin-bottom:16px; max-width:22ch}
+  .lede{color:var(--muted); font-size:1.04rem; max-width:70ch}
+  .lede strong{color:var(--text)}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted-2); font-size:.84rem; margin:18px 0 0}
+  .hero-stats li{display:flex; align-items:center; gap:7px}
+  .hero-stats li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--accent-2)}
+
+  /* toc */
+  .toc{margin:28px 0 0; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+  .toc p{margin:0 0 8px; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); font-weight:700}
+  .toc ol{counter-reset:t; display:grid; gap:6px; margin:0; font-size:.9rem}
+  .toc li{counter-increment:t; display:flex; gap:10px; color:var(--muted)}
+  .toc li::before{content:counter(t); flex:none; width:20px; height:20px; display:grid; place-items:center; border-radius:6px; background:var(--panel-3); color:var(--accent); font-size:.7rem; font-weight:700; margin-top:3px}
+
+  /* sections */
+  .band{padding:46px 0; border-top:1px solid var(--line-soft); margin-top:36px}
+  .band-head{margin-bottom:20px}
+  .band-head p{color:var(--muted); margin:0}
+  .step-num{display:inline-flex; align-items:center; gap:8px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 8px}
+  .answer{font-size:1.02rem; padding:16px 18px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; background:var(--panel); margin:0 0 22px}
+  .answer p:last-child{margin-bottom:0}
+  h3{color:var(--text); margin-top:26px}
+  h4{font-size:.92rem; margin:20px 0 8px; color:var(--muted); letter-spacing:.02em}
+  .band ul.bullets{display:grid; gap:8px; margin:0 0 18px; color:var(--muted); font-size:.94rem}
+  .band ul.bullets li{padding-left:18px; position:relative}
+  .band ul.bullets li::before{content:""; position:absolute; left:2px; top:.65em; width:5px; height:5px; border-radius:50%; background:var(--accent-2)}
+  .band ol.steps{counter-reset:s; display:grid; gap:10px; margin:0 0 18px; color:var(--muted); font-size:.94rem}
+  .band ol.steps li{counter-increment:s; padding-left:30px; position:relative}
+  .band ol.steps li::before{content:counter(s); position:absolute; left:0; top:.1em; width:22px; height:22px; display:grid; place-items:center; border-radius:7px; background:var(--panel-3); color:var(--accent); font-size:.72rem; font-weight:700}
+  .band ol.steps strong, .band ul.bullets strong{color:var(--text)}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto; margin:0 0 20px; border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+  table.tbl{width:100%; border-collapse:collapse; font-size:.85rem; min-width:520px}
+  table.tbl caption{caption-side:top; text-align:left; padding:12px 14px 4px; color:var(--muted-2); font-size:.78rem}
+  table.tbl th, table.tbl td{text-align:left; padding:10px 14px; border-top:1px solid var(--line-soft); vertical-align:top}
+  table.tbl thead th{border-top:0; color:var(--muted-2); font-weight:600; font-size:.74rem; letter-spacing:.06em; text-transform:uppercase}
+  table.tbl td:first-child{white-space:nowrap; color:var(--text); font-weight:600}
+  table.tbl code{font-size:.8rem}
+  table.tbl td{color:var(--muted)}
+
+  /* code */
+  pre{margin:0 0 20px; padding:16px 18px; overflow-x:auto; background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; font-family:var(--mono); font-size:.79rem; line-height:1.65; color:var(--text)}
+  pre .c{color:var(--muted-2)}
+  code{font-family:var(--mono); font-size:.86em; background:var(--panel-3); padding:.1em .35em; border-radius:4px; color:var(--text)}
+  pre code{background:none; padding:0; font-size:inherit}
+
+  /* notes */
+  .note{margin:0 0 20px; padding:14px 16px; border:1px solid var(--line); border-left:3px solid var(--accent-2); border-radius:9px; background:var(--panel-2); color:var(--muted); font-size:.88rem}
+  .note strong{color:var(--text)}
+  .warn{border-left-color:var(--warn); background:var(--warn-bg)}
+  .warn strong{color:var(--warn)}
+  .kbd{font-family:var(--mono); font-size:.82em; color:var(--text)}
+
+  /* checklist */
+  .checklist{display:grid; gap:8px; margin:0 0 20px}
+  .checklist li{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line-soft); border-radius:9px; background:var(--panel); font-size:.9rem; color:var(--muted)}
+  .checklist .box{flex:none; width:16px; height:16px; margin-top:4px; border:1.5px solid var(--line); border-radius:4px; background:var(--bg-soft)}
+  .checklist strong{color:var(--text); display:block; font-size:.92rem; margin-bottom:1px}
+  .checklist .time{margin-left:auto; flex:none; font-size:.72rem; color:var(--muted-2); font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:2px}
+
+  /* faq */
+  .faq{display:grid; gap:10px}
+  .faq details{background:var(--panel); border:1px solid var(--line); border-radius:11px}
+  .faq summary{cursor:pointer; padding:15px 18px; font-weight:600; font-size:.94rem; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; color:var(--accent); font-size:1.1rem; line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 18px 16px; color:var(--muted); font-size:.89rem}
+  .faq .a p:last-child{margin-bottom:0}
+
+  /* limits */
+  .limits{background:var(--bg-soft); border-top:1px solid var(--line-soft); margin-top:36px}
+  .limits h2{font-size:1.2rem}
+  .limits ul{display:grid; gap:8px; margin:0; color:var(--muted); font-size:.9rem}
+  .limits li{padding-left:16px; position:relative}
+  .limits li::before{content:"—"; position:absolute; left:0; color:var(--muted-2)}
+
+  /* cta */
+  .cta-band{padding:44px 0 12px}
+  .cta{border:1px solid var(--line); border-radius:var(--radius); padding:26px; background:linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow:var(--shadow)}
+  .cta h2{margin:0 0 10px; font-size:1.35rem}
+  .cta > p{color:var(--muted); font-size:.92rem; margin:0 0 18px}
+  .cta-actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+  .fp{border-top:1px dashed var(--line); padding-top:16px; margin-top:4px}
+  .fp h3{margin:0 0 6px; font-size:1rem}
+  .fp p{color:var(--muted); font-size:.87rem; margin:0 0 12px}
+  .fp ul{display:grid; gap:6px; margin:0 0 14px; font-size:.86rem; color:var(--muted)}
+  .fp li{padding-left:18px; position:relative}
+  .fp li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; font-size:.8rem}
+  .micro{font-size:.78rem; color:var(--muted-2)}
+
+  /* footer */
+  footer{padding:28px 0 46px; border-top:1px solid var(--line-soft); color:var(--muted-2); font-size:.8rem; margin-top:36px}
+  .footer-inner{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; align-items:center; max-width:1120px}
+  .footer-links{display:flex; gap:16px; flex-wrap:wrap}
+  .footer-links a{color:var(--muted)}
+
+  @media (max-width:640px){
+    .hero{padding:44px 0 6px}
+    .band{padding:34px 0; margin-top:26px}
+    .checklist .time{display:none}
+  }
+  @media print{
+    .site-header,.toc,.cta-band,.hero-stats,.badge{display:none!important}
+    body{background:#fff; color:#111}
+    .band, footer{border-color:#ddd}
+    pre,.note,.answer{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="AEO Checker">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><strong>AEO Checker</strong><span class="brand-sub">AI search readiness</span></span>
+    </a>
+    <div class="header-tools">
+      <a class="lang-link" href="guide-ko.html" hreflang="ko" lang="ko">한국어</a>
+      <a class="btn btn-ghost btn-small" href="./">Free checker</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch dark / light theme">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="badge"><span class="dot" aria-hidden="true"></span>For small &amp; bilingual businesses · Updated December 2026</p>
+      <h1>AI search readiness: what to fix first</h1>
+      <p class="lede"><strong>The short version:</strong> ① open <code>robots.txt</code> to AI crawlers (and to Naver's <code>Yeti</code> and <code>kakaotalk-scrap</code> if you serve Korean customers), ② add JSON-LD — <code>LocalBusiness</code>, <code>Product</code>, <code>Organization</code>, <code>FAQPage</code>, <code>HowTo</code> — that matches what visitors actually see, and ③ lead with the answer while keeping NAP details and <code>lang</code> / <code>hreflang</code> / <code>inLanguage</code> consistent on bilingual sites. <code>llms.txt</code> is optional: Google has stated it is not required for Google AI search. The required steps take most sites about 30 minutes — about 35 with the optional llms.txt step.</p>
+      <ul class="hero-stats">
+        <li>4 steps · in priority order</li>
+        <li>About 30 min required</li>
+        <li>Squarespace · Wix · WordPress notes</li>
+        <li>No ranking or citation promises</li>
+      </ul>
+
+      <nav class="toc" aria-label="Table of contents">
+        <p>On this page, in order</p>
+        <ol>
+          <li><a href="#step1">Open robots.txt to AI crawlers</a> — 5 min</li>
+          <li><a href="#step2">Add JSON-LD structured data</a> — 10 min</li>
+          <li><a href="#step3">Answer-first structure + bilingual signals + NAP</a> — 15 min</li>
+          <li><a href="#step4">llms.txt — optional</a> — optional · 5 min</li>
+          <li><a href="#limits">What this guide does not promise</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band" id="step1">
+    <div class="wrap">
+      <p class="step-num">Priority 1 · 5 min</p>
+      <h2>Open robots.txt to AI crawlers and search bots</h2>
+      <div class="answer">
+        <p>A page has to be fetchable before an AI answer can cite it. If your site puts <code>Disallow: /</code> under <code>User-agent: *</code>, or a CDN feature such as &ldquo;block AI crawlers&rdquo; is switched on, or a firewall rejects bot user agents, nothing you fix later will matter. Five minutes here is the precondition for every other step. The file lives at <code>https://yourdomain.com/robots.txt</code> and must be served as <code>text/plain</code>.</p>
+      </div>
+
+      <h3>Which bots to allow</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>User-agent names to list in robots.txt (as of December 2026)</caption>
+          <thead>
+            <tr><th scope="col">User-Agent</th><th scope="col">What it does</th><th scope="col">What blocking it costs you</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GPTBot</code></td><td>OpenAI's content-collection crawler</td><td>ChatGPT products cannot read your pages</td></tr>
+            <tr><td><code>OAI-SearchBot</code></td><td>OpenAI's crawler for ChatGPT Search indexing</td><td>Your pages drop out of search-answer candidates</td></tr>
+            <tr><td><code>ClaudeBot</code></td><td>Anthropic's crawler</td><td>Claude cannot read your page text</td></tr>
+            <tr><td><code>PerplexityBot</code></td><td>Perplexity's index and citation crawler</td><td>Perplexity answers cannot cite your pages</td></tr>
+            <tr><td><code>Google-Extended</code></td><td>Token controlling use of your content for Gemini training and grounding</td><td>Separate from Google Search indexing and ranking: blocking it does not penalize Google Search, and allowing it does not boost it</td></tr>
+            <tr><td><code>Yeti</code></td><td>Naver's search crawler</td><td>Naver cannot collect your pages (matters only if you serve Korean customers)</td></tr>
+            <tr><td><code>kakaotalk-scrap</code></td><td>Scraper for KakaoTalk link previews</td><td>Shared links show an empty title or image (Korean customers)</td></tr>
+            <tr><td><code>Daumoa</code></td><td>Daum search crawler</td><td>Daum Search does not collect your pages (Korean customers)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>Copy-ready block</h4>
+<pre><code><span class="c"># AI crawlers</span>
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+<span class="c"># Gemini training/grounding control (does not affect Google Search indexing)</span>
+User-agent: Google-Extended
+Allow: /
+
+<span class="c"># Korean search and link sharing (only needed if you serve Korean customers)</span>
+User-agent: Yeti
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+<span class="c"># Sitemap location</span>
+Sitemap: https://example.com/sitemap.xml</code></pre>
+
+      <div class="note warn">
+        <p><strong>Three easy-to-miss traps.</strong> ① A missing robots.txt (<code>404</code>) usually means &ldquo;allow all&rdquo; to crawlers, but a <code>5xx</code> server error may be treated as &ldquo;block everything&rdquo; — a broken robots.txt is not the same as no robots.txt. ② If robots.txt is served as an HTML page, crawlers may ignore the rules; keep <code>Content-Type: text/plain</code>. ③ Bot-blocking toggles at Cloudflare, Vercel or a similar front end run separately from robots.txt. Check both.</p>
+      </div>
+
+      <h3>Where to edit it: Squarespace, Wix and WordPress</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">Platform</th><th scope="col">Where the file comes from</th><th scope="col">What to check</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Squarespace</td><td>Squarespace generates one robots.txt for every site; you cannot edit or upload your own</td><td>Open Settings → Crawlers. Leave &ldquo;Block search engine crawlers&rdquo; and the AI crawler block switched off if you want search and AI crawlers to read the site. View <code>/robots.txt</code>: it already declares your sitemap.</td></tr>
+            <tr><td>Wix</td><td>Editable in the dashboard</td><td>SEO &amp; GEO (older dashboards: Marketing &amp; SEO) → Tools and settings → Robots.txt Editor → View File. The default allows all bots. A &ldquo;blocked by robots.txt&rdquo; warning usually comes from a page set not to be indexed, or from password / members-only protection. &ldquo;Reset to Default&rdquo; restores the file.</td></tr>
+            <tr><td>WordPress</td><td>A virtual file generated on each request, unless a physical robots.txt exists in the site root (a real file overrides the virtual one)</td><td>Edit through Yoast SEO → Tools → File editor (creates a physical file) or Rank Math → General Settings → Edit robots.txt (edits the virtual output). Also make sure Settings → Reading → &ldquo;Discourage search engines from indexing this site&rdquo; is unchecked.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <p><strong>robots.txt controls crawling, not indexing.</strong> A URL blocked in robots.txt can still appear in search results as a bare link if Google finds it linked elsewhere, because Google cannot read the page to see a <code>noindex</code> tag. Use a <code>noindex</code> tag when the goal is to keep a page out of search results.</p>
+      </div>
+
+      <h3>Serving Korean customers? Yeti, Daum and KakaoTalk need more than robots.txt</h3>
+      <ul class="bullets">
+        <li><strong>Naver</strong> — Verify the site in <a href="https://searchadvisor.naver.com/" target="_blank" rel="noopener noreferrer">Naver Search Advisor</a> and submit your sitemap (or RSS). The dashboard also shows collection status and a robots.txt rule checker. Allowing <code>Yeti</code> is a necessary condition but not a ranking factor; Naver visibility depends on registration, site quality and content evaluation.</li>
+        <li><strong>Daum</strong> — Register the site at <a href="https://register.search.daum.net/" target="_blank" rel="noopener noreferrer">Daum Search Registration</a>. Allowing <code>Daumoa</code> and registering are separate steps.</li>
+        <li><strong>KakaoTalk</strong> — Link previews consult robots.txt, but special-purpose preview bots may not follow every rule. In practice, <code>og:title</code>, <code>og:description</code> and <code>og:image</code> (1200×630) are what make shared links look right.</li>
+        <li><strong>Verify</strong> — After deploying, check server logs for <code>Yeti</code>, <code>GPTBot</code> and <code>PerplexityBot</code> user agents. If they never appear, nothing has happened yet.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="step2">
+    <div class="wrap">
+      <p class="step-num">Priority 2 · 10 min</p>
+      <h2>Add JSON-LD structured data that matches the page</h2>
+      <div class="answer">
+        <p>AI systems can read HTML, but they have to guess where the business name, address, price and hours are on every page. JSON-LD removes that guesswork. Five schema types cover most small and bilingual business sites. Put them in <strong>one <code>script</code> block</strong> per page and group the nodes under <code>@graph</code>.</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">Type</th><th scope="col">When to use it</th><th scope="col">Key fields</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Organization</code></td><td>Company or brand page; shared across every page</td><td>name, url, logo, sameAs</td></tr>
+            <tr><td><code>LocalBusiness</code></td><td>Shops, restaurants, clinics, salons — any local business with a location (<code>Restaurant</code>, <code>Dentist</code> and other subtypes are preferred)</td><td>address, telephone, openingHoursSpecification, geo</td></tr>
+            <tr><td><code>Product</code></td><td>Product or service pages with a price or stock status</td><td>name, image, offers (price, priceCurrency, availability)</td></tr>
+            <tr><td><code>FAQPage</code></td><td>Pages where the Q&amp;A is actually visible to visitors</td><td>mainEntity (Question, acceptedAnswer)</td></tr>
+            <tr><td><code>HowTo</code></td><td>Procedures, instructions, recipes, repair guides</td><td>name, totalTime, step (HowToStep)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>LocalBusiness — a bilingual restaurant example</h4>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Hangang Sundubu",
+  "alternateName": "한강 순두부",
+  "url": "https://example.com/en/",
+  "image": "https://example.com/storefront.jpg",
+  "telephone": "+1-213-555-0123",
+  "priceRange": "$$",
+  "servesCuisine": "Korean",
+  "inLanguage": "en",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "3400 W 8th St",
+    "addressLocality": "Los Angeles",
+    "addressRegion": "CA",
+    "postalCode": "90005",
+    "addressCountry": "US"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 34.0575, "longitude": -118.3130 },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "11:00",
+    "closes": "21:00"
+  }],
+  "sameAs": [
+    "https://www.google.com/maps/place/example",
+    "https://www.yelp.com/biz/example"
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+      <h4>FAQPage — only questions visible on the page</h4>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "Do you have parking?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "There is a free lot with 8 spaces behind the restaurant. It fills up quickly after 6 pm."
+    }
+  }]
+}
+&lt;/script&gt;</code></pre>
+
+      <h4>HowTo — step-by-step instructions</h4>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "How to clean a washing machine drain filter",
+  "inLanguage": "en",
+  "totalTime": "PT15M",
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "Unplug the machine", "text": "Unplug the power cord and wait three minutes." },
+    { "@type": "HowToStep", "position": 2, "name": "Open the filter cover", "text": "Open the lower-right cover and unscrew the cap with a coin." }
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+      <div class="note">
+        <p><strong>The line you must not cross.</strong> Markup must match what is visible on the page. Invented prices, stock levels, reviews or ratings can cost rich-result eligibility or earn a manual action. Attach <code>FAQPage</code> only to Q&amp;A a visitor can actually open, and include answers <strong>in full</strong> rather than a truncated sentence. On multi-page sites, keep <code>Organization</code> on every page and one page-specific type per page.</p>
+      </div>
+
+      <h3>Where to put the JSON-LD: Squarespace, Wix and WordPress</h3>
+      <ul class="bullets">
+        <li><strong>Squarespace</strong> — Settings → Developer Tools → Code Injection → Header (or Page Settings → Advanced → Page Header Code Injection for a single page). Code injection is available on higher plans. A site-wide header injection applies to every page, so put page-specific types in that page's header instead. Validate with Google's Rich Results Test after publishing.</li>
+        <li><strong>Wix</strong> — Dashboard → Settings → Custom Code (under Development &amp; integrations) → Add Custom Code. Paste the snippet in the head, add it to all pages for <code>Organization</code>, or choose specific pages. Check the published page source or Rich Results Test — custom code does not run in the editor.</li>
+        <li><strong>WordPress</strong> — If you already use Yoast SEO or Rank Math, add schema through their schema settings first; both output valid JSON-LD. Otherwise add a <code>wp_head</code> snippet in a child theme or a code snippets plugin. One plugin producing the type is enough — two plugins outputting the same type creates duplicates.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="step3">
+    <div class="wrap">
+      <p class="step-num">Priority 3 · 15 min</p>
+      <h2>Answer-first structure, NAP consistency and bilingual signals</h2>
+      <div class="answer">
+        <p>AI answer engines look for a direct answer near the top of a page. Put a two- or three-sentence answer to the page's main question in the first paragraph under a single H1, so crawler access and structured data meet a quotable sentence. If you run two languages, add <code>lang</code>, <code>hreflang</code> and <code>inLanguage</code>; if you are a local business, make the name, address and phone (NAP) identical everywhere.</p>
+      </div>
+
+      <h3>Answer-first structure — changing the order is most of the work</h3>
+      <ol class="steps">
+        <li><strong>One H1.</strong> State the page topic in one sentence. Two or more H1s leave a machine unsure which is the subject.</li>
+        <li><strong>Write H2s as questions.</strong> &ldquo;Parking&rdquo; becomes &ldquo;Where can I park?&rdquo; — closer to the words people actually search.</li>
+        <li><strong>Put the answer in the first paragraph.</strong> Background comes after. Two or three sentences, roughly 40–60 words, is enough.</li>
+        <li><strong>Separate facts into tables and lists.</strong> Prices, opening hours and delivery times are the values people ask about most; a table makes them extractable.</li>
+        <li><strong>Information that exists only in an image does not exist.</strong> A menu, price list or address posted only as an image cannot be read. Put the same content in text as well.</li>
+        <li><strong>Meta description: 80–160 characters.</strong> Write the one sentence that answers the page's question, not a generic summary.</li>
+      </ol>
+
+      <h3>Bilingual signals — the three every English/Korean site needs</h3>
+      <p>If you run English and Korean pages, make sure search engines recognize them as the same content in different languages by pointing them at each other. Declare <code>hreflang</code> on every language version, including a self-reference, and pick one <code>x-default</code>.</p>
+<pre><code>&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;link rel="alternate" hreflang="en" href="https://example.com/en/" /&gt;
+  &lt;link rel="alternate" hreflang="ko" href="https://example.com/ko/" /&gt;
+  &lt;link rel="alternate" hreflang="x-default" href="https://example.com/en/" /&gt;
+&lt;/head&gt;</code></pre>
+
+      <div class="note warn">
+        <p><strong>A plain translation widget is not a language signal.</strong> Showing one page in two languages through a browser or on-page translation widget does not replace <code>hreflang</code>. A page declares one language with <code>lang</code>, and an AI system sees one original rather than a separate translated page. If you want both English- and Korean-speaking customers, separate URLs (<code>/en/</code>, <code>/ko/</code>) are the reliable route. Then align each page's <code>lang</code> attribute, JSON-LD <code>inLanguage</code> and <code>hreflang</code> with the language it is actually written in.</p>
+      </div>
+
+      <h3>Where the language setup lives: Squarespace, Wix and WordPress</h3>
+      <ul class="bullets">
+        <li><strong>WordPress</strong> — Multilingual plugins such as WPML or Polylang add <code>hreflang</code> for you, and Yoast SEO or Rank Math output general SEO tags. Check the page source for a complete set of alternates including the self-reference and <code>x-default</code>, and do not mix a plugin's tags with hand-written ones.</li>
+        <li><strong>Wix</strong> — Wix Multilingual manages language versions and their <code>hreflang</code> tags. Keep one URL per language and set the page language; do not rely only on a browser translate bar.</li>
+        <li><strong>Squarespace</strong> — Add a second language through the Site Languages panel (Multilingual by Weglot on 7.1). Set up language subdomains so each language gets its own URL and <code>hreflang</code> tags are added automatically; without subdomains, translations load through JavaScript and search engines see the original page only.</li>
+      </ul>
+
+      <h3>NAP consistency for bilingual businesses</h3>
+      <p>If the same shop has a different name or address on every channel, AI systems treat it as different places. Put your website, Google Business Profile, Yelp (and Naver Place if you serve Korean customers) side by side and align the fields below. That is NAP consistency: Name, Address, Phone.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">Field</th><th scope="col">Common mismatch</th><th scope="col">Recommended format</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Business name</td><td>Korean name, romanization and English name mixed across channels</td><td>One primary name, with the other spellings in <code>alternateName</code></td></tr>
+            <tr><td>Address</td><td>&ldquo;Koreatown 8th St&rdquo; mixed with &ldquo;3400 W 8th St, Los Angeles, CA 90005&rdquo;</td><td>Street number, street, city, state, ZIP in one fixed format</td></tr>
+            <tr><td>Phone</td><td><code>(213) 555-0123</code> / <code>213-555-0123</code> / <code>+1 213 555 0123</code></td><td>One format including country code: <code>+1-213-555-0123</code></td></tr>
+            <tr><td>Hours</td><td>&ldquo;daily 11 to 9&rdquo; with no holidays listed</td><td>By day of week, with closed days and holidays listed separately</td></tr>
+            <tr><td>Neighborhood</td><td>Koreatown / 한인타운 / LA Korean Town</td><td>English place name in English text; add the Korean name on Korean-language pages</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="micro">TIP: Confirm NAP in the Google Business Profile first, then copy the same values into the site's <code>LocalBusiness</code> JSON-LD and footer so you only maintain one source.</p>
+    </div>
+  </section>
+
+  <section class="band" id="step4">
+    <div class="wrap">
+      <p class="step-num">Priority 4 · Optional</p>
+      <h2>llms.txt — useful to have, not required</h2>
+      <div class="answer">
+        <p><code>llms.txt</code> is a <strong>proposed</strong> Markdown file at the site root that tells an AI system which pages matter once it already knows the site exists. It is <strong>not a standard</strong>, and Google has said it does not crawl llms.txt and that it is not required for Google AI search. John Mueller (Google) also said no AI systems currently use it. That is why the checker weights it at only <strong>10 of 100 points</strong>.</p>
+      </div>
+
+      <ul class="bullets">
+        <li><strong>Do this first</strong> — crawler access, structured data, answer-first structure. Those three carry far more weight than llms.txt.</li>
+        <li><strong>Still worth making</strong> — when the site has hundreds of pages and an AI needs help finding the important ones, or when you publish developer documentation with many reference pages.</li>
+        <li><strong>What has been observed</strong> — some AI services have reportedly requested llms.txt. There is still no evidence that having the file leads to a citation or visibility. &ldquo;Make it when someone asks for it&rdquo; is a reasonable stance.</li>
+        <li><strong>Caution</strong> — promotional copy in llms.txt does not help evaluation. Listing pages or facts that are not on the site only costs trust.</li>
+        <li><strong>Squarespace, Wix and WordPress</strong> — on hosted platforms you often cannot place a file at the domain root. Because the step is optional, do not spend time on workarounds; on WordPress you can upload a static file to the site root if you want it.</li>
+      </ul>
+
+      <h4>Minimal form</h4>
+<pre><code># Hangang Sundubu
+
+&gt; A soon tofu specialist in Koreatown, Los Angeles. Hours, menu, parking and reservations.
+
+## Key pages
+- [Menu and prices](https://example.com/en/menu/): 12 kinds of soon tofu, set prices, spice levels.
+- [Visit us](https://example.com/en/visit/): address, parking, public transit.
+- [Reservations](https://example.com/en/reserve/): group booking rules for 6 or more.
+
+## Reference
+- [Korean version](https://example.com/ko/): 한국어 메뉴와 영업시간.</code></pre>
+
+      <p class="micro">Sources: <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google Search Central — AI features and your website</a> · <a href="https://searchengineland.com/google-says-normal-seo-works-for-ranking-in-ai-overviews-and-llms-txt-wont-be-used-459422" target="_blank" rel="noopener noreferrer">Search Engine Land (July 2025): Google says llms.txt will not be used</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="wrap">
+      <h2>What this guide does not promise</h2>
+      <p>Plainly: none of the following can be promised by this guide, the checker or any tool.</p>
+      <ul>
+        <li><strong>Citations or visibility in AI answers.</strong> Opening crawlers to AI creates a possibility, not an outcome. No tool can guarantee a citation or ranking in ChatGPT, Perplexity, Claude, Google AI Overviews, AI Mode or any other AI answer — or in classic search results.</li>
+        <li><strong>Crawl access is not indexing, and indexing is not citation.</strong> All three have to pass different conditions. Allowing bots on a thin page will not get it cited.</li>
+        <li><strong>Measuring actual citations.</strong> A static checker only reads files and HTML structure. Reliable public metrics for whether your page was cited in an AI answer are still limited.</li>
+        <li><strong>Stability of AI search results.</strong> Even for the same question, answers and sources change from week to week. One good result is not permanent.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>55-minute checklist</h2>
+      <p class="micro" style="margin-bottom:14px">Work from top to bottom. Item times add up to 50 minutes required + 5 minutes optional llms.txt = 55 minutes. Whatever is still unchecked is your next task.</p>
+      <ul class="checklist">
+        <li><span class="box" aria-hidden="true"></span><span><strong>Allow AI crawlers in robots.txt</strong>GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended, plus Yeti · kakaotalk-scrap · Daumoa if you serve Korean customers</span><span class="time">5 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Submit your sitemap</strong>Google Search Console, plus Naver Search Advisor and Daum if you serve Korean customers</span><span class="time">10 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>One or more JSON-LD types</strong>Start with Organization or LocalBusiness. FAQPage only where the Q&amp;A is visible on the page</span><span class="time">10 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Direct answer in the first paragraph</strong>One H1, question-form H2s, a 2–3 sentence answer</span><span class="time">10 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>NAP consistency</strong>Name, address and phone on the site, Google Business Profile, Yelp and Naver Place if used</span><span class="time">10 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Open Graph tags</strong>og:title · og:description · og:image (1200×630) for link previews on KakaoTalk, iMessage, Slack and social</span><span class="time">5 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>llms.txt (optional)</strong>Only after the items above. Missing it costs at most 10 points</span><span class="time">5 min (optional)</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>Does AEO replace SEO?</summary>
+          <div class="a"><p>No. AI answer engines still find pages through ordinary search indexes. AEO adds crawler access, structured data, short direct answers and language signals on top of SEO. If a page is not indexed, there is no source for an AI to cite.</p></div>
+        </details>
+        <details>
+          <summary>Does this work for Squarespace, Wix or WordPress?</summary>
+          <div class="a"><p>Yes, with platform limits. On Wix you can edit robots.txt in the Robots.txt Editor under SEO &amp; GEO. On Squarespace robots.txt is generated for you and cannot be edited, so check that both crawler-blocking switches in Settings &gt; Crawlers are off instead. On WordPress, a physical robots.txt overrides the virtual one, so check which file your site actually serves. All three can output JSON-LD through code injection, an SEO plugin or built-in settings.</p></div>
+        </details>
+        <details>
+          <summary>Do I need to make an llms.txt file?</summary>
+          <div class="a"><p>No. llms.txt is a proposal, not a standard, and Google has said it does not crawl llms.txt and it is not required for Google AI search. Finish crawler access, structured data and answer-first structure first; treat llms.txt as an optional extra if time remains.</p></div>
+        </details>
+        <details>
+          <summary>Do I need separate pages for English and Korean?</summary>
+          <div class="a"><p>Ideally yes: give each language its own URL and point them at each other with hreflang, including a self-reference and an x-default. Mixing languages on one page or relying only on an auto-translate widget blurs the language signal. Then set each page's lang attribute and JSON-LD inLanguage to the language it is actually written in.</p></div>
+        </details>
+        <details>
+          <summary>What mistakes are most common for small and bilingual businesses?</summary>
+          <div class="a"><p>Three repeat: writing the business name and address differently on each channel, treating a Google-Extended block as a Google Search block (it only controls Gemini training and grounding), and missing Open Graph tags, which leaves shared links with a blank or plain preview. On Squarespace, another common one is leaving an AI crawler block switched on and then wondering why AI answer engines cannot read the site.</p></div>
+        </details>
+        <details>
+          <summary>Will being cited in AI answers improve my rankings?</summary>
+          <div class="a"><p>Not necessarily, and it is not something anyone can promise. Public metrics for AI citations are still limited. This guide does not guarantee visibility, citations or rankings; it covers getting the site into a state that AI systems can read and quote more easily.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Check where your site stands</h2>
+        <p>You do not have to check every item above by hand. The free checker reads robots.txt, llms.txt, JSON-LD and page structure against the same criteria and returns a 0–100 score with a prioritized fix list. It runs only in your browser — no account, no upload.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="./">Run the free checker</a>
+          <a class="btn btn-ghost" href="#step1">Back to step 1</a>
+        </div>
+        <div class="fp">
+          <h3>Rather not do it yourself? — AEO Fix Pack · $29</h3>
+          <p>A human reads your site and builds the files for you. Templates ZIP right after checkout, four custom files within 48 hours.</p>
+          <ul>
+            <li>Custom llms.txt (English and Korean) and a robots.txt AI-crawler block</li>
+            <li>A JSON-LD bundle for your page types plus an hreflang snippet</li>
+            <li>A competitor prompt audit across 20 buying questions</li>
+            <li>A 30-day fix plan with code snippets (one revision round within 14 days)</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer">See the Fix Pack ($29)</a>
+          <p class="micro" style="margin-top:10px">Checkout is handled by Gumroad. This is not a ranking or citation guarantee — you receive files and a plan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p style="margin:0">AEO Checker — free, bilingual, runs in your browser.</p>
+    <div class="footer-links">
+      <a href="./">Checker</a>
+      <a href="./#how-it-works">What we check</a>
+      <a href="./#limits">Limits</a>
+      <a href="./#fix-pack">Fix Pack</a>
+      <a href="guide-ko.html" hreflang="ko" lang="ko">한국어 AEO 가이드</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="robots.txt">robots.txt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'aeo-theme';
+  var root = document.documentElement;
+  try {
+    var saved = window.localStorage.getItem(KEY);
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) { /* storage unavailable: keep the default */ }
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { window.localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
+  });
+})();
+</script>
+
+</body>
+</html>
