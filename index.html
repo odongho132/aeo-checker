@@ -313,6 +313,8 @@
   .cta li{display:flex; gap:8px; align-items:flex-start}
   .cta li::before{content:"✓"; color:var(--accent); font-weight:700; font-size:.8rem; margin-top:2px}
   .cta .muted-small{font-size:.76rem; color:var(--muted-2); margin:8px 0 0}
+  .report-guide{margin:14px 0 0; font-size:.83rem}
+  .report-guide a{color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px}
   .report-cta{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:22px; padding:16px 18px; border:1px dashed var(--line); border-radius:11px; background:var(--panel-2)}
   .report-cta p{margin:0; font-size:.85rem; color:var(--muted); max-width:64ch}
   .report-cta a{flex:none}
@@ -786,6 +788,7 @@
       'rep.downloadReport': 'Download report',
       'rep.reportTitle': 'AEO readiness report — {score}/100',
       'rep.new': 'Start over',
+      'rep.guide': 'Read the Korean AEO guide →',
       'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a 30-day plan.',
 
       'prog.fetch': 'Fetching {url} …',
@@ -1113,6 +1116,7 @@
       'rep.downloadReport': '리포트 내려받기',
       'rep.reportTitle': 'AEO 준비도 리포트 — {score}/100',
       'rep.new': '처음부터',
+      'rep.guide': '한국어 AEO 수정 가이드 보기 →',
       'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 30일 계획이 포함됩니다.',
 
       'prog.fetch': '{url} 가져오는 중 …',
@@ -2529,6 +2533,8 @@
       html += '</ol>';
     }
     html += '</div>';
+
+    html += '<p class="report-guide"><a href="./guide-ko.html">' + escapeHtml(t('rep.guide')) + '</a></p>';
 
     html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p>';
     html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a></div>';

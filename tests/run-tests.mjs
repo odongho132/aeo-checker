@@ -655,9 +655,18 @@ ok(udoc.querySelector('#gen-jsonld').value.indexOf('"@context"') !== -1, 'JSON-L
 eq(udoc.querySelector('.report-grade h2').textContent, A.I18N.en['grade.a'], 'grade label in English');
 eq(udoc.querySelector('#progress').textContent, A.I18N.en['prog.done'], 'progress reports completion');
 
+// results-area link to the Korean guide
+const repGuideEn = udoc.querySelector('#report .report-guide a[href="./guide-ko.html"]');
+ok(!!repGuideEn, 'report results include a subtle link to ./guide-ko.html');
+eq(repGuideEn && repGuideEn.textContent.trim(), A.I18N.en['rep.guide'], 'results guide link uses the English label');
+eq(A.I18N.en['rep.guide'], 'Read the Korean AEO guide →', 'EN guide link label');
+eq(A.I18N.ko['rep.guide'], '한국어 AEO 수정 가이드 보기 →', 'KO guide link label');
+ok(repGuideEn && repGuideEn.getAttribute('target') === null, 'results guide link stays in the same tab');
+
 click(udoc.querySelector('[data-lang-set="ko"]'));
 eq(udoc.querySelector('.report-grade h2').textContent, A.I18N.ko['grade.a'], 'report re-renders in Korean after switching');
 eq(udoc.querySelector('.cat h3').textContent, A.I18N.ko['how.c1.h'], 'category label localizes');
+eq(udoc.querySelector('#report .report-guide a[href="./guide-ko.html"]').textContent.trim(), A.I18N.ko['rep.guide'], 'results guide link localizes to Korean with the report');
 ok(udoc.querySelector('#gen-llms').value.indexOf('# Northwind') >= 0, 'generator content survives a language switch');
 click(udoc.querySelector('[data-lang-set="en"]'));
 
@@ -669,6 +678,7 @@ boxes[0].checked = true; boxes[3].checked = true;
 click(udoc.querySelector('#cl-run'));
 eq(udoc.querySelector('.gauge-score').textContent.trim(), '22', 'checklist UI: 18+4 = 22');
 eq(udoc.querySelector('#generators').innerHTML, '', 'no generators for a self-reported checklist');
+ok(!!udoc.querySelector('#report .report-guide a[href="./guide-ko.html"]'), 'checklist estimate report also links to the guide');
 
 // paste flow
 click(udoc.querySelector('[data-tab="paste"]'));
@@ -1006,6 +1016,36 @@ ok(
 ok(!!udoc.querySelector('footer a[href="guide-ko.html"]'), 'the footer link is rendered in the shipped page');
 ok(!!A.I18N.en['foot.guide'] && !!A.I18N.ko['foot.guide'], 'the footer link is translated in both languages');
 eq(A.analyzeLlmsTxt(llmsTxt).points, 10, 'llms.txt still scores full points after the guide entry');
+// every sample report carries the results-area guide link, and the link is rendered in the static report HTML
+A.SAMPLES.forEach((s) => {
+  const rep = A.scoreReport({ html: s.html, robotsTxt: s.robotsTxt, llmsTxt: s.llmsTxt });
+  const out = A.renderReport(rep);
+  ok(out.indexOf('<a href="./guide-ko.html">') !== -1, 'rendered report for sample ' + s.id + ' links to ./guide-ko.html');
+});
+
+// 13i. checklist time estimates add up (llms.txt is optional and quick)
+const checklistItems = [...guideDoc.querySelectorAll('.checklist li')];
+eq(checklistItems.length, 7, 'checklist has 7 items');
+const checklistTimes = checklistItems.map((li) => li.querySelector('.time').textContent.trim());
+ok(checklistTimes.every((s) => /\d+\s*분/.test(s)), 'every checklist item shows a minute estimate');
+const checklistMinutes = checklistTimes.map((s) => Number(s.match(/(\d+)\s*분/)[1]));
+const checklistTotal = checklistMinutes.reduce((a, b) => a + b, 0);
+eq(checklistTotal, 55, 'checklist item times sum to 55 minutes (50 required + 5 optional)');
+const checklistH2 = [...guideDoc.querySelectorAll('h2')].find((h) => h.textContent.indexOf('체크리스트') !== -1);
+ok(!!checklistH2, 'checklist section has a heading');
+ok(checklistH2 && checklistH2.textContent.indexOf(checklistTotal + '분') !== -1, 'checklist heading shows the actual sum (' + checklistTotal + '분): ' + (checklistH2 && checklistH2.textContent.trim()));
+ok(checklistTimes.indexOf('30분') === -1, 'no checklist item is estimated at 30 minutes');
+ok(!/30분\s*체크리스트/.test(guideText), 'guide no longer labels the checklist a 30-minute checklist');
+const llmsChecklistItem = checklistItems.find((li) => li.textContent.indexOf('llms.txt') !== -1);
+const llmsChecklistTime = llmsChecklistItem.querySelector('.time').textContent.trim();
+ok(/5\s*분\s*\(선택\)|선택\s*·\s*5\s*분/.test(llmsChecklistTime), 'llms.txt checklist item is 5 minutes and marked optional: ' + llmsChecklistTime);
+ok(/선택/.test(llmsChecklistItem.querySelector('strong').textContent), 'llms.txt checklist label still says 선택 (visible when timers are hidden on mobile)');
+const tocLlms = [...guideDoc.querySelectorAll('.toc li')].find((li) => li.textContent.indexOf('llms.txt') !== -1);
+ok(tocLlms && /5\s*분/.test(tocLlms.textContent) && !/30\s*분/.test(tocLlms.textContent), 'table of contents gives llms.txt 5 minutes, not 30: ' + (tocLlms && tocLlms.textContent.replace(/\s+/g, ' ').trim()));
+const tocMinutes = [...guideDoc.querySelectorAll('.toc li')].map((li) => (li.textContent.match(/(\d+)\s*분/) || [])[1]).filter(Boolean).map(Number);
+const tocTotal = tocMinutes.reduce((a, b) => a + b, 0);
+ok(tocTotal >= 30 && tocTotal <= 40, 'the four steps add up inside the promised 30–40 minutes (' + tocTotal + '분)');
+ok(guideText.indexOf('30~40분') !== -1, 'the 30–40 minute promise is still stated in the lede');
 
 /* =========================================================
    Done
