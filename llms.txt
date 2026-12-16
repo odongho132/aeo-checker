@@ -7,6 +7,7 @@ AEO Readiness Checker runs entirely in the visitor's browser: it parses robots.t
 ## Key pages
 
 - [Free AEO checker](https://odongho132.github.io/aeo-checker/): Run a 0-100 AI search readiness audit on a URL, pasted HTML or a checklist.
+- [Korean AEO guide (한국어 가이드)](https://odongho132.github.io/aeo-checker/guide-ko.html): The practical order for Korean and Korean-American businesses — robots.txt crawler access (Yeti, kakaotalk-scrap, Daumoa, GPTBot), JSON-LD, answer-first structure with hreflang, and the optional llms.txt step.
 - [What the score measures](https://odongho132.github.io/aeo-checker/#how-it-works): The 24 checks across crawler access, llms.txt, structured data and answer-first content.
 - [AEO Fix Pack ($29)](https://odongho132.github.io/aeo-checker/#fix-pack): Human audit with a bilingual llms.txt, JSON-LD bundle and a 30-day fix plan.
 - [Limits](https://odongho132.github.io/aeo-checker/#limits): What a static readiness checker can and cannot verify.

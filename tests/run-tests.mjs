@@ -884,6 +884,130 @@ ok(dBad.querySelector('#progress').classList.contains('error'), 'invalid URL is 
 eq(dBad.querySelector('#results').hidden, true, 'invalid URL produces no report');
 
 /* =========================================================
+   13. Korean AEO guide page (guide-ko.html)
+   ========================================================= */
+section('13. Korean AEO guide page');
+
+const GUIDE_PATH = path.join(ROOT, 'guide-ko.html');
+const guideExists = fs.existsSync(GUIDE_PATH);
+ok(guideExists, 'guide-ko.html exists');
+const guide = guideExists ? fs.readFileSync(GUIDE_PATH, 'utf8') : '';
+const guideDoc = new JSDOM(guide, { url: 'https://odongho132.github.io/aeo-checker/guide-ko.html' }).window.document;
+const guideText = guideDoc.body.textContent.replace(/\s+/g, ' ');
+
+// 13a. head: language, canonical, meta
+eq(guideDoc.documentElement.getAttribute('lang'), 'ko', 'guide html lang is ko');
+eq(
+  guideDoc.querySelector('link[rel="canonical"]').getAttribute('href'),
+  'https://odongho132.github.io/aeo-checker/guide-ko.html',
+  'guide canonical URL'
+);
+const guideDesc = guideDoc.querySelector('meta[name="description"]').getAttribute('content');
+ok(guideDesc.length >= 80 && guideDesc.length <= 200, 'guide meta description 80-200 chars:', guideDesc.length);
+eq(guideDoc.querySelectorAll('h1').length, 1, 'guide has exactly one H1');
+ok(guideDoc.querySelector('meta[property="og:title"]'), 'guide has an og:title');
+ok(guideDoc.querySelectorAll('link[rel="alternate"][hreflang]').length >= 2, 'guide declares hreflang alternates');
+
+// 13b. JSON-LD validity and content
+const guideLd = [...guideDoc.querySelectorAll('script[type="application/ld+json"]')];
+eq(guideLd.length, 1, 'guide ships one JSON-LD block');
+let guideGraph = null;
+let guideLdOk = true;
+try {
+  const parsed = JSON.parse(guideLd[0].textContent);
+  guideGraph = parsed['@graph'] || [parsed];
+} catch (e) {
+  guideLdOk = false;
+  console.error('  x guide JSON-LD does not parse — ' + e.message);
+}
+ok(guideLdOk, 'guide JSON-LD parses as JSON');
+if (guideGraph) {
+  const byType = (t) => guideGraph.find((n) => n['@type'] === t);
+  const article = byType('Article');
+  const faqLd = byType('FAQPage');
+  ok(!!article, 'JSON-LD has an Article node');
+  ok(!!faqLd, 'JSON-LD has a FAQPage node');
+  eq(article && article.inLanguage, 'ko', 'Article inLanguage is ko');
+  eq(faqLd && faqLd.inLanguage, 'ko', 'FAQPage inLanguage is ko');
+  ok(article && typeof article.headline === 'string' && article.headline.length > 10, 'Article has a headline');
+  ok(article && /^\d{4}-\d{2}-\d{2}$/.test(article.datePublished || ''), 'Article has an ISO datePublished');
+  ok(article && !!article.author, 'Article names an author');
+  ok(article && !!article.publisher, 'Article names a publisher');
+  ok(faqLd && Array.isArray(faqLd.mainEntity) && faqLd.mainEntity.length >= 4, 'FAQPage has at least four questions');
+  const faqCount = guideDoc.querySelectorAll('.faq details').length;
+  eq(faqLd.mainEntity.length, faqCount, 'FAQPage questions match the visible FAQ entries (' + faqCount + ')');
+  const visible = faqLd.mainEntity.every((q) => guideText.indexOf(q.name) !== -1);
+  ok(visible, 'every FAQPage question is visible on the page');
+  const answered = faqLd.mainEntity.every((q) => q.acceptedAnswer && String(q.acceptedAnswer.text).trim().length > 40);
+  ok(answered, 'every FAQPage question carries a real answer');
+}
+
+// 13c. CTA links
+const guideLinks = [...guideDoc.querySelectorAll('a[href]')].map((a) => a.getAttribute('href'));
+ok(guideLinks.includes('./'), 'guide links back to the checker (./)');
+ok(
+  guideLinks.some((h) => h.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack') === 0),
+  'guide links to the $29 Fix Pack on Gumroad'
+);
+const fixLink = [...guideDoc.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com/l/aeo-fix-pack') === 0 || (a.getAttribute('href') || '').indexOf('/l/aeo-fix-pack') !== -1);
+ok(fixLink.getAttribute('target') === '_blank', 'Fix Pack link opens in a new tab');
+ok(fixLink.getAttribute('rel') === 'noopener noreferrer', 'Fix Pack link sets rel=noopener noreferrer');
+const checkerCta = [...guideDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribute('href') === './');
+ok(!!checkerCta, 'guide has a primary CTA button to the free checker');
+
+// 13d. content coverage: AI + Korean crawlers, schema types, priority order
+['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
+  ok(guideText.indexOf(bot) !== -1, 'guide names the ' + bot + ' crawler');
+});
+ok(guideText.indexOf('네이버') !== -1 && guideText.indexOf('카카오') !== -1, 'guide explains the Naver and Kakao context');
+['LocalBusiness', 'Product', 'Organization', 'FAQPage', 'HowTo'].forEach((t) => {
+  ok(guideText.indexOf(t) !== -1, 'guide covers the ' + t + ' schema type');
+});
+ok(guideText.indexOf('hreflang') !== -1 && guideText.indexOf('inLanguage') !== -1, 'guide covers hreflang and inLanguage');
+ok(guideText.indexOf('NAP') !== -1, 'guide covers NAP consistency');
+ok(guideText.indexOf('robots.txt') !== -1 && guideText.indexOf('llms.txt') !== -1, 'guide covers robots.txt and llms.txt');
+// priority order: robots.txt first, then structured data, then structure/signals, then llms.txt
+const iRobots = guideText.indexOf('robots.txt');
+const iSchema = guideText.indexOf('JSON-LD 구조화 데이터');
+const iStructure = guideText.indexOf('답변 우선 구조');
+const iLlmsSection = guideText.indexOf('선택 사항입니다');
+ok(iRobots > -1 && iSchema > iRobots, 'robots.txt is presented before structured data');
+ok(iStructure > -1 && iLlmsSection > -1, 'answer-first structure and the llms.txt section are both present');
+
+// 13e. llms.txt is framed as optional, Google guidance quoted
+ok(/선택/.test(guideText), 'guide labels llms.txt as optional (선택)');
+ok(/구글/.test(guideText) && /llms\.txt/.test(guideText), 'guide cites Google about llms.txt');
+ok(guideText.indexOf('필요하지 않') !== -1, 'guide says llms.txt is not required for Google');
+
+// 13f. no ranking / citation guarantees anywhere on the page
+ok(!/보장합니다|보장드립니다|상위\s*노출\s*보장|1위\s*보장|순위\s*보장/.test(guideText), 'guide makes no positive ranking guarantee');
+ok(!/guarantee/i.test(guideText), 'guide contains no English "guarantee" claim');
+ok(/보장하지\s*않습니다|보장되지\s*않습니다/.test(guideText), 'guide states explicitly that nothing is guaranteed');
+ok(!/반드시\s*1위|100%\s*노출/.test(guideText), 'no absolute ranking promises');
+
+// 13g. self-contained page (same rule as index.html)
+const guideExternal = [...guideDoc.querySelectorAll('script[src], link[rel="stylesheet"], img[src], iframe[src], video[src], audio[src]')]
+  .map((el) => el.getAttribute('src') || el.getAttribute('href'))
+  .filter((u) => /^https?:/.test(u || ''));
+eq(guideExternal.length, 0, 'guide loads nothing from another origin', guideExternal.slice(0, 4).join(', '));
+ok(guide.length < 120000, 'guide stays a single reasonably sized file:', guide.length);
+ok(guide.indexOf('data-theme') !== -1, 'guide reuses the dark/light theme tokens');
+
+// 13h. discovery files and the link from index.html
+const sitemapXml = fs.readFileSync(path.join(ROOT, 'sitemap.xml'), 'utf8');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/guide-ko.html</loc>') !== -1, 'sitemap.xml lists guide-ko.html');
+ok(sitemapXml.indexOf('hreflang="ko" href="https://odongho132.github.io/aeo-checker/guide-ko.html"') !== -1, 'sitemap.xml gives guide-ko.html a ko alternate');
+ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-ko.html') !== -1, 'llms.txt links guide-ko.html');
+ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-ko\.html\): .+/m.test(llmsTxt), 'llms.txt entry is a described link line');
+ok(
+  html.indexOf('href="guide-ko.html"') !== -1,
+  'index.html links to guide-ko.html'
+);
+ok(!!udoc.querySelector('footer a[href="guide-ko.html"]'), 'the footer link is rendered in the shipped page');
+ok(!!A.I18N.en['foot.guide'] && !!A.I18N.ko['foot.guide'], 'the footer link is translated in both languages');
+eq(A.analyzeLlmsTxt(llmsTxt).points, 10, 'llms.txt still scores full points after the guide entry');
+
+/* =========================================================
    Done
    ========================================================= */
 console.log('\n' + '─'.repeat(56));

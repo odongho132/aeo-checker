@@ -1,0 +1,724 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서</title>
+<meta name="description" content="한국어·교포 사업자를 위한 AEO 실무 순서: robots.txt에 GPTBot·OAI-SearchBot·Yeti·kakaotalk-scrap 허용, LocalBusiness·FAQPage JSON-LD, 답변 우선 구조와 hreflang, 선택 사항인 llms.txt까지 단계별로 정리했습니다." />
+<link rel="canonical" href="https://odongho132.github.io/aeo-checker/guide-ko.html" />
+<link rel="alternate" hreflang="ko" href="https://odongho132.github.io/aeo-checker/guide-ko.html" />
+<link rel="alternate" hreflang="x-default" href="https://odongho132.github.io/aeo-checker/guide-ko.html" />
+<meta name="robots" content="index,follow,max-image-preview:large" />
+<meta name="theme-color" content="#0a0d13" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="AEO Checker" />
+<meta property="og:title" content="AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서" />
+<meta property="og:description" content="크롤러 허용 → 구조화 데이터 → 답변 우선 구조와 언어 신호 → llms.txt(선택). 한국어·교포 사업자 관점에서 실제로 손대야 할 순서대로 정리했습니다." />
+<meta property="og:url" content="https://odongho132.github.io/aeo-checker/guide-ko.html" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://odongho132.github.io/aeo-checker/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="AEO 한국어 가이드 — AI 검색 대비 실무 순서" />
+<meta property="article:published_time" content="2026-12-15" />
+<meta property="article:modified_time" content="2026-12-15" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서" />
+<meta name="twitter:description" content="robots.txt부터 구조화 데이터, hreflang, llms.txt까지 — 한국어 사이트에 실제로 필요한 것만 순서대로." />
+<meta name="twitter:image" content="https://odongho132.github.io/aeo-checker/og.png" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0d13'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%235eead4' stroke-width='5'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%235eead4'/%3E%3C/svg%3E" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://odongho132.github.io/aeo-checker/guide-ko.html#article",
+      "headline": "AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서",
+      "description": "한국어·교포 사업자를 위한 AEO 실무 순서: robots.txt 크롤러 허용, JSON-LD 구조화 데이터, 답변 우선 구조와 hreflang 언어 신호, 선택 사항인 llms.txt.",
+      "inLanguage": "ko",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "url": "https://odongho132.github.io/aeo-checker/guide-ko.html",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://odongho132.github.io/aeo-checker/guide-ko.html"
+      },
+      "image": "https://odongho132.github.io/aeo-checker/og.png",
+      "author": {
+        "@type": "Organization",
+        "name": "AEO Checker",
+        "url": "https://odongho132.github.io/aeo-checker/"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "AEO Checker",
+        "url": "https://odongho132.github.io/aeo-checker/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://odongho132.github.io/aeo-checker/og.png"
+        }
+      },
+      "about": [
+        "AI 검색 최적화 (AEO)",
+        "네이버 검색",
+        "구조화 데이터",
+        "JSON-LD"
+      ],
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://odongho132.github.io/aeo-checker/#website",
+        "name": "AEO Readiness Checker",
+        "url": "https://odongho132.github.io/aeo-checker/"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://odongho132.github.io/aeo-checker/guide-ko.html#faq",
+      "inLanguage": "ko",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "AEO는 SEO를 대체하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. 답변형 AI는 여전히 일반 검색 색인을 통해 페이지를 찾습니다. AEO는 그 위에 크롤러 접근, 구조화 데이터, 짧은 직접 답변, 언어 신호를 더하는 일입니다. 색인된 페이지가 없으면 AI가 인용할 원문도 없습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "네이버 검색에도 이 작업이 도움이 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네이버 검색 로봇 Yeti가 robots.txt에서 막혀 있으면 수집 자체가 되지 않으므로 허용은 필요 조건입니다. 다만 허용은 순위 요인이 아니며, 네이버 노출은 서치어드바이저 등록과 사이트 품질, 콘텐츠 평가에 달려 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "llms.txt는 꼭 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아니요. llms.txt는 표준이 아니라 제안 단계 파일이고, 구글은 llms.txt가 구글 검색에 필요하지 않으며 크롤링하지 않는다고 밝혔습니다. 크롤러 허용, 구조화 데이터, 본문 구조를 먼저 끝내고 시간이 남을 때 만드는 선택 항목으로 보면 됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한국어와 영어 페이지를 따로 만들어야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "가능하면 언어별로 URL을 나누고 hreflang으로 서로를 가리키게 하세요. 한 페이지에서 언어를 섞거나 자동 번역 위젯으로만 처리하면 페이지 언어 신호가 흐려집니다. 나눈 뒤에는 각 페이지의 lang 속성과 JSON-LD inLanguage를 실제 언어로 맞춥니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "한인·교포 비즈니스에서 가장 흔한 실수는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "세 가지가 반복됩니다. 상호명과 주소를 채널마다 다르게 적는 것, Google-Extended 차단을 구글 검색 노출 차단으로 오해하는 것, 카카오톡 링크 미리보기에 필요한 og 태그가 없어 공유가 밋밋하게 보이는 것입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "AI 답변에 인용되면 검색 순위가 오르나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "보장되지 않습니다. 인용되었는지 확인할 공개 지표도 아직 제한적입니다. 이 가이드는 노출이나 인용, 순위를 약속하지 않으며, AI가 읽고 인용하기 쉬운 상태를 만드는 데까지만 책임질 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+  /* ---------- tokens (index.html과 동일) ---------- */
+  :root{
+    --bg:#090c12; --bg-soft:#0d1219; --panel:#111826; --panel-2:#151e2e; --panel-3:#1a2436;
+    --line:#222c3d; --line-soft:#1b2433; --text:#e9eef7; --muted:#93a1b8; --muted-2:#6f7d94;
+    --accent:#5eead4; --accent-2:#7aa2ff; --accent-ink:#04201c;
+    --good:#34d399; --good-bg:rgba(52,211,153,.12); --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12);
+    --bad:#f87171; --bad-bg:rgba(248,113,113,.12);
+    --radius:16px; --radius-sm:10px; --shadow:0 18px 40px -24px rgba(0,0,0,.7);
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  html[data-theme="light"]{
+    --bg:#f5f7fb; --bg-soft:#eef2f8; --panel:#ffffff; --panel-2:#f6f8fc; --panel-3:#eef2f8;
+    --line:#dde4ee; --line-soft:#e7ecf4; --text:#101725; --muted:#55637a; --muted-2:#7a879b;
+    --accent:#0f9c86; --accent-2:#3558d4; --accent-ink:#ffffff;
+    --good:#0f9d63; --good-bg:rgba(15,157,99,.1); --warn:#b06a00; --warn-bg:rgba(176,106,0,.12);
+    --bad:#c9403a; --bad-bg:rgba(201,64,58,.1);
+    --shadow:0 18px 40px -28px rgba(16,23,37,.35);
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+    font-size:16px; line-height:1.7; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 50% -240px, rgba(94,234,212,.14), transparent 70%);
+  }
+  html[data-theme="light"] body{ background-image:radial-gradient(900px 520px at 50% -260px, rgba(15,156,134,.12), transparent 70%); }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  p{margin:0 0 1em}
+  h1,h2,h3{margin:0 0 .5em; line-height:1.25; letter-spacing:-.02em; font-weight:650}
+  h1{font-size:clamp(1.9rem,4vw,3rem)}
+  h2{font-size:clamp(1.3rem,2.2vw,1.75rem)}
+  h3{font-size:1.04rem}
+  ul,ol{margin:0 0 1em; padding:0; list-style:none}
+  .wrap{width:100%; max-width:880px; margin:0 auto; padding:0 20px}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+  /* header */
+  .site-header{position:sticky; top:0; z-index:30; border-bottom:1px solid var(--line-soft); background:color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter:blur(14px)}
+  .header-inner{display:flex; align-items:center; gap:16px; min-height:64px; max-width:1120px}
+  .brand{display:flex; align-items:center; gap:10px; color:var(--text)}
+  .brand:hover{text-decoration:none}
+  .brand-mark{display:grid; place-items:center; width:34px; height:34px; border-radius:10px; background:linear-gradient(145deg, var(--accent), var(--accent-2)); color:#04120f; font-size:18px; font-weight:700}
+  .brand-text{display:flex; flex-direction:column; line-height:1.15}
+  .brand-text strong{font-size:.98rem}
+  .brand-sub{font-size:.72rem; color:var(--muted-2)}
+  .header-tools{display:flex; align-items:center; gap:8px; margin-left:auto}
+  .btn{appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:8px; font:inherit; font-size:.9rem; font-weight:600; padding:10px 18px; border-radius:var(--radius-sm); border:1px solid transparent; cursor:pointer; text-decoration:none}
+  .btn:hover{text-decoration:none}
+  .btn-primary{background:linear-gradient(145deg,var(--accent),#4ad9c4); color:var(--accent-ink); box-shadow:0 10px 24px -14px rgba(94,234,212,.8)}
+  .btn-primary:hover{filter:brightness(1.05)}
+  .btn-ghost{background:var(--panel-2); color:var(--text); border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--accent)}
+  .btn-small{padding:7px 12px; font-size:.8rem; border-radius:8px}
+  .icon-btn{width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:10px; background:var(--panel-2); color:var(--muted); font-size:15px; cursor:pointer}
+  .icon-btn:hover{color:var(--text); border-color:var(--accent)}
+
+  /* hero */
+  .hero{padding:64px 0 10px}
+  .badge{display:inline-flex; align-items:center; gap:8px; margin:0 0 18px; padding:6px 13px; border:1px solid var(--line); border-radius:999px; background:var(--panel-2); color:var(--muted); font-size:.78rem}
+  .badge .dot{width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(94,234,212,.14)}
+  .hero h1{margin-bottom:16px; max-width:26ch}
+  .lede{color:var(--muted); font-size:1.04rem; max-width:70ch}
+  .lede strong{color:var(--text)}
+  .hero-stats{display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted-2); font-size:.84rem; margin:18px 0 0}
+  .hero-stats li{display:flex; align-items:center; gap:7px}
+  .hero-stats li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--accent-2)}
+
+  /* toc */
+  .toc{margin:28px 0 0; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+  .toc p{margin:0 0 8px; font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted-2); font-weight:700}
+  .toc ol{counter-reset:t; display:grid; gap:6px; margin:0; font-size:.9rem}
+  .toc li{counter-increment:t; display:flex; gap:10px; color:var(--muted)}
+  .toc li::before{content:counter(t); flex:none; width:20px; height:20px; display:grid; place-items:center; border-radius:6px; background:var(--panel-3); color:var(--accent); font-size:.7rem; font-weight:700; margin-top:3px}
+
+  /* sections */
+  .band{padding:46px 0; border-top:1px solid var(--line-soft); margin-top:36px}
+  .band-head{margin-bottom:20px}
+  .band-head p{color:var(--muted); margin:0}
+  .step-num{display:inline-flex; align-items:center; gap:8px; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 8px}
+  .answer{font-size:1.02rem; padding:16px 18px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:10px; background:var(--panel); margin:0 0 22px}
+  .answer p:last-child{margin-bottom:0}
+  h3{color:var(--text); margin-top:26px}
+  h4{font-size:.92rem; margin:20px 0 8px; color:var(--muted); letter-spacing:.02em}
+  .band ul.bullets{display:grid; gap:8px; margin:0 0 18px; color:var(--muted); font-size:.94rem}
+  .band ul.bullets li{padding-left:18px; position:relative}
+  .band ul.bullets li::before{content:""; position:absolute; left:2px; top:.65em; width:5px; height:5px; border-radius:50%; background:var(--accent-2)}
+  .band ol.steps{counter-reset:s; display:grid; gap:10px; margin:0 0 18px; color:var(--muted); font-size:.94rem}
+  .band ol.steps li{counter-increment:s; padding-left:30px; position:relative}
+  .band ol.steps li::before{content:counter(s); position:absolute; left:0; top:.1em; width:22px; height:22px; display:grid; place-items:center; border-radius:7px; background:var(--panel-3); color:var(--accent); font-size:.72rem; font-weight:700}
+  .band ol.steps strong, .band ul.bullets strong{color:var(--text)}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto; margin:0 0 20px; border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+  table.tbl{width:100%; border-collapse:collapse; font-size:.85rem; min-width:520px}
+  table.tbl caption{caption-side:top; text-align:left; padding:12px 14px 4px; color:var(--muted-2); font-size:.78rem}
+  table.tbl th, table.tbl td{text-align:left; padding:10px 14px; border-top:1px solid var(--line-soft); vertical-align:top}
+  table.tbl thead th{border-top:0; color:var(--muted-2); font-weight:600; font-size:.74rem; letter-spacing:.06em; text-transform:uppercase}
+  table.tbl td:first-child{white-space:nowrap; color:var(--text); font-weight:600}
+  table.tbl code{font-size:.8rem}
+  table.tbl td{color:var(--muted)}
+
+  /* code */
+  pre{margin:0 0 20px; padding:16px 18px; overflow-x:auto; background:var(--bg-soft); border:1px solid var(--line); border-radius:12px; font-family:var(--mono); font-size:.79rem; line-height:1.65; color:var(--text)}
+  pre .c{color:var(--muted-2)}
+  code{font-family:var(--mono); font-size:.86em; background:var(--panel-3); padding:.1em .35em; border-radius:4px; color:var(--text)}
+  pre code{background:none; padding:0; font-size:inherit}
+
+  /* notes */
+  .note{margin:0 0 20px; padding:14px 16px; border:1px solid var(--line); border-left:3px solid var(--accent-2); border-radius:9px; background:var(--panel-2); color:var(--muted); font-size:.88rem}
+  .note strong{color:var(--text)}
+  .warn{border-left-color:var(--warn); background:var(--warn-bg)}
+  .warn strong{color:var(--warn)}
+  .kbd{font-family:var(--mono); font-size:.82em; color:var(--text)}
+
+  /* checklist */
+  .checklist{display:grid; gap:8px; margin:0 0 20px}
+  .checklist li{display:flex; gap:12px; align-items:flex-start; padding:12px 14px; border:1px solid var(--line-soft); border-radius:9px; background:var(--panel); font-size:.9rem; color:var(--muted)}
+  .checklist .box{flex:none; width:16px; height:16px; margin-top:4px; border:1.5px solid var(--line); border-radius:4px; background:var(--bg-soft)}
+  .checklist strong{color:var(--text); display:block; font-size:.92rem; margin-bottom:1px}
+  .checklist .time{margin-left:auto; flex:none; font-size:.72rem; color:var(--muted-2); font-variant-numeric:tabular-nums; white-space:nowrap; padding-top:2px}
+
+  /* faq */
+  .faq{display:grid; gap:10px}
+  .faq details{background:var(--panel); border:1px solid var(--line); border-radius:11px}
+  .faq summary{cursor:pointer; padding:15px 18px; font-weight:600; font-size:.94rem; list-style:none; display:flex; justify-content:space-between; gap:12px; align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+"; color:var(--accent); font-size:1.1rem; line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq .a{padding:0 18px 16px; color:var(--muted); font-size:.89rem}
+  .faq .a p:last-child{margin-bottom:0}
+
+  /* limits */
+  .limits{background:var(--bg-soft); border-top:1px solid var(--line-soft); margin-top:36px}
+  .limits h2{font-size:1.2rem}
+  .limits ul{display:grid; gap:8px; margin:0; color:var(--muted); font-size:.9rem}
+  .limits li{padding-left:16px; position:relative}
+  .limits li::before{content:"—"; position:absolute; left:0; color:var(--muted-2)}
+
+  /* cta */
+  .cta-band{padding:44px 0 12px}
+  .cta{border:1px solid var(--line); border-radius:var(--radius); padding:26px; background:linear-gradient(160deg, var(--panel-2), var(--panel)); box-shadow:var(--shadow)}
+  .cta h2{margin:0 0 10px; font-size:1.35rem}
+  .cta > p{color:var(--muted); font-size:.92rem; margin:0 0 18px}
+  .cta-actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+  .fp{border-top:1px dashed var(--line); padding-top:16px; margin-top:4px}
+  .fp h3{margin:0 0 6px; font-size:1rem}
+  .fp p{color:var(--muted); font-size:.87rem; margin:0 0 12px}
+  .fp ul{display:grid; gap:6px; margin:0 0 14px; font-size:.86rem; color:var(--muted)}
+  .fp li{padding-left:18px; position:relative}
+  .fp li::before{content:"✓"; position:absolute; left:0; color:var(--accent); font-weight:700; font-size:.8rem}
+  .micro{font-size:.78rem; color:var(--muted-2)}
+
+  /* footer */
+  footer{padding:28px 0 46px; border-top:1px solid var(--line-soft); color:var(--muted-2); font-size:.8rem; margin-top:36px}
+  .footer-inner{display:flex; gap:16px; flex-wrap:wrap; justify-content:space-between; align-items:center; max-width:1120px}
+  .footer-links{display:flex; gap:16px; flex-wrap:wrap}
+  .footer-links a{color:var(--muted)}
+
+  @media (max-width:640px){
+    .hero{padding:44px 0 6px}
+    .band{padding:34px 0; margin-top:26px}
+    .checklist .time{display:none}
+  }
+  @media print{
+    .site-header,.toc,.cta-band,.hero-stats,.badge{display:none!important}
+    body{background:#fff; color:#111}
+    .band, footer{border-color:#ddd}
+    pre,.note,.answer{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="AEO Checker">
+      <span class="brand-mark" aria-hidden="true">◎</span>
+      <span class="brand-text"><strong>AEO Checker</strong><span class="brand-sub">AI 검색 준비도</span></span>
+    </a>
+    <div class="header-tools">
+      <a class="btn btn-ghost btn-small" href="./">무료 진단기</a>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="다크·라이트 테마 전환">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="badge"><span class="dot" aria-hidden="true"></span>한국어·교포 사업자용 · 2026-12 기준</p>
+      <h1>AI 검색 대비, 무엇부터 손대야 할까</h1>
+      <p class="lede"><strong>결론부터:</strong> ① <code>robots.txt</code>에서 AI 크롤러와 네이버·카카오 로봇을 열어 두고, ② <code>LocalBusiness</code>·<code>Product</code>·<code>FAQPage</code> 같은 JSON-LD를 넣고, ③ 페이지 첫 문단에 답부터 쓰면서 언어 신호(<code>lang</code>·<code>hreflang</code>)와 상호·주소·전화(NAP) 표기를 맞춥니다. <code>llms.txt</code>는 선택 사항입니다 — 구글은 llms.txt가 구글 검색에 필요하지 않다고 밝혔습니다. 아래 순서대로면 대부분 30~40분 안에 끝납니다.</p>
+      <ul class="hero-stats">
+        <li>4단계 · 우선순위 순</li>
+        <li>약 40분</li>
+        <li>한국어 + 영어 사이트 기준</li>
+        <li>노출·인용 보장 없음</li>
+      </ul>
+
+      <nav class="toc" aria-label="목차">
+        <p>이 페이지의 순서</p>
+        <ol>
+          <li><a href="#step1">robots.txt에서 AI·한국 검색 크롤러 허용</a> — 5분</li>
+          <li><a href="#step2">JSON-LD 구조화 데이터 넣기</a> — 10분</li>
+          <li><a href="#step3">답변 우선 구조 + 언어 신호 + NAP 통일</a> — 15분</li>
+          <li><a href="#step4">llms.txt — 선택 사항</a> — 시간이 남으면 30분</li>
+          <li><a href="#limits">이 가이드가 약속하지 않는 것</a></li>
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band" id="step1">
+    <div class="wrap">
+      <p class="step-num">우선순위 1 · 5분</p>
+      <h2>robots.txt에서 AI 크롤러와 네이버·카카오 로봇을 허용합니다</h2>
+      <div class="answer">
+        <p>AI가 인용하려면 먼저 페이지를 가져갈 수 있어야 합니다. 사이트가 <code>User-agent: *</code> 뒤에 <code>Disallow: /</code>를 두고 있거나, CDN의 &ldquo;AI 크롤러 차단&rdquo; 기능이 켜져 있거나, 방화벽이 봇 User-Agent를 막고 있으면 다른 무엇을 고쳐도 소용이 없습니다. 여기서 5분을 쓰는 것이 나머지 단계의 전제입니다.</p>
+      </div>
+
+      <h3>어떤 봇을 열어야 하나</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>2026-12 기준, robots.txt에 적는 User-Agent 이름</caption>
+          <thead>
+            <tr><th scope="col">User-Agent</th><th scope="col">무엇을 하는 봇인가</th><th scope="col">막으면 생기는 일</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>GPTBot</code></td><td>OpenAI의 콘텐츠 수집 로봇</td><td>ChatGPT 계열이 내 페이지를 읽지 못함</td></tr>
+            <tr><td><code>OAI-SearchBot</code></td><td>ChatGPT 검색의 색인용 크롤러</td><td>검색형 답변의 후보에서 빠짐</td></tr>
+            <tr><td><code>ClaudeBot</code></td><td>Anthropic의 수집 로봇</td><td>Claude가 원문을 읽지 못함</td></tr>
+            <tr><td><code>PerplexityBot</code></td><td>Perplexity의 색인·인용 크롤러</td><td>Perplexity 답변에서 인용되지 않음</td></tr>
+            <tr><td><code>Google-Extended</code></td><td>Gemini 학습·그라운딩 사용 여부를 정하는 토큰</td><td>구글 검색 색인·노출과는 별개 (막아도 검색에 불이익 없음)</td></tr>
+            <tr><td><code>Yeti</code></td><td>네이버 검색 로봇</td><td>네이버가 페이지를 수집하지 못함</td></tr>
+            <tr><td><code>kakaotalk-scrap</code></td><td>카카오톡 링크 미리보기용 수집</td><td>공유했을 때 제목·이미지가 비어 보임</td></tr>
+            <tr><td><code>Daumoa</code></td><td>다음 검색 로봇</td><td>다음 검색에서 수집되지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>복사해서 쓰는 블록</h4>
+<pre><code><span class="c"># AI 크롤러</span>
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+<span class="c"># Gemini 학습 제어용 토큰 (구글 검색 색인과 무관)</span>
+User-agent: Google-Extended
+Allow: /
+
+<span class="c"># 한국 검색·공유</span>
+User-agent: Yeti
+Allow: /
+
+User-agent: kakaotalk-scrap
+Allow: /
+
+User-agent: Daumoa
+Allow: /
+
+<span class="c"># 사이트맵 위치</span>
+Sitemap: https://example.com/sitemap.xml</code></pre>
+
+      <div class="note warn">
+        <p><strong>놓치기 쉬운 함정 세 가지.</strong> ① robots.txt가 <code>404</code>면 대부분의 봇은 &ldquo;전부 허용&rdquo;으로 해석하지만, <code>5xx</code>는 &ldquo;전부 차단&rdquo;으로 해석될 수 있습니다 — 서버 오류 중인 robots.txt는 없는 것과 다릅니다. ② robots.txt가 HTML 문서로 응답되면 규칙이 무시될 수 있으니 <code>Content-Type: text/plain</code>으로 두세요. ③ Cloudflare·Vercel 같은 앞단 서비스의 봇 차단 토글은 robots.txt와 별개로 동작합니다. 둘 다 확인해야 합니다.</p>
+      </div>
+
+      <h3>네이버·다음·카카오는 robots.txt만으로 끝나지 않습니다</h3>
+      <ul class="bullets">
+        <li><strong>네이버</strong> — <a href="https://searchadvisor.naver.com/" target="_blank" rel="noopener noreferrer">네이버 서치어드바이저</a>에서 사이트 소유 확인 후 사이트맵(또는 RSS)을 제출합니다. 여기서 수집 현황과 robots.txt 규칙 검사 결과를 함께 볼 수 있습니다.</li>
+        <li><strong>다음</strong> — <a href="https://register.search.daum.net/" target="_blank" rel="noopener noreferrer">다음 검색등록</a>에서 사이트를 등록합니다. Daumoa 허용과 등록은 별개 단계입니다.</li>
+        <li><strong>카카오톡</strong> — 미리보기는 robots.txt 규칙을 참고하되, 광고·미리보기 같은 특수 목적 로봇은 규칙을 완전히 따르지 않을 수 있습니다(네이버도 링크 미리보기용 별도 로봇을 운영합니다). 실무에서는 <code>og:title</code>, <code>og:description</code>, <code>og:image</code>(1200×630)를 넣는 쪽이 확실합니다.</li>
+        <li><strong>검증</strong> — 배포 후 서버 로그에서 <code>Yeti</code>, <code>GPTBot</code>, <code>PerplexityBot</code> User-Agent가 실제로 들어오는지 확인하세요. 로그에 안 보이면 아직 아무 일도 일어나지 않은 것입니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="step2">
+    <div class="wrap">
+      <p class="step-num">우선순위 2 · 10분</p>
+      <h2>JSON-LD 구조화 데이터로 &ldquo;이게 무엇인지&rdquo;를 기계에 알려 줍니다</h2>
+      <div class="answer">
+        <p>AI는 HTML을 읽을 수 있지만, 상호·주소·가격·영업시간이 어디에 있는지 매번 추측해야 합니다. JSON-LD는 그 추측을 없앱니다. 다섯 종류면 대부분의 한국어·교포 비즈니스 사이트가 커버됩니다. 한 페이지에 <strong>하나의 <code>script</code> 블록</strong>으로, <code>@graph</code>에 묶어 넣으면 됩니다.</p>
+      </div>
+
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">타입</th><th scope="col">언제 쓰나</th><th scope="col">핵심 필드</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>Organization</code></td><td>회사·브랜드 대표 페이지, 모든 페이지 상단 공통</td><td>name, url, logo, sameAs</td></tr>
+            <tr><td><code>LocalBusiness</code></td><td>매장·식당·병원·미용실 등 지역 방문 업종 (<code>Restaurant</code>, <code>Dentist</code> 등 하위 타입 권장)</td><td>address, telephone, openingHoursSpecification, geo</td></tr>
+            <tr><td><code>Product</code></td><td>재고·가격이 있는 상품·서비스 판매 페이지</td><td>name, image, offers(price, priceCurrency, availability)</td></tr>
+            <tr><td><code>FAQPage</code></td><td>화면에 실제 Q&amp;A가 보이는 페이지</td><td>mainEntity(Question, acceptedAnswer)</td></tr>
+            <tr><td><code>HowTo</code></td><td>절차·사용법·레시피·수리 안내</td><td>name, totalTime, step(HowToStep)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>LocalBusiness — 한인타운 매장 예시</h4>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "한강 순두부",
+  "alternateName": "Hangang Sundubu",
+  "url": "https://example.com/ko/",
+  "image": "https://example.com/storefront.jpg",
+  "telephone": "+1-213-555-0123",
+  "priceRange": "$$",
+  "servesCuisine": "Korean",
+  "inLanguage": "ko",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "3400 W 8th St",
+    "addressLocality": "Los Angeles",
+    "addressRegion": "CA",
+    "postalCode": "90005",
+    "addressCountry": "US"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 34.0575, "longitude": -118.3130 },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"],
+    "opens": "11:00",
+    "closes": "21:00"
+  }],
+  "sameAs": [
+    "https://map.naver.com/p/entry/place/00000000",
+    "https://www.google.com/maps/place/example"
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+      <h4>FAQPage — 화면에 보이는 질문만</h4>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "ko",
+  "mainEntity": [{
+    "@type": "Question",
+    "name": "주차가 되나요?",
+    "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "매장 뒤편에 8대 규모 무료 주차장이 있습니다. 저녁 6시 이후에는 자리가 빨리 찹니다."
+    }
+  }]
+}
+&lt;/script&gt;</code></pre>
+
+      <h4>HowTo — 절차 안내</h4>
+<pre><code>&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "세탁기 배수 필터 청소하는 방법",
+  "inLanguage": "ko",
+  "totalTime": "PT15M",
+  "step": [
+    { "@type": "HowToStep", "position": 1, "name": "전원 끄기", "text": "전원 코드를 뽑고 3분 기다립니다." },
+    { "@type": "HowToStep", "position": 2, "name": "필터 분리", "text": "오른쪽 아래 커버를 열고 코인으로 나사를 풉니다." }
+  ]
+}
+&lt;/script&gt;</code></pre>
+
+      <div class="note">
+        <p><strong>지켜야 할 선.</strong> 마크업은 화면에 보이는 내용과 같아야 합니다. 실제로 없는 가격·재고·후기·평점을 적으면 리치 결과 자격이 사라지거나 수동 조치를 받습니다. <code>FAQPage</code>는 사용자가 실제로 펼쳐 볼 수 있는 Q&amp;A에만 붙이고, 답변은 한두 문장으로 잘라 쓰지 말고 <strong>끝까지</strong> 넣으세요. 여러 페이지를 만든다면 <code>Organization</code>은 전 페이지 공통, 나머지는 그 페이지에 맞는 타입 하나만 두는 편이 안전합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="step3">
+    <div class="wrap">
+      <p class="step-num">우선순위 3 · 15분</p>
+      <h2>답변 우선 구조와 언어 신호, 그리고 NAP 통일</h2>
+      <div class="answer">
+        <p>AI는 페이지 앞부분에서 답을 찾습니다. H1 하나 아래 첫 문단에 <strong>질문에 대한 답을 두세 문장으로</strong> 먼저 써 두면, 크롤러 허용과 구조화 데이터가 실제로 인용 가능한 문장을 만나게 됩니다. 여기에 두 언어를 함께 운영한다면 <code>lang</code>·<code>hreflang</code>·<code>inLanguage</code>를, 지역 사업체라면 NAP 표기 통일을 더합니다.</p>
+      </div>
+
+      <h3>답변 우선 구조 — 순서만 바꿔도 달라집니다</h3>
+      <ol class="steps">
+        <li><strong>H1은 하나.</strong> 페이지 주제를 한 문장으로. 두 개 이상이면 어느 쪽이 주제인지 기계가 고르지 못합니다.</li>
+        <li><strong>H2는 질문 형태로.</strong> &ldquo;주차 안내&rdquo;보다 &ldquo;주차할 수 있나요?&rdquo;가 실제 검색문과 붙습니다.</li>
+        <li><strong>첫 문단에 답을 먼저.</strong> 배경 설명은 그다음. 2~3문장, 120자 안팎이면 충분합니다.</li>
+        <li><strong>표·목록으로 사실을 분리.</strong> 가격, 영업시간, 배송 기간처럼 자주 묻는 값은 표로 두면 추출됩니다.</li>
+        <li><strong>이미지에만 있는 정보는 없는 정보.</strong> 메뉴판·가격표·주소를 이미지로만 올리면 읽히지 않습니다. 같은 내용을 텍스트로도 두세요.</li>
+        <li><strong>메타 설명은 80~160자.</strong> 페이지 요약이 아니라 &ldquo;이 페이지에서 답을 얻는 한 문장&rdquo;으로 씁니다.</li>
+      </ol>
+
+      <h3>이중언어 신호 — 한영 사이트의 필수 3종</h3>
+      <p>한국어 페이지와 영어 페이지를 함께 운영한다면, 검색엔진이 두 페이지를 &ldquo;같은 내용의 다른 언어&rdquo;로 인식하도록 서로를 가리키게 해야 합니다. 자기 자신을 포함해 모든 언어 버전에 <code>hreflang</code>을 걸고, <code>x-default</code>를 하나 정합니다.</p>
+<pre><code>&lt;html lang="ko"&gt;
+&lt;head&gt;
+  &lt;link rel="alternate" hreflang="ko" href="https://example.com/ko/" /&gt;
+  &lt;link rel="alternate" hreflang="en" href="https://example.com/en/" /&gt;
+  &lt;link rel="alternate" hreflang="x-default" href="https://example.com/" /&gt;
+&lt;/head&gt;</code></pre>
+
+      <div class="note warn">
+        <p><strong>자동 번역 위젯은 언어 신호가 아닙니다.</strong> 구글 번역 위젯으로 한 페이지를 두 언어로 보여 주는 방식은 <code>hreflang</code>을 대신하지 못합니다. 페이지 언어는 <code>lang</code> 하나로 선언되고, AI는 번역본이 아니라 원문 하나만 보게 됩니다. 한국어 고객과 영어 고객을 모두 잡으려면 <strong>URL을 나누는 쪽</strong>(<code>/ko/</code>, <code>/en/</code>)이 확실합니다. 나눈 뒤 각 페이지의 <code>lang</code>, JSON-LD <code>inLanguage</code>, <code>hreflang</code>을 실제 언어로 맞추세요.</p>
+      </div>
+
+      <h3>교포·한인 비즈니스에서 자주 어긋나는 표기</h3>
+      <p>같은 가게인데 채널마다 이름과 주소가 다르면, AI는 그것을 다른 곳으로 취급합니다. 웹사이트·구글 비즈니스 프로필·네이버 플레이스·Yelp·카카오톡 공유 카드의 다섯 곳을 나란히 놓고 아래 항목을 맞추세요. 이것이 NAP(Name, Address, Phone) 일관성입니다.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col">흔한 불일치</th><th scope="col">권장 표기</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>상호명</td><td>한글명 / 로마자 / 영어 상호를 섞어 씀</td><td>대표명 하나 + <code>alternateName</code>에 나머지 표기</td></tr>
+            <tr><td>주소</td><td>&ldquo;LA 한인타운 8가&rdquo;와 &ldquo;3400 W 8th St, Los Angeles, CA 90005&rdquo; 혼용</td><td>도로명 + 도시 + 주 + ZIP 고정</td></tr>
+            <tr><td>전화</td><td><code>(213) 555-0123</code> / <code>213-555-0123</code> / <code>+1 213 555 0123</code></td><td>국가번호 포함 <code>+1-213-555-0123</code> 하나로</td></tr>
+            <tr><td>영업시간</td><td>&ldquo;매일 11시~9시&rdquo;, 공휴일 미표기</td><td>요일별로, 휴무·공휴일 별도 표기</td></tr>
+            <tr><td>지역명</td><td>Koreatown / 한인타운 / LA 한국타운</td><td>본문에는 영문 지명, 한국어 고객용으로는 한글 병기</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="micro">TIP: 구글 비즈니스 프로필의 NAP를 먼저 확정하고, 홈페이지의 <code>LocalBusiness</code>와 푸터를 같은 값으로 복사해 두면 이후 유지가 쉽습니다.</p>
+    </div>
+  </section>
+
+  <section class="band" id="step4">
+    <div class="wrap">
+      <p class="step-num">우선순위 4 · 선택 사항</p>
+      <h2>llms.txt — 있으면 좋지만, 필수는 아닙니다</h2>
+      <div class="answer">
+        <p><code>llms.txt</code>는 사이트 루트에 두는 <strong>제안 단계</strong>의 마크다운 파일입니다. AI가 이미 사이트를 알고 있을 때 어떤 페이지가 중요한지 알려 주는 용도로 제안되었습니다. 하지만 <strong>표준이 아니고</strong>, 구글은 llms.txt를 크롤링하지 않으며 구글 검색의 AI 기능에 필요하지 않다고 밝혔습니다. 존 뮬러(구글)도 &ldquo;현재 llms.txt를 사용하는 AI 시스템은 없다&rdquo;고 말했습니다. 그래서 이 진단기에서도 llms.txt는 100점 중 <strong>10점</strong>으로만 반영합니다.</p>
+      </div>
+
+      <ul class="bullets">
+        <li><strong>먼저 할 일</strong> — 크롤러 허용, 구조화 데이터, 답변 우선 구조. 이 셋이 llms.txt보다 훨씬 큰 비중을 차지합니다.</li>
+        <li><strong>그래도 만들 만한 경우</strong> — 페이지가 수백 개 이상이라 AI가 어디부터 읽어야 할지 정리가 필요할 때, 또는 개발자 문서처럼 참조용 페이지가 많을 때.</li>
+        <li><strong>관찰된 사실</strong> — 일부 AI 서비스가 llms.txt를 요청하는 사례는 보고되었습니다. 다만 그 파일이 있어서 인용되거나 노출되었다는 근거는 아직 없습니다. &ldquo;요청이 오면 그때 만든다&rdquo;가 무리 없는 태도입니다.</li>
+        <li><strong>주의</strong> — llms.txt에 쓴 홍보 문구는 평가에 도움이 되지 않습니다. 실제 페이지에 없는 내용을 적으면 신뢰만 잃습니다.</li>
+      </ul>
+
+      <h4>최소 형태</h4>
+<pre><code># 한강 순두부
+
+&gt; 로스앤젤레스 한인타운의 순두부 전문점. 영업시간, 메뉴, 주차, 예약 안내를 제공합니다.
+
+## 핵심 페이지
+- [메뉴와 가격](https://example.com/ko/menu/): 순두부 12종과 세트 가격, 매운맛 단계.
+- [오시는 길](https://example.com/ko/visit/): 주소, 주차, 대중교통.
+- [예약](https://example.com/ko/reserve/): 6인 이상 단체 예약 규정.
+
+## 참고
+- [영어 버전](https://example.com/en/): English menu and hours.</code></pre>
+
+      <p class="micro">참고: <a href="https://developers.google.com/search/docs/appearance/ai-features" target="_blank" rel="noopener noreferrer">Google Search Central — AI 기능과 웹사이트</a> · <a href="https://searchengineland.com/google-says-normal-seo-works-for-ranking-in-ai-overviews-and-llms-txt-wont-be-used-459422" target="_blank" rel="noopener noreferrer">Search Engine Land (2025-07): 구글은 llms.txt를 사용하지 않는다</a></p>
+    </div>
+  </section>
+
+  <section class="band" id="limits">
+    <div class="wrap">
+      <h2>이 가이드가 약속하지 않는 것</h2>
+      <p>정직하게 적어 둡니다. 아래 네 가지는 어떤 도구도 보장할 수 없습니다.</p>
+      <ul>
+        <li><strong>AI 답변에 인용·노출되는 것.</strong> 크롤러 허용은 <em>가능성</em>을 만드는 일이지 결과를 정하는 일이 아닙니다. 순위나 인용을 보장하지 않습니다.</li>
+        <li><strong>크롤 허용 = 색인 = 인용이 아닙니다.</strong> 세 단계는 서로 다른 조건을 통과해야 합니다. 허용만 하고 본문이 얇으면 인용되지 않습니다.</li>
+        <li><strong>실제 인용 여부를 측정하는 것.</strong> 정적 검사기는 파일과 HTML 구조만 봅니다. 어떤 질문에 내 페이지가 인용되었는지는 공개 지표가 아직 제한적입니다.</li>
+        <li><strong>AI 검색 결과의 고정.</strong> 같은 질문에도 답과 출처가 매주 달라집니다. 한 번 잘 나왔다고 유지되는 것이 아닙니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>30분 체크리스트</h2>
+      <p class="micro" style="margin-bottom:14px">위에서부터 순서대로. 체크되지 않은 항목이 남아 있으면 그게 다음 할 일입니다.</p>
+      <ul class="checklist">
+        <li><span class="box" aria-hidden="true"></span><span><strong>robots.txt에 8개 봇 허용</strong>GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended · Yeti · kakaotalk-scrap · Daumoa</span><span class="time">5분</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>사이트맵 제출</strong>구글 서치콘솔 · 네이버 서치어드바이저 · 다음 검색등록</span><span class="time">10분</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>JSON-LD 1종 이상</strong>Organization 또는 LocalBusiness부터. FAQPage는 화면에 Q&amp;A가 있을 때만</span><span class="time">10분</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>첫 문단에 직접 답</strong>H1 하나, H2는 질문형, 답은 2~3문장</span><span class="time">10분</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>NAP 통일</strong>홈페이지·구글 비즈니스 프로필·네이버 플레이스·Yelp의 이름·주소·전화</span><span class="time">10분</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>og 태그</strong>카카오톡 공유 카드용 og:title · og:description · og:image(1200×630)</span><span class="time">5분</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>llms.txt (선택)</strong>위 항목이 끝난 뒤에. 없어도 감점은 10점뿐입니다</span><span class="time">30분</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" id="faq">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details>
+          <summary>AEO는 SEO를 대체하나요?</summary>
+          <div class="a"><p>아니요. 답변형 AI는 여전히 일반 검색 색인을 통해 페이지를 찾습니다. AEO는 그 위에 크롤러 접근, 구조화 데이터, 짧은 직접 답변, 언어 신호를 더하는 일입니다. 색인된 페이지가 없으면 AI가 인용할 원문도 없습니다.</p></div>
+        </details>
+        <details>
+          <summary>네이버 검색에도 이 작업이 도움이 되나요?</summary>
+          <div class="a"><p>네이버 검색 로봇 Yeti가 robots.txt에서 막혀 있으면 수집 자체가 되지 않으므로 허용은 필요 조건입니다. 다만 허용은 순위 요인이 아니며, 네이버 노출은 서치어드바이저 등록과 사이트 품질, 콘텐츠 평가에 달려 있습니다.</p></div>
+        </details>
+        <details>
+          <summary>llms.txt는 꼭 만들어야 하나요?</summary>
+          <div class="a"><p>아니요. llms.txt는 표준이 아니라 제안 단계 파일이고, 구글은 llms.txt가 구글 검색에 필요하지 않으며 크롤링하지 않는다고 밝혔습니다. 크롤러 허용, 구조화 데이터, 본문 구조를 먼저 끝내고 시간이 남을 때 만드는 선택 항목으로 보면 됩니다.</p></div>
+        </details>
+        <details>
+          <summary>한국어와 영어 페이지를 따로 만들어야 하나요?</summary>
+          <div class="a"><p>가능하면 언어별로 URL을 나누고 hreflang으로 서로를 가리키게 하세요. 한 페이지에서 언어를 섞거나 자동 번역 위젯으로만 처리하면 페이지 언어 신호가 흐려집니다. 나눈 뒤에는 각 페이지의 lang 속성과 JSON-LD inLanguage를 실제 언어로 맞춥니다.</p></div>
+        </details>
+        <details>
+          <summary>한인·교포 비즈니스에서 가장 흔한 실수는 무엇인가요?</summary>
+          <div class="a"><p>세 가지가 반복됩니다. 상호명과 주소를 채널마다 다르게 적는 것, Google-Extended 차단을 구글 검색 노출 차단으로 오해하는 것, 카카오톡 링크 미리보기에 필요한 og 태그가 없어 공유가 밋밋하게 보이는 것입니다.</p></div>
+        </details>
+        <details>
+          <summary>AI 답변에 인용되면 검색 순위가 오르나요?</summary>
+          <div class="a"><p>보장되지 않습니다. 인용되었는지 확인할 공개 지표도 아직 제한적입니다. 이 가이드는 노출이나 인용, 순위를 약속하지 않으며, AI가 읽고 인용하기 쉬운 상태를 만드는 데까지만 책임질 수 있습니다.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap">
+      <div class="cta">
+        <h2>내 사이트는 어디까지 되어 있나 확인하기</h2>
+        <p>위 항목을 하나씩 손으로 점검하지 않아도 됩니다. 무료 진단기가 robots.txt, llms.txt, JSON-LD, 본문 구조를 같은 기준으로 읽고 0~100점과 우선 수정 목록을 만들어 줍니다. 브라우저 안에서만 실행되고, 계정도 업로드도 없습니다.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" href="./">무료로 진단하기</a>
+          <a class="btn btn-ghost" href="#step1">순서 다시 보기</a>
+        </div>
+        <div class="fp">
+          <h3>손대기 어렵다면 — AEO Fix Pack · $29</h3>
+          <p>사람이 직접 사이트를 읽고 맞춤 파일을 만들어 드립니다. 결제 직후 템플릿 ZIP, 48시간 안에 맞춤 파일 4종.</p>
+          <ul>
+            <li>맞춤 llms.txt (영·한)와 robots.txt AI 크롤러 블록</li>
+            <li>페이지 유형에 맞춘 JSON-LD 묶음 + hreflang 스니펫</li>
+            <li>구매 질문 20개 기준 경쟁 프롬프트 감사</li>
+            <li>코드 조각이 포함된 30일 수정 계획 (14일 내 1회 수정 포함)</li>
+          </ul>
+          <a class="btn btn-ghost" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=guide_ko" target="_blank" rel="noopener noreferrer">Fix Pack 살펴보기 ($29)</a>
+          <p class="micro" style="margin-top:10px">결제는 Gumroad에서 처리됩니다. 순위나 인용을 보장하는 상품이 아니며, 파일과 계획을 제공하는 상품입니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p style="margin:0">AEO Checker — 무료, 이중언어, 브라우저에서 실행.</p>
+    <div class="footer-links">
+      <a href="./">진단기</a>
+      <a href="./#how-it-works">무엇을 보나</a>
+      <a href="./#limits">한계</a>
+      <a href="./#fix-pack">Fix Pack</a>
+      <a href="llms.txt">llms.txt</a>
+      <a href="robots.txt">robots.txt</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var KEY = 'aeo-theme';
+  var root = document.documentElement;
+  try {
+    var saved = window.localStorage.getItem(KEY);
+    if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+  } catch (e) { /* storage unavailable: keep the default */ }
+  var btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try { window.localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
+  });
+})();
+</script>
+
+</body>
+</html>
