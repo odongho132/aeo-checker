@@ -995,6 +995,17 @@ ok(fixLink.getAttribute('target') === '_blank', 'Fix Pack link opens in a new ta
 ok(fixLink.getAttribute('rel') === 'noopener noreferrer', 'Fix Pack link sets rel=noopener noreferrer');
 const checkerCta = [...guideDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribute('href') === './');
 ok(!!checkerCta, 'guide has a primary CTA button to the free checker');
+const clLinkKo = [...guideDoc.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('https://odongho.gumroad.com/l/aeo-checklist') === 0);
+ok(!!clLinkKo, 'guide links to the $0 AEO checklist on Gumroad');
+if (clLinkKo) {
+  ok(clLinkKo.getAttribute('href').indexOf('utm_source=aeo_checker') !== -1 && clLinkKo.getAttribute('href').indexOf('utm_medium=guide_ko') !== -1, 'guide checklist link carries the guide_ko UTM tags');
+  ok(clLinkKo.getAttribute('target') === '_blank', 'guide checklist link opens in a new tab');
+  ok(clLinkKo.getAttribute('rel') === 'noopener noreferrer', 'guide checklist link sets rel=noopener noreferrer');
+  eq(clLinkKo.getAttribute('data-track-location'), 'checklist_lead_magnet', 'guide checklist link carries the checklist lead magnet tracking label');
+  ok(!!clLinkKo.closest('.cta-band'), 'guide checklist link sits in the closing CTA');
+  ok((clLinkKo.compareDocumentPosition(fixLink) & 4) !== 0, 'guide checklist link comes before the Fix Pack block');
+  ok(/인쇄해서 체크하고 싶다면/.test(guideText) && /무료 15항목 AEO 체크리스트/.test(guideText) && /보장 없음/.test(guideText), 'guide checklist link states 15 items and no guarantee');
+}
 
 // 13d. content coverage: AI + Korean crawlers, schema types, priority order
 ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
@@ -1170,6 +1181,17 @@ ok(!!fixLinkEn && fixLinkEn.getAttribute('target') === '_blank', 'guide-en Fix P
 ok(!!fixLinkEn && fixLinkEn.getAttribute('rel') === 'noopener noreferrer', 'guide-en Fix Pack link sets rel=noopener noreferrer');
 ok(!!fixLinkEn && fixLinkEn.getAttribute('href').indexOf('utm_medium=guide_en') !== -1, 'guide-en Fix Pack link carries the guide_en UTM tag');
 ok(!![...guideEnDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribute('href') === './'), 'guide-en has a primary CTA button to the free checker');
+const clLinkEn = [...guideEnDoc.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('https://odongho.gumroad.com/l/aeo-checklist') === 0);
+ok(!!clLinkEn, 'guide-en links to the $0 AEO checklist on Gumroad');
+if (clLinkEn) {
+  ok(clLinkEn.getAttribute('href').indexOf('utm_source=aeo_checker') !== -1 && clLinkEn.getAttribute('href').indexOf('utm_medium=guide_en') !== -1, 'guide-en checklist link carries the guide_en UTM tags');
+  ok(clLinkEn.getAttribute('target') === '_blank', 'guide-en checklist link opens in a new tab');
+  ok(clLinkEn.getAttribute('rel') === 'noopener noreferrer', 'guide-en checklist link sets rel=noopener noreferrer');
+  eq(clLinkEn.getAttribute('data-track-location'), 'checklist_lead_magnet', 'guide-en checklist link carries the checklist lead magnet tracking label');
+  ok(!!clLinkEn.closest('.cta-band'), 'guide-en checklist link sits in the closing CTA');
+  ok((clLinkEn.compareDocumentPosition(fixLinkEn) & 4) !== 0, 'guide-en checklist link comes before the Fix Pack block');
+  ok(/Prefer a printable version\?/.test(guideEnText) && /free 15-item AEO checklist \(EN\/KO\)/.test(guideEnText) && /no ranking or citation promises/.test(guideEnText), 'guide-en checklist link states 15 items and no ranking or citation promise');
+}
 ok(guideEnText.indexOf('$29') !== -1, 'guide-en states the $29 Fix Pack price');
 
 // 14e. content coverage: crawlers, schema types, platforms, bilingual signals
@@ -1402,18 +1424,28 @@ function guideAnalyticsDom(source, url) {
   });
 }
 const gkoDom = guideAnalyticsDom(guide, 'https://odongho132.github.io/aeo-checker/guide-ko.html');
-const gkoFix = [...gkoDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com') !== -1);
+const gkoFix = [...gkoDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com/l/aeo-fix-pack') !== -1);
 ok(!!gkoFix, 'guide-ko has a Gumroad link');
 if (gkoFix) trackClick(gkoDom, gkoFix);
 ok(gkoDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'guide_ko'), 'guide-ko Gumroad click sends gumroad_click {location: guide_ko}');
+const gkoCl = [...gkoDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com/l/aeo-checklist') !== -1);
+ok(!!gkoCl, 'guide-ko has a checklist Gumroad link');
+if (gkoCl) trackClick(gkoDom, gkoCl);
+ok(gkoDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'guide-ko checklist click sends gumroad_click {location: checklist_lead_magnet}');
+ok(gkoDom.window.__tracks.some((t) => t.name === 'checklist_click' && t.data.location === 'guide_ko'), 'guide-ko checklist click sends checklist_click {location: guide_ko}');
 const gkoCross = [...gkoDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '') === 'guide-en.html');
 if (gkoCross) trackClick(gkoDom, gkoCross);
 ok(gkoDom.window.__tracks.some((t) => t.name === 'guide_click' && t.data.target === 'guide_en'), 'guide-ko cross-guide link sends guide_click {target: guide_en}');
 const genDom = guideAnalyticsDom(guideEn, 'https://odongho132.github.io/aeo-checker/guide-en.html');
-const genFix = [...genDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com') !== -1);
+const genFix = [...genDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com/l/aeo-fix-pack') !== -1);
 ok(!!genFix, 'guide-en has a Gumroad link');
 if (genFix) trackClick(genDom, genFix);
 ok(genDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'guide_en'), 'guide-en Gumroad click sends gumroad_click {location: guide_en}');
+const genCl = [...genDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com/l/aeo-checklist') !== -1);
+ok(!!genCl, 'guide-en has a checklist Gumroad link');
+if (genCl) trackClick(genDom, genCl);
+ok(genDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'guide-en checklist click sends gumroad_click {location: checklist_lead_magnet}');
+ok(genDom.window.__tracks.some((t) => t.name === 'checklist_click' && t.data.location === 'guide_en'), 'guide-en checklist click sends checklist_click {location: guide_en}');
 const genCross = [...genDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '') === 'guide-ko.html');
 if (genCross) trackClick(genDom, genCross);
 ok(genDom.window.__tracks.some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'guide-en cross-guide link sends guide_click {target: guide_ko}');

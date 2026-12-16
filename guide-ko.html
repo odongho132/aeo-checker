@@ -282,6 +282,7 @@
   .cta h2{margin:0 0 10px; font-size:1.35rem}
   .cta > p{color:var(--muted); font-size:.92rem; margin:0 0 18px}
   .cta-actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+  .cta p.cta-checklist{margin:0 0 16px; font-size:.88rem}
   .fp{border-top:1px dashed var(--line); padding-top:16px; margin-top:4px}
   .fp h3{margin:0 0 6px; font-size:1rem}
   .fp p{color:var(--muted); font-size:.87rem; margin:0 0 12px}
@@ -679,6 +680,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
           <a class="btn btn-primary" href="./">무료로 진단하기</a>
           <a class="btn btn-ghost" href="#step1">순서 다시 보기</a>
         </div>
+        <p class="cta-checklist">인쇄해서 체크하고 싶다면 <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=guide_ko" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet">무료 15항목 AEO 체크리스트(영·한)를 받아 가세요</a> — $0, 노출·인용 보장 없음.</p>
         <div class="fp">
           <h3>손대기 어렵다면 — AEO Fix Pack · $29</h3>
           <p>사람이 직접 사이트를 읽고 맞춤 파일을 만들어 드립니다. 결제 직후 템플릿 ZIP, 48시간 안에 맞춤 파일 4종.</p>
@@ -727,7 +729,10 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('odongho.gumroad.com') !== -1) track('gumroad_click', { location: 'guide_ko' });
+    if (href.indexOf('odongho.gumroad.com') !== -1) {
+      track('gumroad_click', { location: a.getAttribute('data-track-location') || 'guide_ko' });
+      if (href.indexOf('/l/aeo-checklist') !== -1) track('checklist_click', { location: 'guide_ko' });
+    }
     if (/(^|\/)guide-en\.html/.test(href)) track('guide_click', { target: 'guide_en' });
   });
   var KEY = 'aeo-theme';

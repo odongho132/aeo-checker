@@ -284,6 +284,7 @@
   .cta h2{margin:0 0 10px; font-size:1.35rem}
   .cta > p{color:var(--muted); font-size:.92rem; margin:0 0 18px}
   .cta-actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
+  .cta p.cta-checklist{margin:0 0 16px; font-size:.88rem}
   .fp{border-top:1px dashed var(--line); padding-top:16px; margin-top:4px}
   .fp h3{margin:0 0 6px; font-size:1rem}
   .fp p{color:var(--muted); font-size:.87rem; margin:0 0 12px}
@@ -714,6 +715,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
           <a class="btn btn-primary" href="./">Run the free checker</a>
           <a class="btn btn-ghost" href="#step1">Back to step 1</a>
         </div>
+        <p class="cta-checklist">Prefer a printable version? <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet">Get the free 15-item AEO checklist (EN/KO)</a> — $0, no ranking or citation promises.</p>
         <div class="fp">
           <h3>Rather not do it yourself? — AEO Fix Pack · $29</h3>
           <p>A human reads your site and builds the files for you. Templates ZIP right after checkout, four custom files within 48 hours.</p>
@@ -762,7 +764,10 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
     var href = a.getAttribute('href') || '';
-    if (href.indexOf('odongho.gumroad.com') !== -1) track('gumroad_click', { location: 'guide_en' });
+    if (href.indexOf('odongho.gumroad.com') !== -1) {
+      track('gumroad_click', { location: a.getAttribute('data-track-location') || 'guide_en' });
+      if (href.indexOf('/l/aeo-checklist') !== -1) track('checklist_click', { location: 'guide_en' });
+    }
     if (/(^|\/)guide-ko\.html/.test(href)) track('guide_click', { target: 'guide_ko' });
   });
   var KEY = 'aeo-theme';
