@@ -55,7 +55,7 @@
         "priceCurrency": "USD"
       },
       "featureList": [
-        "AI crawler access audit for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended",
+        "AI crawler access audit for GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot",
         "Korean search crawler check for Naver Yeti and Kakao",
         "llms.txt structure audit and generator",
         "JSON-LD schema audit and templates",
@@ -72,7 +72,7 @@
           "name": "How does the AEO Readiness Checker score my site?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, checks 24 signals in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal, not a requirement for Google AI search. Items you could not verify are marked Unknown and shown as a score range."
+            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, checks 25 signals in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal, not a requirement for Google AI search. Items you could not verify are marked Unknown and shown as a score range."
           }
         },
         {
@@ -402,8 +402,8 @@
       <h1 data-i18n="hero.h1">Is your website ready for AI search?</h1>
       <p class="lede" data-i18n="hero.lede">ChatGPT, Perplexity, Claude and Gemini now answer with citations. This checker reads your robots.txt, llms.txt, structured data and page structure the way AI crawlers do — and scores your AEO readiness from 0 to 100 in seconds.</p>
       <ul class="hero-stats">
-        <li data-i18n="hero.stat1">5 AI crawlers + Korean search bots</li>
-        <li data-i18n="hero.stat2">24 checks in 4 weighted categories</li>
+        <li data-i18n="hero.stat1">6 AI crawlers + Korean search bots</li>
+        <li data-i18n="hero.stat2">25 checks in 4 weighted categories</li>
         <li data-i18n="hero.stat3">English and Korean reports</li>
         <li data-i18n="hero.stat4">$0, no account</li>
       </ul>
@@ -499,13 +499,13 @@
     <div class="wrap">
       <div class="band-head">
         <h2 data-i18n="how.h2">What the score actually measures</h2>
-        <p data-i18n="how.lede">Four categories, 24 checks, 100 points. Every check maps to a signal an AI system or search engine may read before it can cite you — weighted by how much evidence supports it — and to a fix you can ship today.</p>
+        <p data-i18n="how.lede">Four categories, 25 checks, 100 points. Every check maps to a signal an AI system or search engine may read before it can cite you — weighted by how much evidence supports it — and to a fix you can ship today.</p>
       </div>
       <div class="grid-4">
         <article class="card">
           <span class="k">30 pts</span>
           <h3 data-i18n="how.c1.h">AI crawler access</h3>
-          <p data-i18n="how.c1.p">Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in — plus Naver Yeti and Kakao for Korean search. Includes a full rule parser with wildcards and longest-match precedence.</p>
+          <p data-i18n="how.c1.p">Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot in — plus Naver Yeti and Kakao for Korean search. Bingbot is the crawler behind Bing's index, which Copilot and DuckDuckGo answer from. Includes a full rule parser with wildcards and longest-match precedence.</p>
         </article>
         <article class="card">
           <span class="k">10 pts</span>
@@ -673,8 +673,8 @@
       'hero.badge': 'Free · No signup · Runs in your browser',
       'hero.h1': 'Is your website ready for AI search?',
       'hero.lede': 'ChatGPT, Perplexity, Claude and Gemini now answer with citations. This checker reads your robots.txt, llms.txt, structured data and page structure the way AI crawlers do — and scores your AEO readiness from 0 to 100 in seconds.',
-      'hero.stat1': '5 AI crawlers + Korean search bots',
-      'hero.stat2': '24 checks in 4 weighted categories',
+      'hero.stat1': '6 AI crawlers + Korean search bots',
+      'hero.stat2': '25 checks in 4 weighted categories',
       'hero.stat3': 'English and Korean reports',
       'hero.stat4': '$0, no account',
 
@@ -711,9 +711,9 @@
       'cl.run': 'Estimate my score',
 
       'how.h2': 'What the score actually measures',
-      'how.lede': 'Four categories, 24 checks, 100 points. Every check maps to a signal an AI system or search engine may read before it can cite you — weighted by how much evidence supports it — and to a fix you can ship today.',
+      'how.lede': 'Four categories, 25 checks, 100 points. Every check maps to a signal an AI system or search engine may read before it can cite you — weighted by how much evidence supports it — and to a fix you can ship today.',
       'how.c1.h': 'AI crawler access',
-      'how.c1.p': 'Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in — plus Naver Yeti and Kakao for Korean search. Includes a full rule parser with wildcards and longest-match precedence.',
+      'how.c1.p': 'Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and Bingbot in — plus Naver Yeti and Kakao for Korean search. Bingbot is the crawler behind Bing\'s index, which Copilot and DuckDuckGo answer from. Includes a full rule parser with wildcards and longest-match precedence.',
       'how.c2.h': 'llms.txt (optional)',
       'how.c2.p': 'An optional, emerging proposal — Google has said it is not required for Google AI search. Worth 10 points as a light signal: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.',
       'how.c3.h': 'Structured data',
@@ -742,7 +742,7 @@
 
       'faq.h2': 'Questions people ask before running it',
       'faq.q1': 'How does the checker score my site?',
-      'faq.a1': 'It parses the robots.txt, llms.txt, JSON-LD and HTML you provide, runs 24 checks in four categories, and returns a weighted 0–100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal and Google has said it is not required for Google AI search. Inputs you could not verify (for example a file blocked by CORS) can be marked Unknown: the report then shows the confirmed score and the possible range.',
+      'faq.a1': 'It parses the robots.txt, llms.txt, JSON-LD and HTML you provide, runs 25 checks in four categories, and returns a weighted 0–100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal and Google has said it is not required for Google AI search. Inputs you could not verify (for example a file blocked by CORS) can be marked Unknown: the report then shows the confirmed score and the possible range.',
       'faq.q2': 'Does AEO replace SEO?',
       'faq.a2': 'No. Answer engines still discover pages through normal search indexes. AEO adds the signals that decide whether an AI system can crawl, parse and quote your page: crawler permissions, llms.txt, structured data and short direct answers.',
       'faq.q3': 'Why does a URL check sometimes fail?',
@@ -795,7 +795,7 @@
       'rep.verified.aria': 'AEO readiness score: {score} out of 100 — {earned} of {verified} checked points earned, possible range {lo}–{hi}',
       'rep.range.note': 'Items marked “Unknown” could not be verified (blocked by CORS or not provided), so they earn 0 points in the confirmed score and up to their full points in the range. Check them manually to get one exact score.',
       'rep.unknown.h': 'What to check manually',
-      'rep.unknown.crawler': 'Open /robots.txt at your site root and confirm GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Naver Yeti, kakaotalk-scrap and Daumoa are not blocked.',
+      'rep.unknown.crawler': 'Open /robots.txt at your site root and confirm GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, Naver Yeti, kakaotalk-scrap and Daumoa are not blocked.',
       'rep.unknown.llms': 'Open /llms.txt at your site root and confirm the file exists, starts with an H1 name, has a “>” summary, at least one H2 section and three or more described links.',
       'rep.unknown.hint': 'Once you have checked, paste the file (or clear the “Unknown” box) and run the audit again to get a single score.',
       'rep.source.url': 'Audited: {url}',
@@ -859,7 +859,7 @@
       'sample.kocom.name': '고담커머스',
       'sample.kocom.blurb': 'Korean store selling to Korea and the US: strong schema and llms.txt, but Naver Yeti is blocked, so Korean search cannot index it.',
 
-      'cl.1': 'robots.txt does not block GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended',
+      'cl.1': 'robots.txt does not block GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended or Bingbot',
       'cl.2': 'robots.txt links a sitemap',
       'cl.3': 'robots.txt names the AI crawlers explicitly with Allow rules',
       'cl.4': '(Optional) A live /llms.txt exists',
@@ -877,6 +877,7 @@
       'chk.bot.ClaudeBot': 'ClaudeBot — Anthropic crawl',
       'chk.bot.PerplexityBot': 'PerplexityBot — Perplexity search',
       'chk.bot.Google-Extended': 'Google-Extended — Gemini training and grounding',
+      'chk.bot.Bingbot': 'Bingbot — Copilot & DuckDuckGo (Bing index)',
       'chk.bot.korean': 'Korean search crawlers — Naver Yeti, Kakao',
       'chk.llms.exists': 'llms.txt exists',
       'chk.llms.title': 'H1 site title',
@@ -958,7 +959,7 @@
       'dt.cl.pass': 'You marked this as done.',
       'dt.cl.fail': 'You marked this as not done.',
 
-      'fix.bot.global': 'Add a dedicated “User-agent: {bot}” group with “Allow: /”. Search crawlers (OAI-SearchBot, PerplexityBot, Yeti) decide whether you can be cited; training tokens (GPTBot, ClaudeBot, Google-Extended) decide whether your content may be used.',
+      'fix.bot.global': 'Add a dedicated “User-agent: {bot}” group with “Allow: /”. Search crawlers (OAI-SearchBot, PerplexityBot, Bingbot, Yeti) decide whether you can be cited; training tokens (GPTBot, ClaudeBot, Google-Extended) decide whether your content may be used.',
       'fix.bot.korean': 'Allow Yeti (Naver), kakaotalk-scrap and Daumoa if you serve Korean customers. Naver is still the default search engine in Korea, and Kakao powers link previews in every Korean chat room.',
       'fix.llms.exists': 'Optional: publish a plain text file at /llms.txt with an H1 name, a “>” summary and links to your key pages. It is an emerging signal worth up to 10 points — start from the generator below.',
       'fix.llms.title': 'Start the file with “# Your site name” on the first line.',
@@ -1004,8 +1005,8 @@
       'hero.badge': '무료 · 가입 없음 · 브라우저에서 실행',
       'hero.h1': '내 웹사이트는 AI 검색에 준비되어 있나요?',
       'hero.lede': 'ChatGPT, Perplexity, Claude, Gemini는 이제 출처를 달아 답합니다. 이 검사기는 robots.txt, llms.txt, 구조화 데이터, 페이지 구조를 AI 크롤러가 읽는 방식 그대로 해석해 AEO 준비도를 100점 만점으로 수 초 안에 채점합니다.',
-      'hero.stat1': 'AI 크롤러 5종 + 한국 검색 봇',
-      'hero.stat2': '4개 항목 24개 검사',
+      'hero.stat1': 'AI 크롤러 6종 + 한국 검색 봇',
+      'hero.stat2': '4개 항목 25개 검사',
       'hero.stat3': '한국어·영문 리포트',
       'hero.stat4': '$0, 계정 없음',
 
@@ -1042,9 +1043,9 @@
       'cl.run': '내 점수 추정하기',
 
       'how.h2': '점수는 무엇을 재나요',
-      'how.lede': '4개 항목, 24개 검사, 100점. 모든 검사는 AI나 검색 엔진이 인용 전에 읽을 수 있는 신호를 근거의 무게에 따라 채점하며, 오늘 바로 반영할 수 있는 수정안에 연결됩니다.',
+      'how.lede': '4개 항목, 25개 검사, 100점. 모든 검사는 AI나 검색 엔진이 인용 전에 읽을 수 있는 신호를 근거의 무게에 따라 채점하며, 오늘 바로 반영할 수 있는 수정안에 연결됩니다.',
       'how.c1.h': 'AI 크롤러 접근',
-      'how.c1.p': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended와 네이버 Yeti·카카오 봇을 허용하는지 봅니다. 와일드카드와 최장 일치 우선순위까지 실제 규칙대로 해석합니다.',
+      'how.c1.p': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot과 네이버 Yeti·카카오 봇을 허용하는지 봅니다. Bingbot은 Bing 색인의 크롤러로, Copilot과 DuckDuckGo가 이 색인을 바탕으로 답합니다. 와일드카드와 최장 일치 우선순위까지 실제 규칙대로 해석합니다.',
       'how.c2.h': 'llms.txt (선택 사항)',
       'how.c2.p': '아직 제안 단계인 선택 파일입니다 — 구글은 Google AI 검색에 llms.txt가 필요하지 않다고 밝혔습니다. 가벼운 신호로 10점만 반영합니다. H1 이름, 인용 요약, H2 섹션, 설명이 붙은 링크를 확인하고, 페이지 내용으로 초안을 만들어 주는 생성기도 있습니다.',
       'how.c3.h': '구조화 데이터',
@@ -1073,7 +1074,7 @@
 
       'faq.h2': '실행 전에 많이 묻는 질문들',
       'faq.q1': '점수는 어떻게 계산되나요?',
-      'faq.a1': '제공한 robots.txt, llms.txt, JSON-LD, HTML을 파싱해 4개 항목 24개 검사를 돌리고 가중치를 적용해 100점 만점으로 환산합니다. AI 크롤러 접근 30점, 구조화 데이터 30점, 답변 우선 구조 30점, llms.txt 10점입니다 — llms.txt는 아직 선택적인 신호이며 구글은 Google AI 검색에 필요하지 않다고 밝혔습니다. CORS 차단처럼 확인하지 못한 입력은 “확인 불가”로 표시할 수 있고, 그러면 리포트에 확정 점수와 가능 범위가 함께 나옵니다.',
+      'faq.a1': '제공한 robots.txt, llms.txt, JSON-LD, HTML을 파싱해 4개 항목 25개 검사를 돌리고 가중치를 적용해 100점 만점으로 환산합니다. AI 크롤러 접근 30점, 구조화 데이터 30점, 답변 우선 구조 30점, llms.txt 10점입니다 — llms.txt는 아직 선택적인 신호이며 구글은 Google AI 검색에 필요하지 않다고 밝혔습니다. CORS 차단처럼 확인하지 못한 입력은 “확인 불가”로 표시할 수 있고, 그러면 리포트에 확정 점수와 가능 범위가 함께 나옵니다.',
       'faq.q2': 'AEO가 SEO를 대체하나요?',
       'faq.a2': '아닙니다. 답변 엔진도 일반 검색 색인을 통해 페이지를 발견합니다. AEO는 그 위에 “AI가 크롤링·파싱·인용할 수 있는가”를 결정하는 신호를 더합니다. 크롤러 허용, llms.txt, 구조화 데이터, 짧은 직접 답변이 그것입니다.',
       'faq.q3': 'URL 검사가 실패하는 이유는 무엇인가요?',
@@ -1126,7 +1127,7 @@
       'rep.verified.aria': 'AEO 준비도 점수: 100점 만점에 {score}점 — 확인된 {verified}점 중 {earned}점, 가능 범위 {lo}~{hi}점',
       'rep.range.note': '“확인 불가” 항목은 검증하지 못해(교차 출처 차단 또는 미제공) 확정 점수에서는 0점, 가능 범위에서는 최대 점수로 계산했습니다. 직접 확인하면 하나의 정확한 점수가 됩니다.',
       'rep.unknown.h': '직접 확인해야 할 항목',
-      'rep.unknown.crawler': '사이트 루트의 /robots.txt를 열어 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended와 네이버 Yeti, kakaotalk-scrap, Daumoa가 차단되어 있지 않은지 확인하세요.',
+      'rep.unknown.crawler': '사이트 루트의 /robots.txt를 열어 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot과 네이버 Yeti, kakaotalk-scrap, Daumoa가 차단되어 있지 않은지 확인하세요.',
       'rep.unknown.llms': '사이트 루트의 /llms.txt를 열어 파일이 있는지, H1 이름·“>” 요약·H2 섹션 1개 이상·설명이 붙은 링크 3개 이상이 들어 있는지 확인하세요.',
       'rep.unknown.hint': '확인한 뒤 파일을 붙여넣거나 “확인 불가” 체크를 해제하고 다시 진단하면 점수가 하나로 확정됩니다.',
       'rep.source.url': '검사 대상: {url}',
@@ -1190,7 +1191,7 @@
       'sample.kocom.name': '고담커머스',
       'sample.kocom.blurb': '한국과 미국에 판매하는 스토어. 스키마와 llms.txt는 탄탄하지만 네이버 Yeti를 차단해 한국 검색에 잡히지 않습니다.',
 
-      'cl.1': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended를 막지 않는다',
+      'cl.1': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot을 막지 않는다',
       'cl.2': 'robots.txt에 사이트맵이 연결되어 있다',
       'cl.3': 'robots.txt에 AI 크롤러를 Allow로 명시했다',
       'cl.4': '(선택 사항) /llms.txt가 실제로 열린다',
@@ -1208,6 +1209,7 @@
       'chk.bot.ClaudeBot': 'ClaudeBot — Anthropic 크롤러',
       'chk.bot.PerplexityBot': 'PerplexityBot — Perplexity 검색',
       'chk.bot.Google-Extended': 'Google-Extended — Gemini 학습·그라운딩',
+      'chk.bot.Bingbot': 'Bingbot — Copilot·DuckDuckGo (Bing 색인)',
       'chk.bot.korean': '한국 검색 크롤러 — 네이버 Yeti, 카카오',
       'chk.llms.exists': 'llms.txt 존재',
       'chk.llms.title': 'H1 사이트 이름',
@@ -1289,7 +1291,7 @@
       'dt.cl.pass': '완료했다고 표시했습니다.',
       'dt.cl.fail': '아직 안 했다고 표시했습니다.',
 
-      'fix.bot.global': '“User-agent: {bot}” 전용 그룹에 “Allow: /”를 넣으세요. 검색 크롤러(OAI-SearchBot, PerplexityBot, Yeti)는 인용 가능 여부를, 학습 토큰(GPTBot, ClaudeBot, Google-Extended)은 콘텐츠 사용 가능 여부를 결정합니다.',
+      'fix.bot.global': '“User-agent: {bot}” 전용 그룹에 “Allow: /”를 넣으세요. 검색 크롤러(OAI-SearchBot, PerplexityBot, Bingbot, Yeti)는 인용 가능 여부를, 학습 토큰(GPTBot, ClaudeBot, Google-Extended)은 콘텐츠 사용 가능 여부를 결정합니다.',
       'fix.bot.korean': '한국 고객을 상대한다면 Yeti(네이버), kakaotalk-scrap, Daumoa를 허용하세요. 네이버는 한국의 기본 검색 엔진이고, 카카오는 모든 국내 채팅방의 링크 미리보기를 만듭니다.',
       'fix.llms.exists': '선택 사항: /llms.txt에 H1 이름, “>” 요약, 핵심 페이지 링크를 담은 텍스트 파일을 올리세요. 최대 10점의 가벼운 신호입니다. 아래 생성기로 초안을 만들 수 있습니다.',
       'fix.llms.title': '첫 줄을 “# 사이트 이름”으로 시작하세요.',
@@ -1507,7 +1509,8 @@
     { token: 'OAI-SearchBot', labelKey: 'chk.bot.OAI-SearchBot' },
     { token: 'ClaudeBot', labelKey: 'chk.bot.ClaudeBot' },
     { token: 'PerplexityBot', labelKey: 'chk.bot.PerplexityBot' },
-    { token: 'Google-Extended', labelKey: 'chk.bot.Google-Extended' }
+    { token: 'Google-Extended', labelKey: 'chk.bot.Google-Extended' },
+    { token: 'Bingbot', labelKey: 'chk.bot.Bingbot' }
   ];
   const KOREAN_BOTS = ['Yeti', 'kakaotalk-scrap', 'Daumoa'];
 
@@ -1558,21 +1561,21 @@
     const yetiBlocked = krBlocked.indexOf('Yeti') !== -1;
     let krStatus, krPts, krDetail, krParams;
     if (!hasRobots) {
-      krStatus = 'warn'; krPts = 8; krDetail = 'dt.bot.none';
+      krStatus = 'warn'; krPts = 5; krDetail = 'dt.bot.none';
     } else if (krAllowed.length === 3) {
-      krStatus = 'pass'; krPts = 10; krDetail = 'dt.bot.kr.all';
+      krStatus = 'pass'; krPts = 6; krDetail = 'dt.bot.kr.all';
     } else if (yetiBlocked) {
       krStatus = 'fail'; krPts = 0; krDetail = 'dt.bot.kr.yeti';
       krParams = { blocked: krBlocked.join(', ') };
     } else {
-      krStatus = 'warn'; krPts = 5; krDetail = 'dt.bot.kr.some';
+      krStatus = 'warn'; krPts = 3; krDetail = 'dt.bot.kr.some';
       krParams = { allowed: krAllowed.length, blocked: krBlocked.join(', ') };
     }
     points += krPts;
     checks.push({
       id: 'bot-korean',
       labelKey: 'chk.bot.korean',
-      status: krStatus, points: krPts, max: 10,
+      status: krStatus, points: krPts, max: 6,
       detailKey: krDetail, detailParams: krParams,
       fixKey: 'fix.bot.korean',
       bots: KOREAN_BOTS, allowed: krAllowed.length === 3, rule: null
@@ -1950,7 +1953,7 @@
     });
     checks.push({
       id: 'bot-korean', labelKey: 'chk.bot.korean', status: 'unknown',
-      points: 0, max: 10, detailKey: 'dt.bot.unknown.kr', detailParams: null,
+      points: 0, max: 6, detailKey: 'dt.bot.unknown.kr', detailParams: null,
       fixKey: null, bots: KOREAN_BOTS
     });
     return checks;
@@ -2702,6 +2705,9 @@
     'Allow: /',
     '',
     'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    'User-agent: Bingbot',
     'Allow: /',
     '',
     'User-agent: Yeti',

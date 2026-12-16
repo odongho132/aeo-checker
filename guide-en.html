@@ -375,6 +375,7 @@
             <tr><td><code>ClaudeBot</code></td><td>Anthropic's crawler</td><td>Claude cannot read your page text</td></tr>
             <tr><td><code>PerplexityBot</code></td><td>Perplexity's index and citation crawler</td><td>Perplexity answers cannot cite your pages</td></tr>
             <tr><td><code>Google-Extended</code></td><td>Token controlling use of your content for Gemini training and grounding</td><td>Separate from Google Search indexing and ranking: blocking it does not penalize Google Search, and allowing it does not boost it</td></tr>
+            <tr><td><code>Bingbot</code></td><td>Bing's search index crawler, which powers Copilot and DuckDuckGo answers</td><td>Copilot and DuckDuckGo answers cannot draw on your pages</td></tr>
             <tr><td><code>Yeti</code></td><td>Naver's search crawler</td><td>Naver cannot collect your pages (matters only if you serve Korean customers)</td></tr>
             <tr><td><code>kakaotalk-scrap</code></td><td>Scraper for KakaoTalk link previews</td><td>Shared links show an empty title or image (Korean customers)</td></tr>
             <tr><td><code>Daumoa</code></td><td>Daum search crawler</td><td>Daum Search does not collect your pages (Korean customers)</td></tr>
@@ -398,6 +399,10 @@ Allow: /
 
 <span class="c"># Gemini training/grounding control (does not affect Google Search indexing)</span>
 User-agent: Google-Extended
+Allow: /
+
+<span class="c"># Bing index (Copilot and DuckDuckGo answers)</span>
+User-agent: Bingbot
 Allow: /
 
 <span class="c"># Korean search and link sharing (only needed if you serve Korean customers)</span>
@@ -657,7 +662,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
       <h2>55-minute checklist</h2>
       <p class="micro" style="margin-bottom:14px">Work from top to bottom. Item times add up to 50 minutes required + 5 minutes optional llms.txt = 55 minutes. Whatever is still unchecked is your next task.</p>
       <ul class="checklist">
-        <li><span class="box" aria-hidden="true"></span><span><strong>Allow AI crawlers in robots.txt</strong>GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended, plus Yeti · kakaotalk-scrap · Daumoa if you serve Korean customers</span><span class="time">5 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Allow AI crawlers in robots.txt</strong>GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended · Bingbot, plus Yeti · kakaotalk-scrap · Daumoa if you serve Korean customers</span><span class="time">5 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>Submit your sitemap</strong>Google Search Console, plus Naver Search Advisor and Daum if you serve Korean customers</span><span class="time">10 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>One or more JSON-LD types</strong>Start with Organization or LocalBusiness. FAQPage only where the Q&amp;A is visible on the page</span><span class="time">10 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>Direct answer in the first paragraph</strong>One H1, question-form H2s, a 2–3 sentence answer</span><span class="time">10 min</span></li>

@@ -221,20 +221,28 @@ const kocom = A.SAMPLES.find((s) => s.id === 'kocom');
 const crawlerSaas = A.evaluateCrawlerAccess(saas.robotsTxt);
 eq(crawlerSaas.points, 30, 'all crawlers explicitly allowed = 30');
 eq(crawlerSaas.status, 'pass', 'crawler category passes');
-eq(crawlerSaas.checks.length, 6, 'five global bots + one Korean group');
+eq(crawlerSaas.checks.length, 7, 'six global bots + one Korean group');
+eq(A.GLOBAL_BOTS.map((b) => b.token).join(','), 'GPTBot,OAI-SearchBot,ClaudeBot,PerplexityBot,Google-Extended,Bingbot', 'six global AI crawlers including Bingbot');
+eq(crawlerSaas.checks.reduce((a, c) => a + c.max, 0), 30, 'crawler check maxima sum to 30');
+ok(!!A.I18N.en['chk.bot.Bingbot'] && !!A.I18N.ko['chk.bot.Bingbot'], 'Bingbot check label exists in both languages');
+eq(crawlerSaas.checks[5].bot, 'Bingbot', 'Bingbot is checked as the sixth global crawler');
+eq(crawlerSaas.checks[6].points, 6, 'Korean crawler group max is 6');
+const bingBlocked = A.evaluateCrawlerAccess('User-agent: *\nAllow: /\n\nUser-agent: Bingbot\nDisallow: /');
+eq(bingBlocked.checks[5].status, 'fail', 'blocking Bingbot fails its check');
+eq(bingBlocked.checks[5].points, 0, 'blocked Bingbot scores 0');
 
 const blocked = A.evaluateCrawlerAccess('User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /');
 eq(blocked.checks[0].status, 'fail', 'blocked bot fails');
 eq(blocked.checks[0].points, 0, 'blocked bot scores 0');
 eq(blocked.checks[0].detailParams.rule, '/', 'blocking rule reported');
 eq(blocked.checks[1].points, 3, 'other bots fall back to the wildcard group (3 points)');
-eq(blocked.points, 22, 'one blocked bot: 12 wildcard + 0 + 10 Korean = 22');
+eq(blocked.points, 21, 'one blocked bot: 15 wildcard + 0 + 6 Korean = 21');
 
 const noRobots = A.evaluateCrawlerAccess('');
 eq(noRobots.hasRobots, false, 'empty robots.txt recognised');
 eq(noRobots.checks[0].status, 'warn', 'no robots.txt is a warning, not a pass');
-eq(noRobots.points, 23, 'no robots.txt: 3x5 + 8 = 23');
-eq(noRobots.checks[5].points, 8, 'Korean group default-allow is partial');
+eq(noRobots.points, 23, 'no robots.txt: 3x6 + 5 = 23');
+eq(noRobots.checks[6].points, 5, 'Korean group default-allow is partial');
 
 const krPartial = A.evaluateCrawlerAccess([
   'User-agent: *',
@@ -244,12 +252,12 @@ const krPartial = A.evaluateCrawlerAccess([
   'User-agent: Daumoa',
   'Disallow: /'
 ].join('\n'));
-eq(krPartial.checks[5].points, 5, 'Yeti allowed but the other two blocked earns the middle tier');
-eq(krPartial.checks[5].status, 'warn', 'partial Korean access is a warning');
+eq(krPartial.checks[6].points, 3, 'Yeti allowed but the other two blocked earns the middle tier');
+eq(krPartial.checks[6].status, 'warn', 'partial Korean access is a warning');
 const krYeti = A.evaluateCrawlerAccess('User-agent: Yeti\nDisallow: /');
-eq(krYeti.checks[5].status, 'fail', 'blocking Yeti fails the Korean group');
-eq(krYeti.checks[5].points, 0, 'blocking Yeti zeroes the Korean group');
-eq(krYeti.points, 15, 'no wildcard group: 5x3 default + Korean 0');
+eq(krYeti.checks[6].status, 'fail', 'blocking Yeti fails the Korean group');
+eq(krYeti.checks[6].points, 0, 'blocking Yeti zeroes the Korean group');
+eq(krYeti.points, 18, 'no wildcard group: 6x3 default + Korean 0');
 
 for (const s of A.SAMPLES) {
   const c = A.evaluateCrawlerAccess(s.robotsTxt);
@@ -363,7 +371,7 @@ eq(repSaas.range, null, 'no range on a complete report');
 eq(repSaas.score, repSaas.earned, 'confirmed score equals earned points when all categories pass');
 
 const repEcom = A.scoreReport({ html: ecom.html, robotsTxt: ecom.robotsTxt, llmsTxt: ecom.llmsTxt });
-eq(repEcom.score, 54, 'e-commerce sample scores 54');
+eq(repEcom.score, 53, 'e-commerce sample scores 53');
 eq(repEcom.grade.key, 'd', 'e-commerce grade D');
 ok(repEcom.actions.length > 0, 'e-commerce has fix actions');
 eq(repEcom.actions[0].gain >= repEcom.actions[repEcom.actions.length - 1].gain, true, 'actions sorted by recoverable points');
@@ -373,19 +381,19 @@ eq(repClinic.score, 29, 'Korean clinic sample scores 29');
 eq(repClinic.grade.key, 'e', 'clinic grade E');
 
 const repKo = A.scoreReport({ html: kocom.html, robotsTxt: kocom.robotsTxt, llmsTxt: kocom.llmsTxt });
-eq(repKo.score, 89, 'bilingual Korean store scores 89');
+eq(repKo.score, 92, 'bilingual Korean store scores 92');
 eq(repKo.grade.key, 'b', 'bilingual store grade B');
 const koCrawler = repKo.categories.find((c) => c.id === 'crawler');
 eq(koCrawler.status, 'fail', 'Korean crawler category fails when Yeti is blocked');
 eq(repKo.actions[0].id, 'bot-korean', 'top action is the Korean crawler gap');
-eq(repKo.actions[0].gain, 10, 'Korean crawler fix is worth 10 points');
+eq(repKo.actions[0].gain, 6, 'Korean crawler fix is worth 6 points');
 const repKoHtmlEn = A.renderReport(repKo);
-ok(repKoHtmlEn.indexOf('+10 pts') !== -1, 'plural gain reads "+10 pts"');
+ok(repKoHtmlEn.indexOf('+6 pts') !== -1, 'plural gain reads "+6 pts"');
 ok(repKoHtmlEn.indexOf('+1 pt<') !== -1, 'singular gain reads "+1 pt", not "+1 pts"');
 A.setLang('ko');
 const repKoHtmlKo = A.renderReport(repKo);
 ok(repKoHtmlKo.indexOf('먼저 고칠 것') !== -1, 'report body localizes to Korean');
-ok(repKoHtmlKo.indexOf('+10점') !== -1, 'Korean gain suffix');
+ok(repKoHtmlKo.indexOf('+6점') !== -1, 'Korean gain suffix');
 A.setLang('en');
 
 const capped = A.scoreReport({
@@ -393,7 +401,7 @@ const capped = A.scoreReport({
   robotsTxt: saas.robotsTxt.replace('User-agent: Yeti\nAllow: /', 'User-agent: Yeti\nDisallow: /'),
   llmsTxt: saas.llmsTxt
 });
-eq(capped.score, 90, 'blocking Yeti on an otherwise perfect site costs 10 points');
+eq(capped.score, 94, 'blocking Yeti on an otherwise perfect site costs 6 points');
 eq(capped.grade.key, 'b', 'a failing category holds the grade at B even at 90');
 
 const htmlOnly = A.scoreReport({ html: saas.html });
@@ -437,7 +445,7 @@ ok(unknownLlmsCat.checks.every((ch) => ch.status === 'unknown' && ch.points === 
 eq(unknownLlmsCat.earned, 0, 'unknown category earns 0 confirmed points');
 eq(unknownLlmsCat.unknownMax, 10, 'unknown category records its 10-point potential');
 const unknownCrawlerCat = unknownHtmlOnly.categories.find((c) => c.id === 'crawler');
-eq(unknownCrawlerCat.checks.length, 6, 'crawler checks still rendered for unknown');
+eq(unknownCrawlerCat.checks.length, 7, 'crawler checks still rendered for unknown');
 ok(unknownCrawlerCat.checks.every((ch) => ch.status === 'unknown' && ch.points === 0), 'every crawler check marked unknown');
 eq(unknownCrawlerCat.unknownMax, 30, 'crawler unknown max 30');
 eq(A.worstStatus([{ status: 'pass' }, { status: 'unknown' }]), 'unknown', 'worstStatus reports unknown over pass');
@@ -462,7 +470,7 @@ ok(unknownEn.indexOf('What to check manually') !== -1, 'English manual-check box
 ok(unknownEn.indexOf('contain Unknown checks') !== -1, 'English coverage line names the Unknown categories');
 ok(unknownEn.indexOf('class="check unknown"') !== -1, 'unknown checks rendered with unknown class');
 ok(unknownEn.indexOf('Unknown') !== -1, 'English unknown state label rendered');
-ok(unknownEn.indexOf('?/4') !== -1 && unknownEn.indexOf('?/10') !== -1, 'unknown check rows show ?/max instead of 0 points');
+ok(unknownEn.indexOf('?/4') !== -1 && unknownEn.indexOf('?/6') !== -1, 'unknown check rows show ?/max instead of 0 points');
 A.setLang('ko');
 const unknownKo = A.renderReport(unknownHtmlOnly);
 ok(unknownKo.indexOf('60 / 100 (가능 범위 60~100점 · 확인 불가 항목 제외 시)') !== -1, 'Korean range text rendered');
@@ -649,7 +657,7 @@ click(sampleBtn);
 eq(udoc.querySelector('#results').hidden, false, 'results shown after a sample audit');
 eq(udoc.querySelector('.gauge-score').textContent.trim(), '100', 'gauge shows 100 for the SaaS sample');
 eq(udoc.querySelectorAll('.cat').length, 4, 'four category cards rendered');
-eq(udoc.querySelectorAll('.check').length, 24, '24 checks rendered');
+eq(udoc.querySelectorAll('.check').length, 25, '25 checks rendered');
 eq(udoc.querySelector('#gen-llms').value.indexOf('# Northwind') >= 0, true, 'llms.txt draft prefilled from the sample');
 ok(udoc.querySelector('#gen-jsonld').value.indexOf('"@context"') !== -1, 'JSON-LD draft prefilled');
 eq(udoc.querySelector('.report-grade h2').textContent, A.I18N.en['grade.a'], 'grade label in English');
@@ -710,7 +718,7 @@ click(udoc.querySelector('#paste-run'));
 eq(udoc.querySelector('.gauge-score').textContent.trim(), '60', 'HTML-only + unknown checkboxes: confirmed 60');
 ok(udoc.querySelector('.report-range') && udoc.querySelector('.report-range').textContent.indexOf('60–100') !== -1, 'range text shows 60–100');
 eq(udoc.querySelector('.gauge-sub').textContent.trim(), '60 / 60 checked pts (range 60–100)', 'gauge sub-label shows the verified ratio');
-eq(udoc.querySelectorAll('.check.unknown').length, 11, '11 checks marked unknown (6 crawler + 5 llms)');
+eq(udoc.querySelectorAll('.check.unknown').length, 12, '12 checks marked unknown (7 crawler + 5 llms)');
 ok(udoc.querySelector('.unknown-box') && udoc.querySelector('.unknown-box').textContent.indexOf('What to check manually') !== -1, 'manual-check box rendered');
 eq(udoc.querySelector('#panel-paste').classList.contains('is-active'), true, 'stays on the paste pane after the unknown audit');
 click(udoc.querySelector('#paste-clear'));
@@ -905,7 +913,7 @@ eq(dCorsFile.querySelector('#results').hidden, false, 'URL report still renders 
 eq(dCorsFile.querySelector('.gauge-score').textContent.trim(), '70', 'blocked robots.txt: confirmed 70 (schema 30 + content 30 + llms 10)');
 ok(dCorsFile.querySelector('.report-range') && dCorsFile.querySelector('.report-range').textContent.indexOf('70–100') !== -1, 'blocked robots.txt shows a possible range 70–100');
 eq(dCorsFile.querySelector('.gauge-sub').textContent.trim(), '70 / 70 checked pts (range 70–100)', 'blocked robots.txt: gauge sub-label shows 70 of 70 checked points');
-eq(dCorsFile.querySelectorAll('.check.unknown').length, 6, 'six crawler checks marked unknown after the CORS failure');
+eq(dCorsFile.querySelectorAll('.check.unknown').length, 7, 'seven crawler checks marked unknown after the CORS failure');
 ok(dCorsFile.querySelector('.cat .cat-pts').textContent.indexOf('Unknown') !== -1, 'crawler category header shows Unknown');
 
 const domBad = urlDom(okFetch);
@@ -989,7 +997,7 @@ const checkerCta = [...guideDoc.querySelectorAll('a.btn-primary')].find((a) => a
 ok(!!checkerCta, 'guide has a primary CTA button to the free checker');
 
 // 13d. content coverage: AI + Korean crawlers, schema types, priority order
-['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
+['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
   ok(guideText.indexOf(bot) !== -1, 'guide names the ' + bot + ' crawler');
 });
 ok(guideText.indexOf('네이버') !== -1 && guideText.indexOf('카카오') !== -1, 'guide explains the Naver and Kakao context');
@@ -1165,7 +1173,7 @@ ok(!![...guideEnDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribut
 ok(guideEnText.indexOf('$29') !== -1, 'guide-en states the $29 Fix Pack price');
 
 // 14e. content coverage: crawlers, schema types, platforms, bilingual signals
-['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
+['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
   ok(guideEnText.indexOf(bot) !== -1, 'guide-en names the ' + bot + ' crawler');
 });
 ['LocalBusiness', 'Product', 'Organization', 'FAQPage', 'HowTo'].forEach((t) => {

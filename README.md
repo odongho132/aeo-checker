@@ -3,7 +3,7 @@
 서버비 $0으로 돌아가는 **단일 파일 정적 웹 도구**입니다. `index.html` 하나에 HTML·CSS·JS·영/한 사전이 전부 들어 있어 GitHub Pages, Cloudflare Pages, Vercel, 심지어 로컬 파일로 열어도 그대로 동작합니다. 외부 CDN·폰트·라이브러리 요청이 없습니다.
 
 - **진단기**: `index.html` (영문 기본, 한국어 전환, 브라우저 언어 자동 감지)
-- **검증**: `tests/run-tests.mjs` — **693개 검증 항목 전부 통과**
+- **검증**: `tests/run-tests.mjs` — **702개 검증 항목 전부 통과**
 - **판매 퍼널**: 같은 페이지 안 `#fix-pack` 섹션 + Gumroad 결제 CTA (`https://odongho.gumroad.com/l/aeo-fix-pack`, UTM 자동 부착·새 탭 열기)
 - **리드마그넷**: 진단 리포트 하단에 무료 15항목 AEO 체크리스트(영·한, $0) 링크 — `https://odongho.gumroad.com/l/aeo-checklist` (`checklist_lead_magnet` 이벤트로 클릭 집계)
 
@@ -16,7 +16,7 @@
 영어권에는 이미 무료 AEO 진단기(Insytical, LLMsTxtReady, TofuBofu 등)와 $29 안팎의 일회성 리포트(GEO-Audit 등)가 여럿 있습니다. **영문 일반 진단기만으로는 차별화가 어렵습니다.** 이 MVP는 세 가지로 비켜 갑니다.
 
 1. **한국어 100% + 영어, 한 화면에서 전환.** UI 문구·리포트·액션·FAQ·체크리스트·생성기 placeholder까지 전부 이중 언어 사전(`I18N.en` / `I18N.ko`)으로 관리합니다. 한쪽에만 키가 있으면 테스트가 실패합니다(키 개수·placeholder 일치 검사).
-2. **한국 검색 크롤러를 점수에 포함.** 글로벌 5종(GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended)에 더해 **네이버 Yeti, 카카오 kakaotalk-scrap, 다음 Daumoa**를 실제로 검사합니다. 네이버 Yeti 차단은 10점(크롤러 항목의 1/3)을 잃고, "한국 검색에 잡히지 않는다"고 리포트에 명시됩니다.
+2. **한국 검색 크롤러를 점수에 포함.** 글로벌 6종(GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot)에 더해 **네이버 Yeti, 카카오 kakaotalk-scrap, 다음 Daumoa**를 실제로 검사합니다. Bingbot은 Copilot·DuckDuckGo가 답하는 Bing 색인의 크롤러입니다. 네이버 Yeti 차단은 6점(크롤러 항목의 1/5)을 잃고, "한국 검색에 잡히지 않는다"고 리포트에 명시됩니다.
 3. **이중언어 사이트 진단.** `hreflang` 교차 링크와 JSON-LD `inLanguage`를 읽어 언어 신호를 채점하고, 한영 사이트에 필요한 수정안을 액션 1번으로 올립니다. $29 Fix Pack도 "한국어/영문 맞춤 llms.txt·JSON-LD"로 포지셔닝했습니다.
 
 부수 효과로, 한국어 본문은 단어 수 대신 **문자 수(약 900자)** 기준을 함께 적용해 "한국어 페이지가 얇아서 0점"이 되는 오판을 줄였습니다.
@@ -34,7 +34,7 @@ products/aeo-checker/
 ├── og.png                # 1200×630 소셜 카드
 ├── .nojekyll             # GitHub Pages가 파일을 그대로 서빙하도록
 ├── README.md
-└── tests/run-tests.mjs   # jsdom 자동화 테스트 441개
+└── tests/run-tests.mjs   # jsdom 자동화 테스트 702개
 ```
 
 > `tests/run-tests.mjs`는 **복사본이 아니라 배포될 `index.html` 자체를 jsdom에 로드**해서 검사합니다. 로직과 화면이 따로 검증되는 일이 없습니다.
@@ -52,11 +52,11 @@ products/aeo-checker/
 | **Try a sample** | 4개 완성 세트(영문 SaaS, 영문 이커머스, 한인 병원, 한영 커머스)를 한 번에 불러옵니다. |
 | **Quick checklist** | 코드를 볼 수 없는 사장님용. 12개 항목 체크로 추정 점수(자기신고, 크롤링 아님)를 냅니다. |
 
-### 3-2. 채점 — 4개 항목 24개 검사, 100점
+### 3-2. 채점 — 4개 항목 25개 검사, 100점
 
 | 항목 | 배점 | 검사 |
 |---|---|---|
-| AI crawler access | 30 | GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended 각 4점(명시 Allow 4 / 와일드카드 기본 허용 3 / 차단 0) + 한국 크롤러 묶음 10점(3종 모두 허용 10 / Yeti 차단 0 / 일부 차단 5) |
+| AI crawler access | 30 | GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended·Bingbot 각 4점(명시 Allow 4 / 와일드카드 기본 허용 3 / 차단 0) + 한국 크롤러 묶음 6점(3종 모두 허용 6 / robots.txt 없음 5 / Yeti 차단 0 / 일부 차단 3) |
 | llms.txt (선택 사항) | 10 | 존재 2, H1 이름 2, `>` 요약 2, H2 섹션 2, 설명 붙은 링크 2(부분 1). 아직 제안 단계의 선택 신호로 가볍게 반영합니다 — Google은 Google AI 검색에 llms.txt가 필요하지 않다고 밝혔고, 페이지 문구도 이를 과장하지 않습니다. |
 | Structured data | 30 | 유효 JSON-LD 8, Organization/WebSite 6, 페이지 유형 7, FAQPage/HowTo 5, 필수 필드 4(부분 2) |
 | Answer-first content | 30 | H1 하나 5, 질문형 H2 5(부분 2), 메타 설명 5(부분 2), canonical 4, 직접 답변 문단 5(부분 2), 본문 분량 2, lang+제목 2, hreflang/inLanguage 2 |
@@ -81,9 +81,9 @@ products/aeo-checker/
 | 샘플 | 언어 | 점수 | 등급 | 보여 주는 것 |
 |---|---|---|---|---|
 | Northwind Analytics (B2B SaaS) | EN | **100** | A | 만점 기준선: 모든 봇 명시 허용, 완성된 llms.txt, @graph 스키마, 질문형 H2 |
-| Harbor Supply Co. (이커머스) | EN | **54** | D | GPTBot·Google-Extended 차단, llms.txt 없음, `offers` 빠진 Product, H1 2개 |
+| Harbor Supply Co. (이커머스) | EN | **53** | D | GPTBot·Google-Extended 차단, llms.txt 없음, `offers` 빠진 Product, H1 2개 |
 | LA 한인내과 (동네 병원) | KO | **29** | E | robots/llms/스키마 전무, 메타 설명·canonical 없음, 본문 얇음 |
-| 고담커머스 (한영 커머스) | KO | **89** | B | 스키마·llms.txt는 완벽하지만 **네이버 Yeti 차단** → 10점 손실, 액션 1번이 "Yeti 허용" |
+| 고담커머스 (한영 커머스) | KO | **92** | B | 스키마·llms.txt는 탄탄하지만 **네이버 Yeti 차단**(6점)과 Bingbot 기본 허용(1점)으로 92점, 액션 1번이 "Yeti 허용" |
 
 자기 자신도 진단합니다: `index.html` + `robots.txt` + `llms.txt` → **100/100 (A)**. 테스트가 이 상태를 계속 강제하므로, 페이지를 고치다 AEO 신호를 깨면 테스트가 먼저 알려 줍니다.
 
@@ -100,25 +100,25 @@ npm i -D jsdom
 node tests/run-tests.mjs
 ```
 
-**결과: 441 assertions, 실패 0.** (`ALL TESTS PASSED`)
+**결과: 702 assertions, 실패 0.** (`ALL TESTS PASSED`)
 
 | 구간 | 검증 내용 |
 |---|---|
 | 0–1. 부팅·i18n | `window.AEO` 노출, **영/한 사전 키 개수·placeholder 일치**, 빈 번역 없음, 언어 전환 시 H1·리포트·샘플·FAQ 재렌더, localStorage 저장, `?lang=ko` 오버라이드, `html lang` |
 | 1b. 배점·문구 | 가중치 30/10/30/30 합 100, llms.txt 선택 사항·Google 언급·10점 문구(en/ko), 정적 배지·JSON-LD FAQ의 옛 20점 문구 제거 |
 | 2. robots 파서 | 그룹 묶음, 주석, `*`/`$`, 최장 일치, Allow 동점 우선, 대소문자, 빈 Disallow, Sitemap |
-| 3. 크롤러 | 명시 허용 30점, 차단 감점, 로봇 없음 23점, **한국 3종 묶음(10/8/5/0)**, Yeti 차단 시 Fail, 0~30 경계 |
+| 3. 크롤러 | 글로벌 6종(Bingbot 포함) 명시 허용 30점, 차단 감점, 로봇 없음 23점, **한국 3종 묶음(6/5/3/0)**, Yeti 차단 시 Fail, 0~30 경계 |
 | 4. HTML 분석 | title/description/canonical/lang, H1·H2·질문 비율, script/style 제외 단어수, @graph, 깨진 JSON, 필수 필드 누락, hreflang·inLanguage, 요약 문단 선택, noindex |
 | 5. llms.txt | 만점 구조, 없는 파일, H1 누락, 설명 없는 링크, BOM, Optional 섹션 |
-| 6. 점수 | 샘플 100/54/29/89, 미검사 재정규화(60점 만점→100), 빈 입력 null, **90점+Fail → B 제한**, 액션 정렬·상한, 등급 경계 10종, 60회 랜덤 조합 0~100 |
-| 6c. Unknown | HTML만 + 확인 불가 2개 → 확정 60, 범위 60~100, **확인 항목 기준 캡션 60 / 60·35 / 70·aria 라벨**, 확인 불가 검사 11개(0점·액션 제외), 부분 확인 불가 35~65, A→B 제한, en/ko 범위·캡션 문구·수동 확인 박스·텍스트 리포트, 확인 불가만 있는 입력은 점수 null |
+| 6. 점수 | 샘플 100/53/29/92, 미검사 재정규화(60점 만점→100), 빈 입력 null, **90점+Fail → B 제한**, 액션 정렬·상한, 등급 경계 10종, 60회 랜덤 조합 0~100 |
+| 6c. Unknown | HTML만 + 확인 불가 2개 → 확정 60, 범위 60~100, **확인 항목 기준 캡션 60 / 60·35 / 70·aria 라벨**, 확인 불가 검사 12개(0점·액션 제외), 부분 확인 불가 35~65, A→B 제한, en/ko 범위·캡션 문구·수동 확인 박스·텍스트 리포트, 확인 불가만 있는 입력은 점수 null |
 | 7. 체크리스트 | 항목별 배점 합 30/10/30/30, 전부/전무/일부 |
 | 8. 생성기 | llms.txt **재파싱 10/10**, 대괄호 이스케이프, 7개 스키마 유형 필수 필드, 가격 문자열, 한국어 fallback 질문 |
 | 9. 보안 | 악성 HTML/llms.txt 투입 시 `<script>`·`<img onerror>`·`<svg onload>`·`javascript:` 미실행, 속성 따옴표 이스케이프, 마크다운 링크 탈출 차단 |
-| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·게이지 캡션 60 / 60·확인 불가 11개·수동 확인 박스, Clear 시 체크박스 해제, Gumroad CTA 연결(URL·UTM·새 탭·pending 해제), 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
+| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 25, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·게이지 캡션 60 / 60·확인 불가 12개·수동 확인 박스, Clear 시 체크박스 해제, Gumroad CTA 연결(URL·UTM·새 탭·pending 해제), 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
 | 10b. Gumroad 문구 | 배포 페이지에 `3 business days`·`영업일 3일` 잔존 없음, en/ko 납기 문구 48시간, 즉시 제공 블록(인테이크 안내·템플릿 ZIP), 14일 수정 라운드, 렌더된 Fix Pack 카드의 두 시점 소제목·48시간 표기·`Right now, in the ZIP` |
 | 11. 자기 진단 | 배포 페이지 100점, H1 1개, 질문형 H2, 메타 설명 길이, hreflang, FAQPage |
-| 11b–12. URL | URL 정규화, **fetch 스텁으로 성공 경로(93점, 404는 확인된 파일 없음)·CORS 실패 경로·잘못된 URL** 검증, 실패 시 리포트를 만들지 않고 붙여넣기로 전환, **robots.txt만 CORS 차단 시 70점·범위 70~100·확인 불가 6개** |
+| 11b–12. URL | URL 정규화, **fetch 스텁으로 성공 경로(93점, 404는 확인된 파일 없음)·CORS 실패 경로·잘못된 URL** 검증, 실패 시 리포트를 만들지 않고 붙여넣기로 전환, **robots.txt만 CORS 차단 시 70점·범위 70~100·확인 불가 7개** |
 
 ---
 
@@ -251,7 +251,7 @@ const CONFIG = {
 - **순위를 보장하지 않습니다.** 준비도 검사이지 인용 추적기가 아닙니다. 같은 질문에도 모델·시점·출처에 따라 답이 달라집니다.
 - **실제 크롤링 여부는 알 수 없습니다.** robots.txt 규칙 해석과 파일 존재 여부만 봅니다.
 - **한국어 본문 분량**은 단어 수 대신 약 900자 기준을 함께 씁니다(근사치).
-- **한국 크롤러 점수**는 한국어 고객을 상대할 때만 의미가 있습니다. 영어권만 상대하는 사이트는 이 10점을 손해로 볼 필요가 없습니다(리포트 문구에도 명시).
+- **한국 크롤러 점수**는 한국어 고객을 상대할 때만 의미가 있습니다. 영어권만 상대하는 사이트는 이 6점을 손해로 볼 필요가 없습니다(리포트 문구에도 명시).
 - **llms.txt는 아직 선택 실험입니다.** Google은 Google AI 검색에 필요하지 않다고 밝혔고, 어느 AI 기업도 반드시 읽는다고 약속하지 않았습니다. 그래서 배점을 10점으로 낮추고 문구에서도 과장하지 않습니다.
 - **확인하지 못한 항목은 0점이 아니라 Unknown으로 표시합니다.** CORS나 파일 미제공처럼 브라우저가 확인할 수 없는 항목은 확정 점수와 가능 범위를 나눠 보여 주며, 404처럼 서버가 확인해 준 "파일 없음"만 0점 실패로 셉니다.
 - **샘플 점수는 코드가 계산한 값**입니다. 손으로 적은 기대값이 아니라 테스트가 로직 결과를 고정합니다.
@@ -262,5 +262,5 @@ const CONFIG = {
 ## 10. 유지보수 메모
 
 - 문구를 고칠 때는 **`I18N.en`과 `I18N.ko`를 함께** 고치세요. 한쪽만 고치면 테스트 1번 구간이 즉시 실패합니다.
-- 새 검사를 추가하면 ①`CHECKLIST` 배점 합(30/10/30/30) ②`scoreReport`의 항목 배점 ③테스트의 기대 점수(샘플 100/54/29/89)를 같이 맞춰야 합니다.
+- 새 검사를 추가하면 ①`CHECKLIST` 배점 합(30/10/30/30) ②`scoreReport`의 항목 배점 ③테스트의 기대 점수(샘플 100/53/29/92)를 같이 맞춰야 합니다.
 - 앱 로직은 `index.html` 안 `<script>`에 인라인으로 들어 있습니다(단일 파일 요구). 테스트는 그 파일을 그대로 로드합니다.
