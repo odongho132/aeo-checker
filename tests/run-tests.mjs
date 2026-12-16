@@ -753,6 +753,35 @@ ok(!udoc.querySelector('#report .report-cta a[data-track-location]'), 'the check
 ok(/checklist/i.test(A.I18N.en['rep.checklist']), 'EN checklist label names the checklist');
 ok(A.I18N.ko['rep.checklist'].indexOf('체크리스트') !== -1, 'KO checklist label names the checklist');
 ok(A.I18N.ko['rep.checklist'].indexOf('15') !== -1 && A.I18N.en['rep.checklist'].indexOf('15') !== -1, 'both labels name the 15 items');
+ok(/\$0/.test(A.I18N.en['rep.checklist']) && /no ranking or citation promises/.test(A.I18N.en['rep.checklist']), 'EN report checklist label states $0 and the no-promise limit');
+ok(/\$0/.test(A.I18N.ko['rep.checklist']) && A.I18N.ko['rep.checklist'].indexOf('보장 없음') !== -1, 'KO report checklist label states $0 and the no-promise limit');
+eq(clLink && clLink.getAttribute('data-checklist-location'), 'report', 'report checklist link tags its placement for checklist_click');
+
+// $0 checklist funnel on the checker page itself: Fix Pack CTA + report panel
+const fpCheckAnchor = udoc.querySelector('#fix-pack #fp-checklist a[data-track-location="checklist_lead_magnet"]');
+ok(!!fpCheckAnchor, 'the Fix Pack section links the $0 checklist');
+if (fpCheckAnchor) {
+  eq(fpCheckAnchor.getAttribute('href'), CHECKLIST_URL + '?utm_source=aeo_checker&utm_medium=checker', 'Fix Pack checklist link carries UTM medium=checker');
+  eq(fpCheckAnchor.getAttribute('target'), '_blank', 'Fix Pack checklist link opens in a new tab');
+  eq(fpCheckAnchor.getAttribute('rel'), 'noopener noreferrer', 'Fix Pack checklist link sets rel=noopener noreferrer');
+  eq(fpCheckAnchor.getAttribute('data-checklist-location'), 'checker', 'Fix Pack checklist link tags its placement for checklist_click');
+}
+const fpCtaBtn = udoc.querySelector('#fix-pack #gumroad-cta');
+ok(!!fpCtaBtn && !!fpCheckAnchor && (fpCtaBtn.compareDocumentPosition(fpCheckAnchor) & 4) !== 0, 'the checklist link sits below the Fix Pack CTA button');
+const fpCheckText = (udoc.querySelector('#fp-checklist').textContent || '').replace(/\s+/g, ' ').trim();
+ok(fpCheckText.indexOf('free 15-item AEO checklist') !== -1 && fpCheckText.indexOf('$0') !== -1 && /no ranking or citation promises/.test(fpCheckText), 'EN Fix Pack checklist line names the free 15-item checklist, $0 and the limits', fpCheckText);
+ok(fpCheckText.indexOf('Not ready for the paid pack?') === 0, 'EN Fix Pack checklist line reads as the fallback under the paid pack', fpCheckText);
+click(udoc.querySelector('[data-lang-set="ko"]'));
+const fpCheckTextKo = (udoc.querySelector('#fp-checklist').textContent || '').replace(/\s+/g, ' ').trim();
+ok(fpCheckTextKo.indexOf('무료 15항목') !== -1 && fpCheckTextKo.indexOf('$0') !== -1 && fpCheckTextKo.indexOf('보장 없음') !== -1, 'KO Fix Pack checklist line names the free 15-item checklist, $0 and the limits', fpCheckTextKo);
+eq(udoc.querySelector('#fp-checklist a').textContent.trim(), A.I18N.ko['fp.checklist.link'], 'Fix Pack checklist link text localizes to Korean');
+click(udoc.querySelector('[data-lang-set="en"]'));
+eq(udoc.querySelector('#fp-checklist a').textContent.trim(), A.I18N.en['fp.checklist.link'], 'Fix Pack checklist link text returns to English');
+
+// the funnel link must exist in the bytes a crawler gets, not only after JS runs
+const rawFixPack = html.slice(html.indexOf('id="fix-pack"'), html.indexOf('id="faq"'));
+ok(rawFixPack.indexOf('odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker') !== -1, 'the static Fix Pack HTML carries the checklist link and its UTM tags');
+ok(rawFixPack.indexOf('Get the free 15-item AEO checklist') !== -1 && rawFixPack.indexOf('no ranking or citation promises') !== -1, 'the static Fix Pack HTML carries the checklist wording for crawlers');
 
 // theme
 const themeBtn = udoc.querySelector('#theme-toggle');
@@ -1365,8 +1394,13 @@ trackClick(adom, adoc.querySelector('#report .report-cta a'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'report'), 'report CTA sends gumroad_click {location: report}');
 trackClick(adom, adoc.querySelector('#report .report-guide a[data-track-location="checklist_lead_magnet"]'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'report checklist link sends gumroad_click {location: checklist_lead_magnet}');
+ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'report'), 'report checklist link sends checklist_click {location: report}');
 trackClick(adom, adoc.querySelector('#gumroad-cta'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'fix_pack'), 'Fix Pack button sends gumroad_click {location: fix_pack}');
+adom.window.__tracks.length = 0;
+trackClick(adom, adoc.querySelector('#fix-pack #fp-checklist a'));
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'Fix Pack checklist link sends gumroad_click {location: checklist_lead_magnet}');
+ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'checker'), 'Fix Pack checklist link sends checklist_click {location: checker}');
 trackClick(adom, adoc.querySelector('footer a[href="guide-en.html"]'));
 ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_en'), 'footer guide-en link sends guide_click {target: guide_en}');
 trackClick(adom, adoc.querySelector('footer a[href="guide-ko.html"]'));
@@ -1397,7 +1431,7 @@ const allTracked = [...atracks(), ...adomUrl.window.__tracks];
 const allPayloadText = allTracked.map((t) => JSON.stringify(t.data)).join(' ');
 ok(!/northwind|secret-business|https?:|\.com|\.example|<|>/i.test(allPayloadText), 'no URL, business name, HTML or pasted text ever reaches umami.track', allPayloadText.slice(0, 200));
 const allowedKeys = { diagnosis_completed: ['mode', 'tier'], gumroad_click: ['location'], guide_click: ['target'], checklist_click: ['location'] };
-const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
+const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'checker', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
 const badShape = allTracked.filter((t) => {
   const want = allowedKeys[t.name];
   if (!want) return true;

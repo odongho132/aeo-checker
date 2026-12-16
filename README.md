@@ -3,9 +3,9 @@
 서버비 $0으로 돌아가는 **단일 파일 정적 웹 도구**입니다. `index.html` 하나에 HTML·CSS·JS·영/한 사전이 전부 들어 있어 GitHub Pages, Cloudflare Pages, Vercel, 심지어 로컬 파일로 열어도 그대로 동작합니다. 외부 CDN·폰트·라이브러리 요청이 없습니다.
 
 - **진단기**: `index.html` (영문 기본, 한국어 전환, 브라우저 언어 자동 감지)
-- **검증**: `tests/run-tests.mjs` — **732개 검증 항목 전부 통과**
+- **검증**: `tests/run-tests.mjs` — **751개 검증 항목 전부 통과**
 - **판매 퍼널**: 같은 페이지 안 `#fix-pack` 섹션 + Gumroad 결제 CTA (`https://odongho.gumroad.com/l/aeo-fix-pack`, UTM 자동 부착·새 탭 열기)
-- **리드마그넷**: 진단 리포트 하단과 EN/KO 가이드 말미 CTA(Fix Pack 앞)에 무료 15항목 AEO 체크리스트(영·한, $0) 링크 — `https://odongho.gumroad.com/l/aeo-checklist` (`checklist_lead_magnet` 이벤트로 클릭 집계)
+- **리드마그넷($0 퍼널)**: 진단기 본페이지의 `#fix-pack` 섹션(Fix Pack 결제 버튼 바로 아래), 진단 리포트 하단, EN/KO 가이드 말미 CTA(Fix Pack 앞)에 무료 15항목 AEO 체크리스트(영·한, $0) 링크 — `https://odongho.gumroad.com/l/aeo-checklist`. UTM과 `gumroad_click { location: checklist_lead_magnet }` + `checklist_click { location: checker|report|guide_en|guide_ko }`로 위치별 클릭을 집계합니다.
 
 > GitHub Pages에 게시되어 있습니다: `https://odongho132.github.io/aeo-checker/`. $29 AEO Fix Pack은 Gumroad(`https://odongho.gumroad.com/l/aeo-fix-pack`)에 공개되어 있고, 페이지의 결제 CTA가 이 상품에 연결되어 있습니다.
 
@@ -34,7 +34,7 @@ products/aeo-checker/
 ├── og.png                # 1200×630 소셜 카드
 ├── .nojekyll             # GitHub Pages가 파일을 그대로 서빙하도록
 ├── README.md
-└── tests/run-tests.mjs   # jsdom 자동화 테스트 732개
+└── tests/run-tests.mjs   # jsdom 자동화 테스트 751개
 ```
 
 > `tests/run-tests.mjs`는 **복사본이 아니라 배포될 `index.html` 자체를 jsdom에 로드**해서 검사합니다. 로직과 화면이 따로 검증되는 일이 없습니다.
@@ -100,7 +100,7 @@ npm i -D jsdom
 node tests/run-tests.mjs
 ```
 
-**결과: 732 assertions, 실패 0.** (`ALL TESTS PASSED`)
+**결과: 751 assertions, 실패 0.** (`ALL TESTS PASSED`)
 
 | 구간 | 검증 내용 |
 |---|---|
@@ -240,7 +240,7 @@ const CONFIG = {
 
 현재 `gumroadUrl`에는 공개된 $29 AEO Fix Pack인 `https://odongho.gumroad.com/l/aeo-fix-pack`이 들어 있어 CTA가 바로 결제 페이지로 이동합니다 — `target="_blank"`, `rel="noopener noreferrer"`, UTM(`utm_source=aeo_checker&utm_medium=cta`)이 자동으로 붙고, 테스트가 이 연결 상태를 검사합니다. 값을 비우면 CTA는 `#gumroad-placeholder`로 돌아가고 클릭 시 "Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다"라고 안내하는 **가짜 결제 버튼을 만들지 않기 위한 의도적 상태**로 잠깁니다.
 
-`checklistUrl`은 무료 체크리스트 상품(`https://odongho.gumroad.com/l/aeo-checklist`)입니다. 진단 결과 화면의 "한국어 AEO 수정 가이드" 줄 바로 아래에 `utm_medium=report` UTM과 `data-track-location="checklist_lead_magnet"`(→ `gumroad_click`)을 달고 새 탭으로 열립니다. $29 CTA가 들어 있는 `.report-cta` 줄과 분리해 두어 두 클릭이 서로 다른 이벤트로 집계됩니다. 같은 링크가 `guide-en.html`·`guide-ko.html` 말미 CTA의 Fix Pack 블록 앞에도 들어가며, UTM은 각각 `utm_medium=guide_en`·`utm_medium=guide_ko`, 클릭 시 `gumroad_click { location: checklist_lead_magnet }`와 `checklist_click { location: guide_en|guide_ko }`를 보냅니다.
+`checklistUrl`은 무료 체크리스트 상품(`https://odongho.gumroad.com/l/aeo-checklist`)입니다. 무료 진단 → $29로 바로 점프하지 않도록 세 곳에 중간 단계로 둡니다. (1) 정적 HTML의 `#fix-pack` 섹션, Fix Pack 결제 버튼 바로 아래 `#fp-checklist` 문단 — `utm_medium=checker`, `data-checklist-location="checker"` (자바스크립트 없이 크롤러·추출기가 읽는 바이트에 그대로 들어 있습니다). (2) 진단 결과 화면의 "한국어 AEO 수정 가이드" 줄 바로 아래 — `utm_medium=report`, `data-checklist-location="report"`. (3) `guide-en.html`·`guide-ko.html` 말미 CTA의 Fix Pack 블록 앞 — `utm_medium=guide_en`·`utm_medium=guide_ko`. 모두 `data-track-location="checklist_lead_magnet"`으로 `gumroad_click { location: checklist_lead_magnet }`를 보내고, 이어서 `checklist_click { location: <위치> }`를 보냅니다. $29 CTA가 들어 있는 `.report-cta` 줄과는 분리해 두어 두 클릭이 서로 다른 이벤트로 집계됩니다.
 
 ---
 
