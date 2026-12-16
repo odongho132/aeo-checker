@@ -71,7 +71,7 @@
           "name": "How does the AEO Readiness Checker score my site?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, checks 24 signals in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, llms.txt 20, structured data 25 and answer-first content 25."
+            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, checks 24 signals in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal, not a requirement for Google AI search. Items you could not verify are marked Unknown and shown as a score range."
           }
         },
         {
@@ -111,6 +111,7 @@
     --accent:#5eead4; --accent-2:#7aa2ff; --accent-ink:#04201c;
     --good:#34d399; --good-bg:rgba(52,211,153,.12); --warn:#fbbf24; --warn-bg:rgba(251,191,36,.12);
     --bad:#f87171; --bad-bg:rgba(248,113,113,.12); --skip:#8b98ad; --skip-bg:rgba(139,152,173,.12);
+    --unknown:#7aa2ff; --unknown-bg:rgba(122,162,255,.12);
     --radius:16px; --radius-sm:10px; --shadow:0 18px 40px -24px rgba(0,0,0,.7);
     --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, "Helvetica Neue", Arial, sans-serif;
     --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
@@ -121,6 +122,7 @@
     --accent:#0f9c86; --accent-2:#3558d4; --accent-ink:#ffffff;
     --good:#0f9d63; --good-bg:rgba(15,157,99,.1); --warn:#b06a00; --warn-bg:rgba(176,106,0,.12);
     --bad:#c9403a; --bad-bg:rgba(201,64,58,.1); --skip:#5f6b7f; --skip-bg:rgba(95,107,127,.1);
+    --unknown:#3558d4; --unknown-bg:rgba(53,88,212,.1);
     --shadow:0 18px 40px -28px rgba(16,23,37,.35);
   }
   *,*::before,*::after{box-sizing:border-box}
@@ -222,6 +224,8 @@
   .checklist li{display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border:1px solid var(--line-soft); border-radius:9px; background:var(--panel-2); font-size:.87rem}
   .checklist input{margin:3px 0 0; accent-color:var(--accent); width:16px; height:16px; flex:none}
   .checklist label{cursor:pointer}
+  .unknown-toggle{display:flex; gap:8px; align-items:flex-start; margin-top:8px; font-size:.79rem; color:var(--muted); cursor:pointer; font-weight:400}
+  .unknown-toggle input{margin:2px 0 0; accent-color:var(--unknown); width:15px; height:15px; flex:none}
   .progress{min-height:22px; margin:14px 2px 0; font-size:.85rem; color:var(--muted)}
   .progress.error{color:var(--bad)}
   .progress.ok{color:var(--good)}
@@ -247,6 +251,7 @@
   .chip.bad{background:var(--bad-bg); color:var(--bad)}
   .chip.skip{background:var(--skip-bg); color:var(--skip)}
   .report-meta{font-size:.83rem; color:var(--muted); margin:0}
+  .report-range{margin:8px 0 2px; font-size:.95rem; font-weight:650; color:var(--text)}
   .report-tools{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
   .cats{display:grid; gap:14px; margin-top:22px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
   .cat{background:var(--panel-2); border:1px solid var(--line); border-radius:12px; padding:16px}
@@ -257,6 +262,7 @@
   .bar > i{display:block; height:100%; border-radius:99px; background:var(--accent)}
   .bar.warn > i{background:var(--warn)}
   .bar.bad > i{background:var(--bad)}
+  .bar.unknown > i{background:var(--unknown)}
   .checks{display:grid; gap:2px}
   .check{display:grid; grid-template-columns:14px 1fr auto; gap:10px; align-items:start; padding:7px 0; border-top:1px dashed var(--line-soft); font-size:.84rem}
   .check:first-child{border-top:0}
@@ -266,6 +272,7 @@
   .check.warn .mark{background:var(--warn)} .check.warn .mark::after{content:"!"; color:#201704}
   .check.fail .mark{background:var(--bad)} .check.fail .mark::after{content:"✕"; color:#200404}
   .check.skip .mark{background:var(--skip)} .check.skip .mark::after{content:"–"; color:var(--bg)}
+  .check.unknown .mark{background:var(--unknown)} .check.unknown .mark::after{content:"?"; color:#0b1220}
   .check-label{font-weight:600; margin:0 0 1px; font-size:.84rem}
   .check-detail{margin:0; color:var(--muted); font-size:.78rem; line-height:1.5}
   .check-pts{font-variant-numeric:tabular-nums; color:var(--muted-2); font-size:.75rem; white-space:nowrap; padding-top:2px}
@@ -274,6 +281,10 @@
   .bot-table th{color:var(--muted-2); font-weight:600; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em}
   .bot-table td.state{white-space:nowrap}
   .state.pass{color:var(--good)} .state.warn{color:var(--warn)} .state.fail{color:var(--bad)}
+  .unknown-box{margin-top:22px; padding:16px 18px; border:1px solid var(--line); border-left:3px solid var(--unknown); border-radius:11px; background:var(--panel-2)}
+  .unknown-box h3{margin:0 0 8px; font-size:.95rem}
+  .unknown-box ul{display:grid; gap:6px; margin:0 0 8px; font-size:.83rem; color:var(--muted)}
+  .unknown-box li strong{color:var(--text)}
   .actions{margin-top:26px}
   .actions h3{margin-bottom:4px}
   .actions .sub{color:var(--muted); font-size:.85rem; margin-bottom:14px}
@@ -437,11 +448,13 @@
                 <label for="robots-input"><span>robots.txt</span><span class="hint" data-i18n="paste.robotsHint">your-site.com/robots.txt</span></label>
                 <textarea id="robots-input" spellcheck="false" rows="6" placeholder="User-agent: *&#10;Allow: /" data-i18n-placeholder="paste.robotsPlaceholder"></textarea>
                 <p class="micro" style="margin-top:6px"><button type="button" class="link-btn" data-fill="robots" data-i18n="paste.exampleRobots">Insert example robots.txt</button></p>
+                <label class="unknown-toggle" for="robots-unknown"><input type="checkbox" id="robots-unknown" /><span data-i18n="paste.robotsUnknown">Couldn't check this file — mark it Unknown (CORS or no access)</span></label>
               </div>
               <div class="field grow">
                 <label for="llms-input"><span>llms.txt</span><span class="hint" data-i18n="paste.llmsHint">your-site.com/llms.txt</span></label>
                 <textarea id="llms-input" spellcheck="false" rows="6" placeholder="# Your site&#10;&#10;> One-line summary."></textarea>
                 <p class="micro" style="margin-top:6px"><button type="button" class="link-btn" data-fill="llms" data-i18n="paste.exampleLlms">Insert example llms.txt</button></p>
+                <label class="unknown-toggle" for="llms-unknown"><input type="checkbox" id="llms-unknown" /><span data-i18n="paste.llmsUnknown">Couldn't check this file — mark it Unknown (CORS or no access)</span></label>
               </div>
             </div>
             <p class="micro" data-i18n="paste.uploadHint">Have the files saved? Drop them here or choose them — robots.txt and llms.txt are routed automatically.</p>
@@ -450,7 +463,7 @@
               <button type="button" class="btn btn-primary" id="paste-run" data-i18n="paste.run">Analyze pasted code</button>
               <button type="button" class="btn btn-ghost" id="paste-clear" data-i18n="ui.clear">Clear</button>
             </div>
-            <p class="note" data-i18n="paste.note">Empty fields count as “file not found”. Everything stays in this browser tab.</p>
+            <p class="note" data-i18n="paste.note">Empty fields count as “file not found”. Couldn't check a file? Tick “Unknown” beside it and it is left out of the confirmed score instead of counting as missing. Everything stays in this browser tab.</p>
           </div>
 
           <div class="pane" id="panel-sample" role="tabpanel" aria-labelledby="tab-sample">
@@ -480,7 +493,7 @@
     <div class="wrap">
       <div class="band-head">
         <h2 data-i18n="how.h2">What the score actually measures</h2>
-        <p data-i18n="how.lede">Four categories, 24 checks, 100 points. Every check maps to something an AI system reads before it can cite you — and to a fix you can ship today.</p>
+        <p data-i18n="how.lede">Four categories, 24 checks, 100 points. Every check maps to a signal an AI system or search engine may read before it can cite you — weighted by how much evidence supports it — and to a fix you can ship today.</p>
       </div>
       <div class="grid-4">
         <article class="card">
@@ -489,17 +502,17 @@
           <p data-i18n="how.c1.p">Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in — plus Naver Yeti and Kakao for Korean search. Includes a full rule parser with wildcards and longest-match precedence.</p>
         </article>
         <article class="card">
-          <span class="k">20 pts</span>
-          <h3 data-i18n="how.c2.h">llms.txt</h3>
-          <p data-i18n="how.c2.p">Whether the file exists and follows the llms.txt structure: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.</p>
+          <span class="k">10 pts</span>
+          <h3 data-i18n="how.c2.h">llms.txt (optional)</h3>
+          <p data-i18n="how.c2.p">An optional, emerging proposal — Google has said it is not required for Google AI search. Worth 10 points as a light signal: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.</p>
         </article>
         <article class="card">
-          <span class="k">25 pts</span>
+          <span class="k">30 pts</span>
           <h3 data-i18n="how.c3.h">Structured data</h3>
           <p data-i18n="how.c3.p">JSON-LD is parsed for real: Organization, WebSite, Product, SoftwareApplication, LocalBusiness, FAQPage and HowTo — including @graph blocks and required fields.</p>
         </article>
         <article class="card">
-          <span class="k">25 pts</span>
+          <span class="k">30 pts</span>
           <h3 data-i18n="how.c4.h">Answer-first content</h3>
           <p data-i18n="how.c4.p">One H1, question-shaped H2s, a meta description, a canonical URL, a direct summary paragraph — and the language signals (lang, hreflang, inLanguage) that a bilingual site needs.</p>
         </article>
@@ -556,6 +569,7 @@
             <li data-i18n="limits.l3">It reads the first 4 paragraphs for the summary check, not the whole page.</li>
             <li data-i18n="limits.l4">Korean crawler checks matter only if you serve Korean-language customers.</li>
             <li data-i18n="limits.l5">Nothing is uploaded, stored or logged — there is no backend.</li>
+            <li data-i18n="limits.l6">llms.txt is an emerging, optional proposal: Google has said it is not required for Google AI search, so it is weighted at only 10 of 100 points.</li>
           </ul>
         </div>
       </div>
@@ -592,7 +606,7 @@
     requestTimeoutMs: 12000
   };
 
-  const WEIGHTS = { crawler: 30, llms: 20, schema: 25, content: 25 };
+  const WEIGHTS = { crawler: 30, llms: 10, schema: 30, content: 30 };
 
   /* =========================================================
      i18n
@@ -645,7 +659,9 @@
       'paste.exampleLlms': 'Insert example llms.txt',
       'paste.uploadHint': 'Have the files saved? Choose them here — robots.txt and llms.txt are routed automatically.',
       'paste.run': 'Analyze pasted code',
-      'paste.note': 'Empty fields count as “file not found”. Everything stays in this browser tab.',
+      'paste.note': 'Empty fields count as “file not found”. Couldn\'t check a file? Tick “Unknown” beside it and it is left out of the confirmed score instead of counting as missing. Everything stays in this browser tab.',
+      'paste.robotsUnknown': 'Couldn\'t check this file — mark it Unknown (CORS or no access)',
+      'paste.llmsUnknown': 'Couldn\'t check this file — mark it Unknown (CORS or no access)',
 
       'sample.intro': 'Load a complete example — HTML, robots.txt and llms.txt — and see a full report in one click.',
 
@@ -653,11 +669,11 @@
       'cl.run': 'Estimate my score',
 
       'how.h2': 'What the score actually measures',
-      'how.lede': 'Four categories, 24 checks, 100 points. Every check maps to something an AI system reads before it can cite you — and to a fix you can ship today.',
+      'how.lede': 'Four categories, 24 checks, 100 points. Every check maps to a signal an AI system or search engine may read before it can cite you — weighted by how much evidence supports it — and to a fix you can ship today.',
       'how.c1.h': 'AI crawler access',
       'how.c1.p': 'Whether robots.txt lets GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot and Google-Extended in — plus Naver Yeti and Kakao for Korean search. Includes a full rule parser with wildcards and longest-match precedence.',
-      'how.c2.h': 'llms.txt',
-      'how.c2.p': 'Whether the file exists and follows the llms.txt structure: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.',
+      'how.c2.h': 'llms.txt (optional)',
+      'how.c2.p': 'An optional, emerging proposal — Google has said it is not required for Google AI search. Worth 10 points as a light signal: H1 name, blockquote summary, H2 sections and described links. A generator writes a first draft from your own page.',
       'how.c3.h': 'Structured data',
       'how.c3.p': 'JSON-LD is parsed for real: Organization, WebSite, Product, SoftwareApplication, LocalBusiness, FAQPage and HowTo — including @graph blocks and required fields.',
       'how.c4.h': 'Answer-first content',
@@ -667,7 +683,7 @@
       'fp.h2': 'The $29 AEO Fix Pack',
       'fp.lede': 'A human audit that turns this score into shipped files: a custom llms.txt, a complete JSON-LD bundle and a prioritized plan — built for bilingual English/Korean businesses that answer customers in both languages.',
       'fp.b1': 'Full competitor prompt audit: the 20 buying questions your customers ask AI, and who gets cited today',
-      'fp.b2': 'Custom llms.txt written from your real pages, in English and Korean',
+      'fp.b2': 'Optional custom llms.txt written from your real pages, in English and Korean',
       'fp.b3': 'JSON-LD bundle: Organization, LocalBusiness or Product, FAQPage, HowTo — with hreflang and inLanguage set',
       'fp.b4': '30-day fix plan ordered by impact, with copy-paste snippets',
       'fp.b5': 'Delivered within 3 business days, one follow-up round included',
@@ -680,7 +696,7 @@
 
       'faq.h2': 'Questions people ask before running it',
       'faq.q1': 'How does the checker score my site?',
-      'faq.a1': 'It parses the robots.txt, llms.txt, JSON-LD and HTML you provide, runs 24 checks in four categories, and returns a weighted 0–100 score. AI crawler access is worth 30 points, llms.txt 20, structured data 25 and answer-first content 25. Missing inputs are excluded from the total and shown as not checked.',
+      'faq.a1': 'It parses the robots.txt, llms.txt, JSON-LD and HTML you provide, runs 24 checks in four categories, and returns a weighted 0–100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal and Google has said it is not required for Google AI search. Inputs you could not verify (for example a file blocked by CORS) can be marked Unknown: the report then shows the confirmed score and the possible range.',
       'faq.q2': 'Does AEO replace SEO?',
       'faq.a2': 'No. Answer engines still discover pages through normal search indexes. AEO adds the signals that decide whether an AI system can crawl, parse and quote your page: crawler permissions, llms.txt, structured data and short direct answers.',
       'faq.q3': 'Why does a URL check sometimes fail?',
@@ -688,7 +704,7 @@
       'faq.q4': 'Is my data uploaded anywhere?',
       'faq.a4': 'No. The audit runs entirely in your browser. Pasted code stays in the page, and a URL check is a direct request from your browser to that site. There is no account, no server and no storage.',
       'faq.q5': 'I run a small Korean business. Do I need llms.txt?',
-      'faq.a5': 'It is optional, and no AI company has promised to read it. It is also cheap: one file at the site root listing your key pages with one-line descriptions. For Korean customers, the larger wins are usually allowing Naver Yeti and Kakao crawlers, adding LocalBusiness JSON-LD with a Korean address, and writing one direct answer paragraph per service page.',
+      'faq.a5': 'It is optional, and no AI company has promised to read it — Google has said it is not required for Google AI search, which is why it carries only 10 of 100 points here. It is also cheap: one file at the site root listing your key pages with one-line descriptions. For Korean customers, the larger wins are usually allowing Naver Yeti and Kakao crawlers, adding LocalBusiness JSON-LD with a Korean address, and writing one direct answer paragraph per service page.',
       'faq.q6': 'What exactly do I get for $29?',
       'faq.a6': 'A human audit delivered as files: a custom llms.txt in both languages, a JSON-LD bundle for your page types, a competitor prompt audit covering 20 buying questions, and a 30-day fix plan with snippets. One follow-up round is included within 14 days.',
 
@@ -700,6 +716,7 @@
       'limits.l3': 'It reads the first four paragraphs for the summary check, not the whole page.',
       'limits.l4': 'Korean crawler checks matter only if you serve Korean-language customers.',
       'limits.l5': 'Nothing is uploaded, stored or logged — there is no backend.',
+      'limits.l6': 'llms.txt is an emerging, optional proposal: Google has said it is not required for Google AI search, so it is weighted at only 10 of 100 points.',
 
       'foot.copy': 'AEO Checker — free, bilingual, runs in your browser.',
       'foot.limits': 'Limits',
@@ -708,6 +725,7 @@
       'state.warn': 'Warning',
       'state.fail': 'Fail',
       'state.skip': 'Not checked',
+      'state.unknown': 'Unknown',
       'state.allowed': 'allowed',
       'state.blocked': 'blocked',
 
@@ -722,6 +740,13 @@
       'rep.of': 'out of 100',
       'rep.coverage.all': 'Scored on all four categories (100 points).',
       'rep.coverage.partial': 'Scored on {n} of 4 categories — {list} not checked.',
+      'rep.coverage.unknown': 'All four categories included — {list} contain Unknown checks that could not be verified.',
+      'rep.range': '{lo} / 100 (possible range {lo}–{hi} · with unverified items excluded)',
+      'rep.range.note': 'Items marked “Unknown” could not be verified (blocked by CORS or not provided), so they earn 0 points in the confirmed score and up to their full points in the range. Check them manually to get one exact score.',
+      'rep.unknown.h': 'What to check manually',
+      'rep.unknown.crawler': 'Open /robots.txt at your site root and confirm GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Naver Yeti, kakaotalk-scrap and Daumoa are not blocked.',
+      'rep.unknown.llms': 'Open /llms.txt at your site root and confirm the file exists, starts with an H1 name, has a “>” summary, at least one H2 section and three or more described links.',
+      'rep.unknown.hint': 'Once you have checked, paste the file (or clear the “Unknown” box) and run the audit again to get a single score.',
       'rep.source.url': 'Audited: {url}',
       'rep.source.paste': 'Audited: pasted HTML',
       'rep.source.sample': 'Demo sample: {name}',
@@ -732,7 +757,7 @@
       'rep.gen.h': 'Copy-ready files',
       'rep.gen.sub': 'Built from what you pasted. Edit the names and links before you publish.',
       'rep.gen.llms.t': 'llms.txt draft',
-      'rep.gen.llms.p': 'Follows the llms.txt structure: H1, blockquote summary, H2 link lists.',
+      'rep.gen.llms.p': 'Follows the llms.txt structure: H1, blockquote summary, H2 link lists. Optional — worth up to 10 points.',
       'rep.gen.schema.t': 'JSON-LD template',
       'rep.gen.schema.p': 'Valid JSON-LD for the schema type you choose. Replace the example values.',
       'rep.gen.schema.type': 'Schema type',
@@ -784,7 +809,7 @@
       'cl.1': 'robots.txt does not block GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot or Google-Extended',
       'cl.2': 'robots.txt links a sitemap',
       'cl.3': 'robots.txt names the AI crawlers explicitly with Allow rules',
-      'cl.4': 'A live /llms.txt exists',
+      'cl.4': '(Optional) A live /llms.txt exists',
       'cl.5': 'llms.txt has an H1 name, a “>” summary and at least two H2 sections',
       'cl.6': 'At least one valid JSON-LD block exists',
       'cl.7': 'Organization or WebSite schema is present',
@@ -827,6 +852,9 @@
       'dt.bot.kr.some': '{allowed} of 3 allowed. Blocked: {blocked}.',
       'dt.bot.kr.none': 'All three are blocked: {blocked}.',
       'dt.bot.kr.yeti': 'Naver Yeti is blocked ({blocked}), so Korean search cannot index the site.',
+      'dt.bot.unknown': 'robots.txt could not be verified (blocked by CORS or marked as unknown). Open /robots.txt directly and check whether {bot} is allowed.',
+      'dt.bot.unknown.kr': 'robots.txt could not be verified. Open /robots.txt and check the rules for Naver Yeti, kakaotalk-scrap and Daumoa.',
+      'dt.llms.unknown': 'llms.txt could not be verified (blocked by CORS or marked as unknown). Open /llms.txt in your browser to see whether the file exists and follows the structure.',
       'dt.llms.none': 'No llms.txt provided, so the file is treated as missing.',
       'dt.llms.ok': '{chars} characters, {lines} lines.',
       'dt.llms.title.ok': 'H1 title: “{title}”.',
@@ -879,7 +907,7 @@
 
       'fix.bot.global': 'Add a dedicated “User-agent: {bot}” group with “Allow: /”. Search crawlers (OAI-SearchBot, PerplexityBot, Yeti) decide whether you can be cited; training tokens (GPTBot, ClaudeBot, Google-Extended) decide whether your content may be used.',
       'fix.bot.korean': 'Allow Yeti (Naver), kakaotalk-scrap and Daumoa if you serve Korean customers. Naver is still the default search engine in Korea, and Kakao powers link previews in every Korean chat room.',
-      'fix.llms.exists': 'Publish a plain text file at /llms.txt with an H1 name, a “>” summary and links to your key pages. Start from the generator below.',
+      'fix.llms.exists': 'Optional: publish a plain text file at /llms.txt with an H1 name, a “>” summary and links to your key pages. It is an emerging signal worth up to 10 points — start from the generator below.',
       'fix.llms.title': 'Start the file with “# Your site name” on the first line.',
       'fix.llms.summary': 'Add a blockquote right after the title: “> One sentence that says what you do, for whom, and where.”',
       'fix.llms.sections': 'Group your links under at least two H2 headings, for example “## Key pages” and “## Optional”.',
@@ -951,7 +979,9 @@
       'paste.exampleLlms': '예시 llms.txt 넣기',
       'paste.uploadHint': '파일이 저장되어 있다면 선택하세요. robots.txt와 llms.txt는 자동으로 구분합니다.',
       'paste.run': '붙여넣은 코드 채점',
-      'paste.note': '비어 있는 칸은 “파일 없음”으로 계산합니다. 모든 처리는 이 브라우저 탭 안에서 끝납니다.',
+      'paste.note': '비어 있는 칸은 “파일 없음”으로 계산합니다. 파일을 확인하지 못했다면 옆의 “확인 불가”를 체크하세요. “파일 없음”으로 감점되지 않고 확정 점수에서 제외됩니다. 모든 처리는 이 브라우저 탭 안에서 끝납니다.',
+      'paste.robotsUnknown': '이 파일을 확인하지 못함 — 확인 불가로 표시 (CORS·접근 불가)',
+      'paste.llmsUnknown': '이 파일을 확인하지 못함 — 확인 불가로 표시 (CORS·접근 불가)',
 
       'sample.intro': 'HTML·robots.txt·llms.txt가 갖춰진 예시를 불러와 한 번에 전체 리포트를 확인하세요.',
 
@@ -959,11 +989,11 @@
       'cl.run': '내 점수 추정하기',
 
       'how.h2': '점수는 무엇을 재나요',
-      'how.lede': '4개 항목, 24개 검사, 100점. 모든 검사는 AI가 인용하기 전에 실제로 읽는 신호와, 오늘 바로 반영할 수 있는 수정안에 연결됩니다.',
+      'how.lede': '4개 항목, 24개 검사, 100점. 모든 검사는 AI나 검색 엔진이 인용 전에 읽을 수 있는 신호를 근거의 무게에 따라 채점하며, 오늘 바로 반영할 수 있는 수정안에 연결됩니다.',
       'how.c1.h': 'AI 크롤러 접근',
       'how.c1.p': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended와 네이버 Yeti·카카오 봇을 허용하는지 봅니다. 와일드카드와 최장 일치 우선순위까지 실제 규칙대로 해석합니다.',
-      'how.c2.h': 'llms.txt',
-      'how.c2.p': '파일 존재 여부와 llms.txt 구조(H1 이름, 인용 요약, H2 섹션, 설명이 붙은 링크)를 확인합니다. 페이지 내용으로 초안을 만들어 주는 생성기도 있습니다.',
+      'how.c2.h': 'llms.txt (선택 사항)',
+      'how.c2.p': '아직 제안 단계인 선택 파일입니다 — 구글은 Google AI 검색에 llms.txt가 필요하지 않다고 밝혔습니다. 가벼운 신호로 10점만 반영합니다. H1 이름, 인용 요약, H2 섹션, 설명이 붙은 링크를 확인하고, 페이지 내용으로 초안을 만들어 주는 생성기도 있습니다.',
       'how.c3.h': '구조화 데이터',
       'how.c3.p': 'JSON-LD를 실제로 파싱합니다. Organization, WebSite, Product, SoftwareApplication, LocalBusiness, FAQPage, HowTo와 @graph, 필수 필드까지 확인합니다.',
       'how.c4.h': '답변 우선 구조',
@@ -973,7 +1003,7 @@
       'fp.h2': '$29 AEO Fix Pack',
       'fp.lede': '이 점수를 실제 파일로 바꿔 드리는 사람이 직접 하는 감사입니다. 맞춤 llms.txt, 완성된 JSON-LD 묶음, 우선순위 작업 계획까지 — 영어와 한국어 두 언어로 고객을 응대하는 비즈니스를 위해 만듭니다.',
       'fp.b1': '경쟁 프롬프트 전수 감사: 고객이 AI에 묻는 구매 질문 20개와 지금 인용되는 경쟁사',
-      'fp.b2': '실제 페이지를 기반으로 쓴 맞춤 llms.txt (영문·국문)',
+      'fp.b2': '맞춤 llms.txt (선택 사항, 실제 페이지 기반 · 영문·국문)',
       'fp.b3': 'JSON-LD 묶음: Organization, LocalBusiness/Product, FAQPage, HowTo + hreflang·inLanguage 설정',
       'fp.b4': '효과 순서로 정리한 30일 수정 계획과 복사해 쓰는 코드 조각',
       'fp.b5': '영업일 3일 내 전달, 1회 수정 라운드 포함',
@@ -986,7 +1016,7 @@
 
       'faq.h2': '실행 전에 많이 묻는 질문들',
       'faq.q1': '점수는 어떻게 계산되나요?',
-      'faq.a1': '제공한 robots.txt, llms.txt, JSON-LD, HTML을 파싱해 4개 항목 24개 검사를 돌리고 가중치를 적용해 100점 만점으로 환산합니다. AI 크롤러 접근 30점, llms.txt 20점, 구조화 데이터 25점, 답변 우선 구조 25점입니다. 입력이 없는 항목은 총점에서 제외하고 “미검사”로 표시합니다.',
+      'faq.a1': '제공한 robots.txt, llms.txt, JSON-LD, HTML을 파싱해 4개 항목 24개 검사를 돌리고 가중치를 적용해 100점 만점으로 환산합니다. AI 크롤러 접근 30점, 구조화 데이터 30점, 답변 우선 구조 30점, llms.txt 10점입니다 — llms.txt는 아직 선택적인 신호이며 구글은 Google AI 검색에 필요하지 않다고 밝혔습니다. CORS 차단처럼 확인하지 못한 입력은 “확인 불가”로 표시할 수 있고, 그러면 리포트에 확정 점수와 가능 범위가 함께 나옵니다.',
       'faq.q2': 'AEO가 SEO를 대체하나요?',
       'faq.a2': '아닙니다. 답변 엔진도 일반 검색 색인을 통해 페이지를 발견합니다. AEO는 그 위에 “AI가 크롤링·파싱·인용할 수 있는가”를 결정하는 신호를 더합니다. 크롤러 허용, llms.txt, 구조화 데이터, 짧은 직접 답변이 그것입니다.',
       'faq.q3': 'URL 검사가 실패하는 이유는 무엇인가요?',
@@ -994,7 +1024,7 @@
       'faq.q4': '제 데이터가 어디로 업로드되나요?',
       'faq.a4': '업로드되지 않습니다. 진단은 전부 브라우저 안에서 실행됩니다. 붙여넣은 코드는 페이지를 떠나지 않고, URL 검사는 브라우저가 그 사이트로 직접 보내는 요청입니다. 계정도 서버도 저장도 없습니다.',
       'faq.q5': '한국에서 작은 사업체를 하는데 llms.txt가 필요한가요?',
-      'faq.a5': '선택 사항이고, 아직 어떤 AI 기업도 llms.txt를 반드시 읽는다고 약속하지 않았습니다. 대신 비용은 거의 없습니다. 사이트 루트에 핵심 페이지와 한 줄 설명을 담은 파일 하나면 됩니다. 한국 고객에게는 보통 네이버 Yeti·카카오 크롤러 허용, 한국 주소가 들어간 LocalBusiness JSON-LD, 서비스 페이지마다 직접 답변 문단 하나를 넣는 것이 더 큰 효과를 냅니다.',
+      'faq.a5': '선택 사항이고, 아직 어떤 AI 기업도 llms.txt를 반드시 읽는다고 약속하지 않았습니다. 구글도 Google AI 검색에 필요하지 않다고 밝혔기 때문에 이 검사기에서도 100점 중 10점만 반영합니다. 대신 비용은 거의 없습니다. 사이트 루트에 핵심 페이지와 한 줄 설명을 담은 파일 하나면 됩니다. 한국 고객에게는 보통 네이버 Yeti·카카오 크롤러 허용, 한국 주소가 들어간 LocalBusiness JSON-LD, 서비스 페이지마다 직접 답변 문단 하나를 넣는 것이 더 큰 효과를 냅니다.',
       'faq.q6': '$29에 정확히 무엇을 받나요?',
       'faq.a6': '사람이 직접 감사한 결과를 파일로 받습니다. 영문·국문 맞춤 llms.txt, 페이지 유형에 맞춘 JSON-LD 묶음, 구매 질문 20개를 다룬 경쟁 프롬프트 감사, 코드 조각이 포함된 30일 수정 계획입니다. 14일 안에 1회 수정 라운드가 포함됩니다.',
 
@@ -1006,6 +1036,7 @@
       'limits.l3': '요약 검사는 첫 4개 문단만 봅니다.',
       'limits.l4': '한국 크롤러 검사는 한국어 고객을 상대할 때만 의미가 있습니다.',
       'limits.l5': '아무것도 업로드·저장·기록하지 않습니다. 백엔드가 없습니다.',
+      'limits.l6': 'llms.txt는 아직 제안 단계의 선택 파일입니다. 구글은 Google AI 검색에 필요하지 않다고 밝혔기에 100점 중 10점만 반영합니다.',
 
       'foot.copy': 'AEO Checker — 무료, 이중언어, 브라우저에서 실행',
       'foot.limits': '한계',
@@ -1014,6 +1045,7 @@
       'state.warn': '주의',
       'state.fail': '실패',
       'state.skip': '미검사',
+      'state.unknown': '확인 불가',
       'state.allowed': '허용',
       'state.blocked': '차단',
 
@@ -1028,6 +1060,13 @@
       'rep.of': '100점 만점',
       'rep.coverage.all': '4개 항목 전부(100점)로 채점했습니다.',
       'rep.coverage.partial': '4개 항목 중 {n}개로 채점했습니다 — {list} 미확인.',
+      'rep.coverage.unknown': '4개 항목을 모두 포함했습니다 — {list}에 검증하지 못한 “확인 불가” 항목이 있습니다.',
+      'rep.range': '{lo} / 100 (가능 범위 {lo}~{hi}점 · 확인 불가 항목 제외 시)',
+      'rep.range.note': '“확인 불가” 항목은 검증하지 못해(교차 출처 차단 또는 미제공) 확정 점수에서는 0점, 가능 범위에서는 최대 점수로 계산했습니다. 직접 확인하면 하나의 정확한 점수가 됩니다.',
+      'rep.unknown.h': '직접 확인해야 할 항목',
+      'rep.unknown.crawler': '사이트 루트의 /robots.txt를 열어 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended와 네이버 Yeti, kakaotalk-scrap, Daumoa가 차단되어 있지 않은지 확인하세요.',
+      'rep.unknown.llms': '사이트 루트의 /llms.txt를 열어 파일이 있는지, H1 이름·“>” 요약·H2 섹션 1개 이상·설명이 붙은 링크 3개 이상이 들어 있는지 확인하세요.',
+      'rep.unknown.hint': '확인한 뒤 파일을 붙여넣거나 “확인 불가” 체크를 해제하고 다시 진단하면 점수가 하나로 확정됩니다.',
       'rep.source.url': '검사 대상: {url}',
       'rep.source.paste': '검사 대상: 붙여넣은 HTML',
       'rep.source.sample': '데모 샘플: {name}',
@@ -1038,7 +1077,7 @@
       'rep.gen.h': '바로 쓰는 파일',
       'rep.gen.sub': '붙여넣은 내용으로 만들었습니다. 공개 전에 이름과 링크를 고치세요.',
       'rep.gen.llms.t': 'llms.txt 초안',
-      'rep.gen.llms.p': 'llms.txt 구조(H1, 인용 요약, H2 링크 목록)를 따릅니다.',
+      'rep.gen.llms.p': 'llms.txt 구조(H1, 인용 요약, H2 링크 목록)를 따릅니다. 선택 파일이며 최대 10점입니다.',
       'rep.gen.schema.t': 'JSON-LD 템플릿',
       'rep.gen.schema.p': '선택한 스키마 유형의 유효한 JSON-LD입니다. 예시 값을 바꾸세요.',
       'rep.gen.schema.type': '스키마 유형',
@@ -1090,7 +1129,7 @@
       'cl.1': 'robots.txt가 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended를 막지 않는다',
       'cl.2': 'robots.txt에 사이트맵이 연결되어 있다',
       'cl.3': 'robots.txt에 AI 크롤러를 Allow로 명시했다',
-      'cl.4': '/llms.txt가 실제로 열린다',
+      'cl.4': '(선택 사항) /llms.txt가 실제로 열린다',
       'cl.5': 'llms.txt에 H1 이름, “>” 요약, H2 섹션 2개 이상이 있다',
       'cl.6': '유효한 JSON-LD 블록이 하나 이상 있다',
       'cl.7': 'Organization 또는 WebSite 스키마가 있다',
@@ -1133,6 +1172,9 @@
       'dt.bot.kr.some': '3개 중 {allowed}개 허용. 차단: {blocked}.',
       'dt.bot.kr.none': '세 크롤러 모두 차단: {blocked}.',
       'dt.bot.kr.yeti': '네이버 Yeti가 차단되어({blocked}) 한국 검색에 잡히지 않습니다.',
+      'dt.bot.unknown': 'robots.txt를 확인하지 못했습니다(교차 출처 차단 또는 확인 불가 표시). /robots.txt를 직접 열어 {bot} 허용 여부를 확인하세요.',
+      'dt.bot.unknown.kr': 'robots.txt를 확인하지 못했습니다. /robots.txt를 직접 열어 네이버 Yeti, kakaotalk-scrap, Daumoa 규칙을 확인하세요.',
+      'dt.llms.unknown': 'llms.txt를 확인하지 못했습니다(교차 출처 차단 또는 확인 불가 표시). /llms.txt를 브라우저에서 열어 파일 존재와 구조를 확인하세요.',
       'dt.llms.none': 'llms.txt가 없어 파일이 없는 것으로 계산했습니다.',
       'dt.llms.ok': '{chars}자, {lines}줄.',
       'dt.llms.title.ok': 'H1 제목: “{title}”.',
@@ -1185,7 +1227,7 @@
 
       'fix.bot.global': '“User-agent: {bot}” 전용 그룹에 “Allow: /”를 넣으세요. 검색 크롤러(OAI-SearchBot, PerplexityBot, Yeti)는 인용 가능 여부를, 학습 토큰(GPTBot, ClaudeBot, Google-Extended)은 콘텐츠 사용 가능 여부를 결정합니다.',
       'fix.bot.korean': '한국 고객을 상대한다면 Yeti(네이버), kakaotalk-scrap, Daumoa를 허용하세요. 네이버는 한국의 기본 검색 엔진이고, 카카오는 모든 국내 채팅방의 링크 미리보기를 만듭니다.',
-      'fix.llms.exists': '/llms.txt에 H1 이름, “>” 요약, 핵심 페이지 링크를 담은 텍스트 파일을 올리세요. 아래 생성기로 초안을 만들 수 있습니다.',
+      'fix.llms.exists': '선택 사항: /llms.txt에 H1 이름, “>” 요약, 핵심 페이지 링크를 담은 텍스트 파일을 올리세요. 최대 10점의 가벼운 신호입니다. 아래 생성기로 초안을 만들 수 있습니다.',
       'fix.llms.title': '첫 줄을 “# 사이트 이름”으로 시작하세요.',
       'fix.llms.summary': '제목 바로 아래에 인용문을 넣으세요: “> 무엇을, 누구에게, 어디서 제공하는지 한 문장.”',
       'fix.llms.sections': '링크를 H2 제목 두 개 이상으로 묶으세요. 예: “## 핵심 페이지”, “## 선택 사항”.',
@@ -1771,40 +1813,40 @@
 
     checks.push({
       id: 'llms-exists', labelKey: 'chk.llms.exists',
-      status: exists ? 'pass' : 'fail', points: exists ? 5 : 0, max: 5,
+      status: exists ? 'pass' : 'fail', points: exists ? 2 : 0, max: 2,
       detailKey: exists ? 'dt.llms.ok' : 'dt.llms.none',
       detailParams: exists ? { chars: src.trim().length, lines: lines.length } : null,
       fixKey: 'fix.llms.exists'
     });
     checks.push({
       id: 'llms-title', labelKey: 'chk.llms.title',
-      status: title ? 'pass' : 'fail', points: title ? 4 : 0, max: 4,
+      status: title ? 'pass' : 'fail', points: title ? 2 : 0, max: 2,
       detailKey: title ? 'dt.llms.title.ok' : 'dt.llms.title.no',
       detailParams: title ? { title: truncate(title, 80) } : null,
       fixKey: 'fix.llms.title'
     });
     checks.push({
       id: 'llms-summary', labelKey: 'chk.llms.summary',
-      status: summary ? 'pass' : 'fail', points: summary ? 3 : 0, max: 3,
+      status: summary ? 'pass' : 'fail', points: summary ? 2 : 0, max: 2,
       detailKey: summary ? 'dt.llms.summary.ok' : 'dt.llms.summary.no',
       detailParams: summary ? { text: truncate(summary, 100) } : null,
       fixKey: 'fix.llms.summary'
     });
-    const secPts = sections.length >= 1 ? 3 : 0;
+    const secPts = sections.length >= 1 ? 2 : 0;
     checks.push({
       id: 'llms-sections', labelKey: 'chk.llms.sections',
-      status: secPts ? 'pass' : (sections.length ? 'warn' : 'fail'),
-      points: secPts, max: 3,
-      detailKey: secPts || sections.length ? 'dt.llms.sections.ok' : 'dt.llms.sections.no',
+      status: secPts ? 'pass' : 'fail',
+      points: secPts, max: 2,
+      detailKey: secPts ? 'dt.llms.sections.ok' : 'dt.llms.sections.no',
       detailParams: sections.length ? { n: sections.length, list: truncate(sections.join(', '), 90) } : null,
       fixKey: 'fix.llms.sections'
     });
     let linkPts = 0, linkStatus = 'fail', linkKey = 'dt.llms.links.no';
-    if (links.length >= 3 && described >= 3) { linkPts = 5; linkStatus = 'pass'; linkKey = 'dt.llms.links.ok'; }
-    else if (links.length >= 1) { linkPts = 2; linkStatus = 'warn'; linkKey = 'dt.llms.links.partial'; }
+    if (links.length >= 3 && described >= 3) { linkPts = 2; linkStatus = 'pass'; linkKey = 'dt.llms.links.ok'; }
+    else if (links.length >= 1) { linkPts = 1; linkStatus = 'warn'; linkKey = 'dt.llms.links.partial'; }
     checks.push({
       id: 'llms-links', labelKey: 'chk.llms.links',
-      status: linkStatus, points: linkPts, max: 5,
+      status: linkStatus, points: linkPts, max: 2,
       detailKey: linkKey,
       detailParams: links.length ? { n: links.length, d: described } : null,
       fixKey: 'fix.llms.links'
@@ -1821,22 +1863,59 @@
       hasOptionalSection: hasOptional,
       checks: checks,
       points: points,
-      max: 20,
+      max: 10,
       status: worstStatus(checks)
     };
+  }
+
+  const LLMS_CHECK_DEFS = [
+    { id: 'llms-exists', labelKey: 'chk.llms.exists', max: 2, fixKey: 'fix.llms.exists' },
+    { id: 'llms-title', labelKey: 'chk.llms.title', max: 2, fixKey: 'fix.llms.title' },
+    { id: 'llms-summary', labelKey: 'chk.llms.summary', max: 2, fixKey: 'fix.llms.summary' },
+    { id: 'llms-sections', labelKey: 'chk.llms.sections', max: 2, fixKey: 'fix.llms.sections' },
+    { id: 'llms-links', labelKey: 'chk.llms.links', max: 2, fixKey: 'fix.llms.links' }
+  ];
+
+  function unknownCrawlerChecks() {
+    const checks = GLOBAL_BOTS.map(function (bot) {
+      return {
+        id: 'bot-' + bot.token.toLowerCase(), labelKey: bot.labelKey, status: 'unknown',
+        points: 0, max: 4, detailKey: 'dt.bot.unknown', detailParams: { bot: bot.token },
+        fixKey: null, bot: bot.token
+      };
+    });
+    checks.push({
+      id: 'bot-korean', labelKey: 'chk.bot.korean', status: 'unknown',
+      points: 0, max: 10, detailKey: 'dt.bot.unknown.kr', detailParams: null,
+      fixKey: null, bots: KOREAN_BOTS
+    });
+    return checks;
+  }
+
+  function unknownLlmsChecks() {
+    return LLMS_CHECK_DEFS.map(function (d) {
+      return {
+        id: d.id, labelKey: d.labelKey, status: 'unknown', points: 0, max: d.max,
+        detailKey: 'dt.llms.unknown', detailParams: null, fixKey: null
+      };
+    });
   }
 
   /* =========================================================
      Schema + content checks
      ========================================================= */
   function worstStatus(checks) {
-    let s = 'pass';
+    let hasWarn = false, hasUnknown = false, hasSkip = false;
     for (const c of checks) {
       if (c.status === 'fail') return 'fail';
-      if (c.status === 'warn') s = 'warn';
-      if (c.status === 'skip' && s === 'pass') s = 'skip';
+      if (c.status === 'warn') hasWarn = true;
+      if (c.status === 'unknown') hasUnknown = true;
+      if (c.status === 'skip') hasSkip = true;
     }
-    return s;
+    if (hasWarn) return 'warn';
+    if (hasUnknown) return 'unknown';
+    if (hasSkip) return 'skip';
+    return 'pass';
   }
 
   function buildSchemaChecks(page) {
@@ -1850,18 +1929,18 @@
 
     let anyStatus, anyPts, anyKey, anyParams;
     if (jl.valid > 0) {
-      anyStatus = 'pass'; anyPts = 7; anyKey = 'dt.schema.any.ok';
+      anyStatus = 'pass'; anyPts = 8; anyKey = 'dt.schema.any.ok';
       anyParams = { n: jl.valid, types: truncate(types.join(', ') || '—', 80) };
     } else if (jl.blocks > 0) {
       anyStatus = 'fail'; anyPts = 0; anyKey = 'dt.schema.any.invalid'; anyParams = { n: jl.blocks };
     } else {
       anyStatus = 'fail'; anyPts = 0; anyKey = 'dt.schema.any.none';
     }
-    checks.push({ id: 'schema-any', labelKey: 'chk.schema.any', status: anyStatus, points: anyPts, max: 7, detailKey: anyKey, detailParams: anyParams, fixKey: 'fix.schema.any' });
+    checks.push({ id: 'schema-any', labelKey: 'chk.schema.any', status: anyStatus, points: anyPts, max: 8, detailKey: anyKey, detailParams: anyParams, fixKey: 'fix.schema.any' });
 
     checks.push({
       id: 'schema-org', labelKey: 'chk.schema.org',
-      status: hasOrg ? 'pass' : 'fail', points: hasOrg ? 5 : 0, max: 5,
+      status: hasOrg ? 'pass' : 'fail', points: hasOrg ? 6 : 0, max: 6,
       detailKey: hasOrg ? 'dt.schema.org.ok' : 'dt.schema.org.no',
       detailParams: hasOrg ? { types: types.filter(function (x) { return x === 'Organization' || x === 'WebSite'; }).join(', ') } : null,
       fixKey: 'fix.schema.org'
@@ -1869,7 +1948,7 @@
 
     checks.push({
       id: 'schema-primary', labelKey: 'chk.schema.primary',
-      status: primary.length ? 'pass' : 'fail', points: primary.length ? 6 : 0, max: 6,
+      status: primary.length ? 'pass' : 'fail', points: primary.length ? 7 : 0, max: 7,
       detailKey: primary.length ? 'dt.schema.primary.ok' : 'dt.schema.primary.no',
       detailParams: primary.length ? { types: primary.join(', ') } : null,
       fixKey: 'fix.schema.primary'
@@ -1877,7 +1956,7 @@
 
     checks.push({
       id: 'schema-faq', labelKey: 'chk.schema.faq',
-      status: answer.length ? 'pass' : 'fail', points: answer.length ? 4 : 0, max: 4,
+      status: answer.length ? 'pass' : 'fail', points: answer.length ? 5 : 0, max: 5,
       detailKey: answer.length ? 'dt.schema.faq.ok' : 'dt.schema.faq.no',
       detailParams: answer.length ? { types: answer.join(', ') } : null,
       fixKey: 'fix.schema.faq'
@@ -1885,15 +1964,15 @@
 
     let fieldPts = 0, fieldStatus = 'fail', fieldKey = 'dt.schema.fields.none', fieldParams = null;
     const miss = page.missingFields || [];
-    if (hasEntities && miss.length === 0) { fieldPts = 3; fieldStatus = 'pass'; fieldKey = 'dt.schema.fields.ok'; }
+    if (hasEntities && miss.length === 0) { fieldPts = 4; fieldStatus = 'pass'; fieldKey = 'dt.schema.fields.ok'; }
     else if (miss.length > 0 && miss.length <= 2) {
-      fieldPts = 1; fieldStatus = 'warn'; fieldKey = 'dt.schema.fields.missing';
+      fieldPts = 2; fieldStatus = 'warn'; fieldKey = 'dt.schema.fields.missing';
       fieldParams = { list: truncate(miss.map(function (m) { return m.type + ': ' + m.missing.join('/'); }).join('; '), 110) };
     } else if (miss.length > 2) {
       fieldPts = 0; fieldStatus = 'fail'; fieldKey = 'dt.schema.fields.missing';
       fieldParams = { list: truncate(miss.map(function (m) { return m.type + ': ' + m.missing.join('/'); }).join('; '), 110) };
     }
-    checks.push({ id: 'schema-fields', labelKey: 'chk.schema.fields', status: fieldStatus, points: fieldPts, max: 3, detailKey: fieldKey, detailParams: fieldParams, fixKey: 'fix.schema.fields' });
+    checks.push({ id: 'schema-fields', labelKey: 'chk.schema.fields', status: fieldStatus, points: fieldPts, max: 4, detailKey: fieldKey, detailParams: fieldParams, fixKey: 'fix.schema.fields' });
 
     return checks;
   }
@@ -1903,43 +1982,43 @@
 
     let h1Status, h1Pts, h1Key, h1Params;
     if (page.h1.length === 1) {
-      h1Status = 'pass'; h1Pts = 4; h1Key = 'dt.h1.ok'; h1Params = { text: truncate(page.h1[0], 80) };
+      h1Status = 'pass'; h1Pts = 5; h1Key = 'dt.h1.ok'; h1Params = { text: truncate(page.h1[0], 80) };
     } else if (page.h1.length > 1) {
       h1Status = 'fail'; h1Pts = 0; h1Key = 'dt.h1.many'; h1Params = { n: page.h1.length, text: truncate(page.h1[0], 60) };
     } else {
       h1Status = 'fail'; h1Pts = 0; h1Key = 'dt.h1.none';
     }
-    checks.push({ id: 'h1', labelKey: 'chk.h1', status: h1Status, points: h1Pts, max: 4, detailKey: h1Key, detailParams: h1Params, fixKey: 'fix.h1' });
+    checks.push({ id: 'h1', labelKey: 'chk.h1', status: h1Status, points: h1Pts, max: 5, detailKey: h1Key, detailParams: h1Params, fixKey: 'fix.h1' });
 
     const q = page.questionH2Count, n = page.h2.length;
     const pct = Math.round(page.questionRatio * 100);
     let h2Status, h2Pts, h2Key;
-    if (q >= 2 && page.questionRatio >= 0.4) { h2Status = 'pass'; h2Pts = 4; h2Key = 'dt.h2q.ok'; }
+    if (q >= 2 && page.questionRatio >= 0.4) { h2Status = 'pass'; h2Pts = 5; h2Key = 'dt.h2q.ok'; }
     else if (q >= 1 && page.questionRatio >= 0.2) { h2Status = 'warn'; h2Pts = 2; h2Key = 'dt.h2q.low'; }
     else { h2Status = 'fail'; h2Pts = 0; h2Key = n ? 'dt.h2q.none' : 'dt.h2q.none'; }
-    checks.push({ id: 'h2q', labelKey: 'chk.h2q', status: h2Status, points: h2Pts, max: 4, detailKey: h2Key, detailParams: { q: q, n: n, pct: pct }, fixKey: 'fix.h2q' });
+    checks.push({ id: 'h2q', labelKey: 'chk.h2q', status: h2Status, points: h2Pts, max: 5, detailKey: h2Key, detailParams: { q: q, n: n, pct: pct }, fixKey: 'fix.h2q' });
 
     let dStatus, dPts, dKey, dParams;
     const dl = page.descriptionLength;
-    if (dl >= 50 && dl <= 160) { dStatus = 'pass'; dPts = 4; dKey = 'dt.desc.ok'; dParams = { n: dl, text: truncate(page.description, 90) }; }
+    if (dl >= 50 && dl <= 160) { dStatus = 'pass'; dPts = 5; dKey = 'dt.desc.ok'; dParams = { n: dl, text: truncate(page.description, 90) }; }
     else if (dl > 0 && dl < 50) { dStatus = 'warn'; dPts = 2; dKey = 'dt.desc.short'; dParams = { n: dl }; }
     else if (dl > 160) { dStatus = 'warn'; dPts = 2; dKey = 'dt.desc.long'; dParams = { n: dl }; }
     else { dStatus = 'fail'; dPts = 0; dKey = 'dt.desc.none'; }
-    checks.push({ id: 'meta-desc', labelKey: 'chk.meta-desc', status: dStatus, points: dPts, max: 4, detailKey: dKey, detailParams: dParams, fixKey: 'fix.meta-desc' });
+    checks.push({ id: 'meta-desc', labelKey: 'chk.meta-desc', status: dStatus, points: dPts, max: 5, detailKey: dKey, detailParams: dParams, fixKey: 'fix.meta-desc' });
 
     checks.push({
       id: 'canonical', labelKey: 'chk.canonical',
-      status: page.canonical ? 'pass' : 'fail', points: page.canonical ? 3 : 0, max: 3,
+      status: page.canonical ? 'pass' : 'fail', points: page.canonical ? 4 : 0, max: 4,
       detailKey: page.canonical ? 'dt.canonical.ok' : 'dt.canonical.no',
       detailParams: page.canonical ? { url: truncate(page.canonical, 90) } : null,
       fixKey: 'fix.canonical'
     });
 
     let sStatus, sPts, sKey, sParams;
-    if (page.summaryWords >= 25) { sStatus = 'pass'; sPts = 4; sKey = 'dt.summary.ok'; sParams = { n: page.summaryWords, text: truncate(page.summaryText, 90) }; }
+    if (page.summaryWords >= 25) { sStatus = 'pass'; sPts = 5; sKey = 'dt.summary.ok'; sParams = { n: page.summaryWords, text: truncate(page.summaryText, 90) }; }
     else if (page.summaryWords > 0) { sStatus = 'warn'; sPts = 2; sKey = 'dt.summary.short'; sParams = { n: page.summaryWords }; }
     else { sStatus = 'fail'; sPts = 0; sKey = 'dt.summary.no'; }
-    checks.push({ id: 'summary', labelKey: 'chk.summary', status: sStatus, points: sPts, max: 4, detailKey: sKey, detailParams: sParams, fixKey: 'fix.summary' });
+    checks.push({ id: 'summary', labelKey: 'chk.summary', status: sStatus, points: sPts, max: 5, detailKey: sKey, detailParams: sParams, fixKey: 'fix.summary' });
 
     let wStatus, wPts, wKey;
     const korean = (page.lang || '').toLowerCase().indexOf('ko') === 0;
@@ -1974,8 +2053,10 @@
   function scoreReport(input) {
     input = input || {};
     const html = typeof input.html === 'string' && input.html.trim() ? input.html : null;
-    const robots = typeof input.robotsTxt === 'string' ? input.robotsTxt : null;
-    const llms = typeof input.llmsTxt === 'string' ? input.llmsTxt : null;
+    const robotsUnknown = !!input.robotsUnknown;
+    const llmsUnknown = !!input.llmsUnknown;
+    const robots = (!robotsUnknown && typeof input.robotsTxt === 'string') ? input.robotsTxt : null;
+    const llms = (!llmsUnknown && typeof input.llmsTxt === 'string') ? input.llmsTxt : null;
 
     const page = html !== null ? analyzeHtml(html) : null;
     const crawler = robots !== null ? evaluateCrawlerAccess(robots) : null;
@@ -1983,56 +2064,86 @@
 
     const categories = [];
 
-    if (crawler) {
+    if (robotsUnknown) {
       categories.push({
         id: 'crawler', labelKey: 'how.c1.h', weight: WEIGHTS.crawler,
-        earned: crawler.points, max: WEIGHTS.crawler,
+        earned: 0, max: WEIGHTS.crawler, unknownMax: WEIGHTS.crawler,
+        status: 'unknown', checks: unknownCrawlerChecks()
+      });
+    } else if (crawler) {
+      categories.push({
+        id: 'crawler', labelKey: 'how.c1.h', weight: WEIGHTS.crawler,
+        earned: crawler.points, max: WEIGHTS.crawler, unknownMax: 0,
         status: worstStatus(crawler.checks), checks: crawler.checks
       });
     } else {
-      categories.push({ id: 'crawler', labelKey: 'how.c1.h', weight: WEIGHTS.crawler, earned: 0, max: WEIGHTS.crawler, status: 'skip', skipped: true, checks: [] });
+      categories.push({ id: 'crawler', labelKey: 'how.c1.h', weight: WEIGHTS.crawler, earned: 0, max: WEIGHTS.crawler, unknownMax: 0, status: 'skip', skipped: true, checks: [] });
     }
 
-    if (llmsInfo) {
+    if (llmsUnknown) {
       categories.push({
         id: 'llms', labelKey: 'how.c2.h', weight: WEIGHTS.llms,
-        earned: llmsInfo.points, max: WEIGHTS.llms,
+        earned: 0, max: WEIGHTS.llms, unknownMax: WEIGHTS.llms,
+        status: 'unknown', checks: unknownLlmsChecks()
+      });
+    } else if (llmsInfo) {
+      categories.push({
+        id: 'llms', labelKey: 'how.c2.h', weight: WEIGHTS.llms,
+        earned: llmsInfo.points, max: WEIGHTS.llms, unknownMax: 0,
         status: worstStatus(llmsInfo.checks), checks: llmsInfo.checks
       });
     } else {
-      categories.push({ id: 'llms', labelKey: 'how.c2.h', weight: WEIGHTS.llms, earned: 0, max: WEIGHTS.llms, status: 'skip', skipped: true, checks: [] });
+      categories.push({ id: 'llms', labelKey: 'how.c2.h', weight: WEIGHTS.llms, earned: 0, max: WEIGHTS.llms, unknownMax: 0, status: 'skip', skipped: true, checks: [] });
     }
 
     if (page) {
       const schemaChecks = buildSchemaChecks(page);
       categories.push({
         id: 'schema', labelKey: 'how.c3.h', weight: WEIGHTS.schema,
-        earned: schemaChecks.reduce(function (a, c) { return a + c.points; }, 0), max: WEIGHTS.schema,
+        earned: schemaChecks.reduce(function (a, c) { return a + c.points; }, 0), max: WEIGHTS.schema, unknownMax: 0,
         status: worstStatus(schemaChecks), checks: schemaChecks
       });
       const contentChecks = buildContentChecks(page);
       categories.push({
         id: 'content', labelKey: 'how.c4.h', weight: WEIGHTS.content,
-        earned: contentChecks.reduce(function (a, c) { return a + c.points; }, 0), max: WEIGHTS.content,
+        earned: contentChecks.reduce(function (a, c) { return a + c.points; }, 0), max: WEIGHTS.content, unknownMax: 0,
         status: worstStatus(contentChecks), checks: contentChecks
       });
     } else {
-      categories.push({ id: 'schema', labelKey: 'how.c3.h', weight: WEIGHTS.schema, earned: 0, max: WEIGHTS.schema, status: 'skip', skipped: true, checks: [] });
-      categories.push({ id: 'content', labelKey: 'how.c4.h', weight: WEIGHTS.content, earned: 0, max: WEIGHTS.content, status: 'skip', skipped: true, checks: [] });
+      categories.push({ id: 'schema', labelKey: 'how.c3.h', weight: WEIGHTS.schema, earned: 0, max: WEIGHTS.schema, unknownMax: 0, status: 'skip', skipped: true, checks: [] });
+      categories.push({ id: 'content', labelKey: 'how.c4.h', weight: WEIGHTS.content, earned: 0, max: WEIGHTS.content, unknownMax: 0, status: 'skip', skipped: true, checks: [] });
     }
 
+    let unknownMax = 0;
     for (const c of categories) {
+      c.unknownMax = c.unknownMax || 0;
+      c.verifiedMax = c.max - c.unknownMax;
       c.earned = Math.max(0, Math.min(c.max, c.earned));
-      if (!c.skipped) c.status = c.earned === c.max ? 'pass' : (worstStatus(c.checks) === 'pass' ? 'warn' : worstStatus(c.checks));
+      if (!c.skipped) {
+        const w = worstStatus(c.checks);
+        if (c.unknownMax > 0) {
+          c.status = (w === 'fail' || w === 'warn') ? w : 'unknown';
+        } else {
+          c.status = c.earned === c.max ? 'pass' : (w === 'pass' ? 'warn' : w);
+        }
+      }
+      if (c.unknownMax > 0) unknownMax += c.unknownMax;
     }
 
     const scored = categories.filter(function (c) { return !c.skipped; });
     const available = scored.reduce(function (a, c) { return a + c.max; }, 0);
+    const verifiedMax = scored.reduce(function (a, c) { return a + c.verifiedMax; }, 0);
     const earned = scored.reduce(function (a, c) { return a + c.earned; }, 0);
-    const score = available > 0 ? Math.max(0, Math.min(100, Math.round(100 * earned / available))) : null;
+    const hasUnknown = unknownMax > 0;
+    const score = (available > 0 && verifiedMax > 0)
+      ? Math.max(0, Math.min(100, Math.round(100 * earned / available)))
+      : null;
+    const rangeHigh = (hasUnknown && score != null)
+      ? Math.max(score, Math.min(100, Math.round(100 * (earned + unknownMax) / available)))
+      : score;
     let grade = classifyGrade(score);
-    // A whole failing category contradicts an "AI-search ready" grade.
-    if (grade.key === 'a' && scored.some(function (c) { return c.status === 'fail'; })) {
+    // A failing category or unverified checks contradict an "AI-search ready" grade.
+    if (grade.key === 'a' && (hasUnknown || scored.some(function (c) { return c.status === 'fail'; }))) {
       grade = { key: 'b', tone: 'good', letter: 'B' };
     }
 
@@ -2061,6 +2172,10 @@
       grade: grade,
       earned: earned,
       available: available,
+      unknownMax: unknownMax,
+      hasUnknown: hasUnknown,
+      range: hasUnknown ? { low: score, high: rangeHigh } : null,
+      unknown: categories.filter(function (c) { return c.unknownMax > 0; }).map(function (c) { return c.id; }),
       categories: categories,
       actions: actions.slice(0, 8),
       skipped: categories.filter(function (c) { return c.skipped; }).map(function (c) { return c.labelKey; }),
@@ -2086,15 +2201,15 @@
     { id: 'cl1', cat: 'crawler', points: 18, key: 'cl.1', fixKey: 'fix.bot.global', fixParams: { bot: 'GPTBot' } },
     { id: 'cl2', cat: 'crawler', points: 6, key: 'cl.2', fixKey: 'fix.llms.sections' },
     { id: 'cl3', cat: 'crawler', points: 6, key: 'cl.3', fixKey: 'fix.bot.global', fixParams: { bot: 'GPTBot' } },
-    { id: 'cl4', cat: 'llms', points: 8, key: 'cl.4', fixKey: 'fix.llms.exists' },
-    { id: 'cl5', cat: 'llms', points: 12, key: 'cl.5', fixKey: 'fix.llms.summary' },
-    { id: 'cl6', cat: 'schema', points: 8, key: 'cl.6', fixKey: 'fix.schema.any' },
-    { id: 'cl7', cat: 'schema', points: 6, key: 'cl.7', fixKey: 'fix.schema.org' },
-    { id: 'cl8', cat: 'schema', points: 11, key: 'cl.8', fixKey: 'fix.schema.faq' },
-    { id: 'cl9', cat: 'content', points: 6, key: 'cl.9', fixKey: 'fix.h1' },
-    { id: 'cl10', cat: 'content', points: 7, key: 'cl.10', fixKey: 'fix.h2q' },
-    { id: 'cl11', cat: 'content', points: 6, key: 'cl.11', fixKey: 'fix.meta-desc' },
-    { id: 'cl12', cat: 'content', points: 6, key: 'cl.12', fixKey: 'fix.summary' }
+    { id: 'cl4', cat: 'llms', points: 4, key: 'cl.4', fixKey: 'fix.llms.exists' },
+    { id: 'cl5', cat: 'llms', points: 6, key: 'cl.5', fixKey: 'fix.llms.summary' },
+    { id: 'cl6', cat: 'schema', points: 10, key: 'cl.6', fixKey: 'fix.schema.any' },
+    { id: 'cl7', cat: 'schema', points: 7, key: 'cl.7', fixKey: 'fix.schema.org' },
+    { id: 'cl8', cat: 'schema', points: 13, key: 'cl.8', fixKey: 'fix.schema.faq' },
+    { id: 'cl9', cat: 'content', points: 7, key: 'cl.9', fixKey: 'fix.h1' },
+    { id: 'cl10', cat: 'content', points: 8, key: 'cl.10', fixKey: 'fix.h2q' },
+    { id: 'cl11', cat: 'content', points: 7, key: 'cl.11', fixKey: 'fix.meta-desc' },
+    { id: 'cl12', cat: 'content', points: 8, key: 'cl.12', fixKey: 'fix.summary' }
   ];
 
   const CAT_LABELS = { crawler: 'how.c1.h', llms: 'how.c2.h', schema: 'how.c3.h', content: 'how.c4.h' };
@@ -2270,7 +2385,9 @@
 
   function pctOf(cat) {
     if (!cat || !cat.max) return 0;
-    return Math.max(0, Math.min(100, Math.round(100 * cat.earned / cat.max)));
+    const denom = cat.unknownMax ? (cat.max - cat.unknownMax) : cat.max;
+    if (!denom) return 0;
+    return Math.max(0, Math.min(100, Math.round(100 * cat.earned / denom)));
   }
 
   function renderReport(report) {
@@ -2306,8 +2423,15 @@
     const skippedNames = (report.skipped || []).map(function (k) { return t(k); });
     if (skippedNames.length) {
       html += '<p class="report-meta">' + escapeHtml(t('rep.coverage.partial', { n: 4 - skippedNames.length, list: skippedNames.join(', ') })) + '</p>';
+    } else if (report.hasUnknown && report.unknown && report.unknown.length) {
+      const unkNames = report.unknown.map(function (id) { return t(CAT_LABELS[id] || ('how.' + id + '.h')); });
+      html += '<p class="report-meta">' + escapeHtml(t('rep.coverage.unknown', { list: unkNames.join(', ') })) + '</p>';
     } else {
       html += '<p class="report-meta">' + escapeHtml(t('rep.coverage.all')) + '</p>';
+    }
+    if (report.hasUnknown && report.range && report.range.low != null) {
+      html += '<p class="report-range">' + escapeHtml(t('rep.range', { lo: report.range.low, hi: report.range.high })) + '</p>';
+      html += '<p class="report-meta">' + escapeHtml(t('rep.range.note')) + '</p>';
     }
 
     html += '<div class="report-tools">';
@@ -2319,26 +2443,42 @@
     html += '<div class="cats">';
     for (const cat of report.categories) {
       const pct = cat.skipped ? 0 : pctOf(cat);
-      const barClass = cat.status === 'fail' ? 'bad' : (cat.status === 'warn' ? 'warn' : '');
+      const barClass = cat.status === 'fail' ? 'bad' : (cat.status === 'warn' ? 'warn' : (cat.status === 'unknown' ? 'unknown' : ''));
+      let catPts;
+      if (cat.skipped) catPts = t('state.skip');
+      else if (cat.unknownMax && cat.unknownMax >= cat.max) catPts = t('state.unknown') + ' · ' + cat.max;
+      else if (cat.unknownMax) catPts = cat.earned + ' / ' + (cat.max - cat.unknownMax) + ' + ' + cat.unknownMax + ' ' + t('state.unknown');
+      else catPts = cat.earned + ' / ' + cat.max;
       html += '<article class="cat">';
       html += '<div class="cat-head"><h3>' + escapeHtml(t(cat.labelKey)) + '</h3>';
-      html += '<span class="cat-pts">' + (cat.skipped ? escapeHtml(t('state.skip')) : escapeHtml(cat.earned + ' / ' + cat.max)) + '</span></div>';
+      html += '<span class="cat-pts">' + escapeHtml(catPts) + '</span></div>';
       html += '<div class="bar ' + barClass + '"><i style="width:' + pct + '%"></i></div>';
       if (cat.skipped) {
         html += '<p class="check-detail">' + escapeHtml(t('state.skip')) + '</p>';
       } else {
         html += '<ul class="checks">';
         for (const ch of cat.checks) {
+          const ptsText = ch.status === 'unknown' ? ('?/' + ch.max) : (ch.points + '/' + ch.max);
           html += '<li class="check ' + ch.status + '"><span class="mark" aria-hidden="true"></span><div>';
           html += '<p class="check-label">' + escapeHtml(t(ch.labelKey, ch.labelParams)) + '</p>';
           html += '<p class="check-detail">' + escapeHtml(t(ch.detailKey, ch.detailParams)) + '</p>';
-          html += '</div><span class="check-pts">' + escapeHtml(ch.points + '/' + ch.max) + '</span></li>';
+          html += '</div><span class="check-pts">' + escapeHtml(ptsText) + '</span></li>';
         }
         html += '</ul>';
       }
       html += '</article>';
     }
     html += '</div>';
+
+    if (report.hasUnknown && report.unknown && report.unknown.length) {
+      html += '<div class="unknown-box"><h3>' + escapeHtml(t('rep.unknown.h')) + '</h3><ul>';
+      for (const id of report.unknown) {
+        const catKey = CAT_LABELS[id] || ('how.' + id + '.h');
+        const instKey = 'rep.unknown.' + id;
+        html += '<li><strong>' + escapeHtml(t(catKey)) + '</strong> — ' + escapeHtml(t(instKey)) + '</li>';
+      }
+      html += '</ul><p class="check-detail">' + escapeHtml(t('rep.unknown.hint')) + '</p></div>';
+    }
 
     html += '<div class="actions"><h3>' + escapeHtml(t('rep.actions.h')) + '</h3>';
     html += '<p class="sub">' + escapeHtml(t('rep.actions.sub')) + '</p>';
@@ -2394,12 +2534,28 @@
     const lines = [];
     lines.push(t('rep.reportTitle', { score: report.score == null ? '—' : report.score }));
     lines.push(t('grade.' + report.grade.key));
+    if (report.hasUnknown && report.range && report.range.low != null) {
+      lines.push(t('rep.range', { lo: report.range.low, hi: report.range.high }));
+    }
     lines.push('');
     for (const cat of report.categories) {
-      lines.push('[' + t(cat.labelKey) + '] ' + (cat.skipped ? t('state.skip') : cat.earned + '/' + cat.max));
+      let catText;
+      if (cat.skipped) catText = t('state.skip');
+      else if (cat.unknownMax && cat.unknownMax >= cat.max) catText = t('state.unknown') + ' (' + cat.max + ')';
+      else if (cat.unknownMax) catText = cat.earned + '/' + (cat.max - cat.unknownMax) + ' + ' + cat.unknownMax + ' ' + t('state.unknown');
+      else catText = cat.earned + '/' + cat.max;
+      lines.push('[' + t(cat.labelKey) + '] ' + catText);
       for (const ch of cat.checks) {
         lines.push('  - ' + t('state.' + ch.status) + ': ' + t(ch.labelKey) + ' — ' + t(ch.detailKey, ch.detailParams));
       }
+    }
+    if (report.hasUnknown && report.unknown && report.unknown.length) {
+      lines.push('');
+      lines.push(t('rep.unknown.h'));
+      report.unknown.forEach(function (id) {
+        const catKey = CAT_LABELS[id] || ('how.' + id + '.h');
+        lines.push('  - ' + t(catKey) + ': ' + t('rep.unknown.' + id));
+      });
     }
     if (report.actions.length) {
       lines.push('');
@@ -2837,17 +2993,23 @@
       const llmsUrl = norm.origin + '/llms.txt';
       const tryFile = function (u) {
         return fetchWithTimeout(proxied(u, proxy)).then(function (r) {
-          if (r.status === 404) return '';
-          if (!r.ok) return null;
-          return r.text();
-        }).catch(function () { return null; });
+          if (r.status === 404 || r.status === 410) return { text: '', unknown: false };
+          if (!r.ok) return { text: null, unknown: true };
+          return r.text().then(function (txt) {
+            return { text: txt, unknown: false };
+          }, function () {
+            return { text: null, unknown: true };
+          });
+        }).catch(function () { return { text: null, unknown: true }; });
       };
       return Promise.all([tryFile(robotsUrl), tryFile(llmsUrl)]).then(function (files) {
         setProgress(t('prog.fetchOk'));
         return runAudit({
           html: html,
-          robotsTxt: files[0],
-          llmsTxt: files[1],
+          robotsTxt: files[0].text,
+          llmsTxt: files[1].text,
+          robotsUnknown: files[0].unknown,
+          llmsUnknown: files[1].unknown,
           meta: { source: 'url', url: norm.url }
         });
       });
@@ -3003,11 +3165,15 @@
       pasteRun.addEventListener('click', function () {
         const html = $('#html-input').value;
         if (!html.trim()) { setProgress(t('err.emptyHtml'), 'error'); return; }
+        const robotsUnknown = !!($('#robots-unknown') && $('#robots-unknown').checked);
+        const llmsUnknown = !!($('#llms-unknown') && $('#llms-unknown').checked);
         setProgress(t('prog.paste'));
         runAudit({
           html: html,
-          robotsTxt: $('#robots-input').value,
-          llmsTxt: $('#llms-input').value,
+          robotsTxt: robotsUnknown ? null : $('#robots-input').value,
+          llmsTxt: llmsUnknown ? null : $('#llms-input').value,
+          robotsUnknown: robotsUnknown,
+          llmsUnknown: llmsUnknown,
           meta: { source: 'paste' }
         });
       });
@@ -3019,6 +3185,10 @@
           const el = document.getElementById(id);
           if (el) el.value = '';
         });
+        ['robots-unknown', 'llms-unknown'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.checked = false;
+        });
         setProgress('');
       });
     }
@@ -3028,8 +3198,14 @@
       b.addEventListener('click', function () {
         const kind = b.getAttribute('data-fill');
         if (kind === 'html') $('#html-input').value = SAAS_HTML;
-        if (kind === 'robots') $('#robots-input').value = SAAS_ROBOTS;
-        if (kind === 'llms') $('#llms-input').value = SAAS_LLMS;
+        if (kind === 'robots') {
+          $('#robots-input').value = SAAS_ROBOTS;
+          const u = $('#robots-unknown'); if (u) u.checked = false;
+        }
+        if (kind === 'llms') {
+          $('#llms-input').value = SAAS_LLMS;
+          const u = $('#llms-unknown'); if (u) u.checked = false;
+        }
       });
     });
 
@@ -3067,6 +3243,10 @@
         $('#html-input').value = s.html;
         $('#robots-input').value = s.robotsTxt;
         $('#llms-input').value = s.llmsTxt;
+        ['robots-unknown', 'llms-unknown'].forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.checked = false;
+        });
         runAudit({
           html: s.html, robotsTxt: s.robotsTxt, llmsTxt: s.llmsTxt,
           meta: { source: 'sample', sampleNameKey: s.nameKey }
@@ -3172,7 +3352,7 @@
      Export
      ========================================================= */
   const AEO = {
-    version: '1.0.0',
+    version: '1.1.0',
     CONFIG: CONFIG,
     WEIGHTS: WEIGHTS,
     I18N: I18N,

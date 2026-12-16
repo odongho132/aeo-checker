@@ -15,7 +15,7 @@
  *   3. AI crawler + Korean crawler evaluation and point ceilings
  *   4. HTML analysis (head, headings, JSON-LD @graph, hreflang, summary, word count)
  *   5. llms.txt structure analysis
- *   6. Score report: sample scores, skipped categories, boundaries, grade cap, actions
+ *   6. Score report: sample scores, skipped categories, unknown/range scoring, grade cap, actions
  *   7. Checklist scoring
  *   8. Generators (llms.txt round-trip, JSON-LD validity per type, localization)
  *   9. Escaping and XSS safety in rendered reports
@@ -97,7 +97,7 @@ if (!A) {
   console.error('FATAL: app did not boot');
   process.exit(1);
 }
-eq(A.version, '1.0.0', 'version');
+eq(A.version, '1.1.0', 'version');
 eq(typeof A.scoreReport, 'function', 'scoreReport exported');
 eq(A.SAMPLES.length, 4, 'four sample datasets');
 eq(typeof doc.querySelector('#sample-grid'), 'object', 'sample grid rendered');
@@ -150,6 +150,20 @@ eq(koDom.window.AEO.getLang(), 'ko', '?lang=ko overrides detection');
 eq(koDom.window.document.documentElement.getAttribute('lang'), 'ko', '?lang=ko sets html lang');
 const koDom2 = boot('');
 eq(koDom2.window.AEO.getLang(), 'en', 'fresh profile defaults to en');
+
+section('1b. Weights and llms.txt messaging');
+eq(A.WEIGHTS.crawler, 30, 'crawler weight is 30');
+eq(A.WEIGHTS.llms, 10, 'llms.txt weight is 10');
+eq(A.WEIGHTS.schema, 30, 'structured data weight is 30');
+eq(A.WEIGHTS.content, 30, 'answer-first content weight is 30');
+eq(A.WEIGHTS.crawler + A.WEIGHTS.llms + A.WEIGHTS.schema + A.WEIGHTS.content, 100, 'weights sum to 100');
+ok(/optional/i.test(A.I18N.en['how.c2.h']), 'English llms.txt category is labelled optional');
+ok(/선택/.test(A.I18N.ko['how.c2.h']), 'Korean llms.txt category is labelled optional');
+ok(/Google/.test(A.I18N.en['how.c2.p']) && /10 points/.test(A.I18N.en['how.c2.p']), 'English llms.txt copy cites Google and the 10-point weight');
+ok(/구글/.test(A.I18N.ko['how.c2.p']) && /10점/.test(A.I18N.ko['how.c2.p']), 'Korean llms.txt copy cites Google and the 10-point weight');
+ok(html.indexOf('llms.txt 20') === -1 && html.indexOf('llms.txt 20점') === -1, 'no stale llms.txt 20-point copy remains in the page');
+ok(html.indexOf('llms.txt 10') !== -1, 'static JSON-LD FAQ states the new 10-point llms.txt weight');
+ok(html.indexOf('20 pts') === -1 && html.indexOf('25 pts') === -1, 'static category point badges show 30/10/30/30');
 
 /* =========================================================
    2. robots.txt parsing
@@ -307,7 +321,8 @@ eq(A.analyzeHtml('   ').ok, false, 'empty HTML rejected');
    ========================================================= */
 section('5. llms.txt analysis');
 const lSaas = A.analyzeLlmsTxt(saas.llmsTxt);
-eq(lSaas.points, 20, 'complete llms.txt scores 20');
+eq(lSaas.points, 10, 'complete llms.txt scores 10');
+eq(lSaas.max, 10, 'llms.txt category max is 10');
 eq(lSaas.title, 'Northwind Analytics', 'H1 title read');
 ok(lSaas.summary.length > 20, 'blockquote summary read');
 eq(lSaas.sections.length, 2, 'two H2 sections');
@@ -321,13 +336,13 @@ eq(lEmpty.points, 0, 'missing llms.txt scores 0');
 eq(lEmpty.checks[0].status, 'fail', 'missing file fails the exists check');
 
 const lNoTitle = A.analyzeLlmsTxt('> summary only\n\n- [a](https://a.example): desc');
-eq(lNoTitle.checks[1].points, 0, 'missing H1 costs 4 points');
-eq(lNoTitle.points, 10, 'summary + one described link = 5 + 3 + 2');
+eq(lNoTitle.checks[1].points, 0, 'missing H1 costs 2 points');
+eq(lNoTitle.points, 5, 'summary + one described link = 2 + 2 + 1');
 
 const lBare = A.analyzeLlmsTxt('# Site\n\n> Sum\n\n## Pages\n\n- [A](https://a.example)\n- [B](https://b.example)\n- [C](https://c.example)');
-eq(lBare.checks[4].points, 2, 'links without descriptions earn partial points');
+eq(lBare.checks[4].points, 1, 'links without descriptions earn partial points');
 eq(lBare.checks[4].status, 'warn', 'links without descriptions warn');
-eq(A.analyzeLlmsTxt('# Only a title').points, 9, 'title-only file: 5+4');
+eq(A.analyzeLlmsTxt('# Only a title').points, 4, 'title-only file: 2+2');
 
 const lBom = A.analyzeLlmsTxt('\uFEFF# Site\n\n> Sum');
 eq(lBom.title, 'Site', 'BOM is stripped before parsing');
@@ -341,17 +356,20 @@ eq(repSaas.score, 100, 'SaaS sample scores 100');
 eq(repSaas.grade.key, 'a', 'SaaS grade A');
 eq(repSaas.categories.length, 4, 'four categories in the report');
 eq(repSaas.actions.length, 0, 'no actions for a perfect score');
-eq(repSaas.categories.map((c) => c.max).join(','), '30,20,25,25', 'category maxima');
+eq(repSaas.categories.map((c) => c.max).join(','), '30,10,30,30', 'category maxima');
 eq(repSaas.categories.reduce((a, c) => a + c.max, 0), 100, 'weights sum to 100');
+eq(repSaas.hasUnknown, false, 'no unknown flag on a complete report');
+eq(repSaas.range, null, 'no range on a complete report');
+eq(repSaas.score, repSaas.earned, 'confirmed score equals earned points when all categories pass');
 
 const repEcom = A.scoreReport({ html: ecom.html, robotsTxt: ecom.robotsTxt, llmsTxt: ecom.llmsTxt });
-eq(repEcom.score, 48, 'e-commerce sample scores 48');
+eq(repEcom.score, 54, 'e-commerce sample scores 54');
 eq(repEcom.grade.key, 'd', 'e-commerce grade D');
 ok(repEcom.actions.length > 0, 'e-commerce has fix actions');
 eq(repEcom.actions[0].gain >= repEcom.actions[repEcom.actions.length - 1].gain, true, 'actions sorted by recoverable points');
 
 const repClinic = A.scoreReport({ html: clinic.html, robotsTxt: clinic.robotsTxt, llmsTxt: clinic.llmsTxt });
-eq(repClinic.score, 28, 'Korean clinic sample scores 28');
+eq(repClinic.score, 29, 'Korean clinic sample scores 29');
 eq(repClinic.grade.key, 'e', 'clinic grade E');
 
 const repKo = A.scoreReport({ html: kocom.html, robotsTxt: kocom.robotsTxt, llmsTxt: kocom.llmsTxt });
@@ -379,10 +397,11 @@ eq(capped.score, 90, 'blocking Yeti on an otherwise perfect site costs 10 points
 eq(capped.grade.key, 'b', 'a failing category holds the grade at B even at 90');
 
 const htmlOnly = A.scoreReport({ html: saas.html });
-eq(htmlOnly.available, 50, 'only schema and content are scored without robots/llms');
+eq(htmlOnly.available, 60, 'only schema and content are scored without robots/llms');
 eq(htmlOnly.score, 100, 'score is normalised to the available weight');
 eq(htmlOnly.skipped.length, 2, 'two categories reported as not checked');
 eq(htmlOnly.categories.filter((c) => c.skipped).length, 2, 'skipped categories flagged');
+eq(htmlOnly.hasUnknown, false, 'undefined files stay skipped, not unknown');
 
 const nothing = A.scoreReport({});
 eq(nothing.score, null, 'no input gives no score');
@@ -390,7 +409,63 @@ eq(nothing.grade.key, 'none', 'no-input grade');
 eq(nothing.available, 0, 'no available points');
 
 const emptyFiles = A.scoreReport({ robotsTxt: '', llmsTxt: '' });
-eq(emptyFiles.score, 46, 'robots-only-empty report scores 23/50 -> 46');
+eq(emptyFiles.score, 58, 'empty files: robots 23/30 + llms 0/10 -> 23/40 -> 58');
+
+// Unknown / 확인 불가 state and score range
+section('6c. Unknown (확인 불가) scoring');
+const unknownHtmlOnly = A.scoreReport({ html: saas.html, robotsUnknown: true, llmsUnknown: true });
+eq(unknownHtmlOnly.score, 60, 'HTML-only with unknown files: confirmed score = earned schema+content (60)');
+eq(unknownHtmlOnly.hasUnknown, true, 'unknown flag reported');
+eq(unknownHtmlOnly.unknownMax, 40, 'unknown max = robots 30 + llms 10');
+eq(unknownHtmlOnly.range.low, 60, 'range low = confirmed score');
+eq(unknownHtmlOnly.range.high, 100, 'range high = confirmed + unknown points');
+eq(unknownHtmlOnly.unknown.join(','), 'crawler,llms', 'unknown categories listed');
+eq(unknownHtmlOnly.skipped.length, 0, 'unknown categories are not skipped');
+eq(unknownHtmlOnly.actions.length, 0, 'unknown checks produce no fix actions');
+eq(unknownHtmlOnly.grade.key, 'c', 'confirmed 60 grades C');
+const unknownAt90 = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsUnknown: true });
+eq(unknownAt90.score, 90, 'perfect site with unknown llms.txt: confirmed 90');
+eq(unknownAt90.range.high, 100, 'unknown llms.txt could lift 90 to 100');
+eq(unknownAt90.grade.key, 'b', 'A is capped to B while checks are unverified');
+const unknownLlmsCat = unknownHtmlOnly.categories.find((c) => c.id === 'llms');
+eq(unknownLlmsCat.status, 'unknown', 'unknown category status');
+eq(unknownLlmsCat.checks.length, 5, 'llms checks still rendered for unknown');
+ok(unknownLlmsCat.checks.every((ch) => ch.status === 'unknown' && ch.points === 0 && ch.max === 2), 'every llms check marked unknown, 0 of 2 points');
+eq(unknownLlmsCat.earned, 0, 'unknown category earns 0 confirmed points');
+eq(unknownLlmsCat.unknownMax, 10, 'unknown category records its 10-point potential');
+const unknownCrawlerCat = unknownHtmlOnly.categories.find((c) => c.id === 'crawler');
+eq(unknownCrawlerCat.checks.length, 6, 'crawler checks still rendered for unknown');
+ok(unknownCrawlerCat.checks.every((ch) => ch.status === 'unknown' && ch.points === 0), 'every crawler check marked unknown');
+eq(unknownCrawlerCat.unknownMax, 30, 'crawler unknown max 30');
+eq(A.worstStatus([{ status: 'pass' }, { status: 'unknown' }]), 'unknown', 'worstStatus reports unknown over pass');
+eq(A.worstStatus([{ status: 'unknown' }, { status: 'warn' }]), 'warn', 'worstStatus keeps warn over unknown');
+eq(A.worstStatus([{ status: 'unknown' }, { status: 'fail' }]), 'fail', 'worstStatus keeps fail over unknown');
+
+const unknownPartial = A.scoreReport({ html: ecom.html, robotsUnknown: true, llmsTxt: '' });
+eq(unknownPartial.score, 35, 'ecom confirmed score with unknown robots: schema 17 + content 18 = 35');
+eq(unknownPartial.range.low, 35, 'partial unknown range low');
+eq(unknownPartial.range.high, 65, 'partial unknown range high (+30 crawler)');
+eq(unknownPartial.unknown.join(','), 'crawler', 'only crawler is unknown');
+eq(unknownPartial.unknownMax, 30, 'only crawler contributes unknown points');
+
+const unknownEn = A.renderReport(unknownHtmlOnly);
+ok(unknownEn.indexOf('60 / 100 (possible range 60–100') !== -1, 'English range text rendered');
+ok(unknownEn.indexOf('What to check manually') !== -1, 'English manual-check box rendered');
+ok(unknownEn.indexOf('contain Unknown checks') !== -1, 'English coverage line names the Unknown categories');
+ok(unknownEn.indexOf('class="check unknown"') !== -1, 'unknown checks rendered with unknown class');
+ok(unknownEn.indexOf('Unknown') !== -1, 'English unknown state label rendered');
+ok(unknownEn.indexOf('?/4') !== -1 && unknownEn.indexOf('?/10') !== -1, 'unknown check rows show ?/max instead of 0 points');
+A.setLang('ko');
+const unknownKo = A.renderReport(unknownHtmlOnly);
+ok(unknownKo.indexOf('60 / 100 (가능 범위 60~100점 · 확인 불가 항목 제외 시)') !== -1, 'Korean range text rendered');
+ok(unknownKo.indexOf('직접 확인해야 할 항목') !== -1, 'Korean manual-check box rendered');
+ok(unknownKo.indexOf('검증하지 못한 “확인 불가” 항목이 있습니다') !== -1, 'Korean coverage line names the Unknown categories');
+ok(unknownKo.indexOf('확인 불가') !== -1, 'Korean unknown state label rendered');
+A.setLang('en');
+ok(A.reportToText(unknownHtmlOnly).indexOf('possible range 60–100') !== -1, 'plain-text report includes the range');
+ok(A.reportToText(unknownHtmlOnly).indexOf('What to check manually') !== -1, 'plain-text report lists manual checks');
+eq(A.scoreReport({ robotsUnknown: true, llmsUnknown: true }).score, null, 'only-unknown input has no confirmed score');
+eq(A.scoreReport({ robotsUnknown: true, llmsUnknown: true }).grade.key, 'none', 'only-unknown input gets no grade');
 
 for (const s of A.SAMPLES) {
   const r = A.scoreReport({ html: s.html, robotsTxt: s.robotsTxt, llmsTxt: s.llmsTxt });
@@ -436,9 +511,9 @@ section('7. Checklist scoring');
 const clTotals = { crawler: 0, llms: 0, schema: 0, content: 0 };
 A.CHECKLIST.forEach((i) => { clTotals[i.cat] += i.points; });
 eq(clTotals.crawler, 30, 'checklist crawler total 30');
-eq(clTotals.llms, 20, 'checklist llms total 20');
-eq(clTotals.schema, 25, 'checklist schema total 25');
-eq(clTotals.content, 25, 'checklist content total 25');
+eq(clTotals.llms, 10, 'checklist llms total 10');
+eq(clTotals.schema, 30, 'checklist schema total 30');
+eq(clTotals.content, 30, 'checklist content total 30');
 eq(A.CHECKLIST.length, 12, 'twelve checklist items');
 
 const allYes = {};
@@ -455,8 +530,8 @@ eq(clNone.actions.length, 8, 'actions capped at 8');
 eq(clNone.actions[0].gain, 18, 'largest gap first (18 points)');
 
 const clOne = A.scoreChecklist({ cl6: true });
-eq(clOne.score, 8, 'one 8-point item = 8');
-eq(clOne.categories.find((c) => c.id === 'schema').earned, 8, '8 points land in schema');
+eq(clOne.score, 10, 'one 10-point item = 10');
+eq(clOne.categories.find((c) => c.id === 'schema').earned, 10, '10 points land in schema');
 eq(clOne.checklist, true, 'checklist report flagged');
 
 /* =========================================================
@@ -478,7 +553,7 @@ ok(genTxt.indexOf('> Korean-language dental clinic') !== -1, 'summary becomes a 
 ok(genTxt.indexOf('## Key pages') !== -1, 'default section heading present');
 ok(genTxt.indexOf('- [Services](https://clinic.example/services): Implants') !== -1, 'links carry descriptions');
 const roundTrip = A.analyzeLlmsTxt(genTxt);
-eq(roundTrip.points, 20, 'generated llms.txt scores 20 when re-parsed');
+eq(roundTrip.points, 10, 'generated llms.txt scores 10 when re-parsed');
 
 const genKo = A.generateLlmsTxt({ name: '[테스트] 한인 마켓', summary: '한국 식품을 파는 마켓입니다.' });
 ok(genKo.indexOf('# \\[테스트\\] 한인 마켓') === 0, 'markdown brackets are escaped in the title');
@@ -582,7 +657,7 @@ eq(udoc.querySelectorAll('#checklist-list input').length, 12, 'checklist rendere
 const boxes = udoc.querySelectorAll('#checklist-list input');
 boxes[0].checked = true; boxes[3].checked = true;
 click(udoc.querySelector('#cl-run'));
-eq(udoc.querySelector('.gauge-score').textContent.trim(), '26', 'checklist UI: 18+8 = 26');
+eq(udoc.querySelector('.gauge-score').textContent.trim(), '22', 'checklist UI: 18+4 = 22');
 eq(udoc.querySelector('#generators').innerHTML, '', 'no generators for a self-reported checklist');
 
 // paste flow
@@ -602,6 +677,24 @@ const sel = udoc.querySelector('#gen-type');
 sel.value = 'Product';
 change(sel);
 ok(udoc.querySelector('#gen-jsonld').value.indexOf('"@type": "Product"') !== -1, 'schema type switch regenerates JSON-LD');
+
+// unknown checkbox flow (paste HTML only)
+eq(!!udoc.querySelector('#robots-unknown'), true, 'robots.txt unknown checkbox exists');
+eq(!!udoc.querySelector('#llms-unknown'), true, 'llms.txt unknown checkbox exists');
+click(udoc.querySelector('[data-tab="paste"]'));
+click(udoc.querySelector('#paste-clear'));
+udoc.querySelector('#html-input').value = A.SAMPLES.find((s) => s.id === 'saas').html;
+udoc.querySelector('#robots-unknown').checked = true;
+udoc.querySelector('#llms-unknown').checked = true;
+click(udoc.querySelector('#paste-run'));
+eq(udoc.querySelector('.gauge-score').textContent.trim(), '60', 'HTML-only + unknown checkboxes: confirmed 60');
+ok(udoc.querySelector('.report-range') && udoc.querySelector('.report-range').textContent.indexOf('60–100') !== -1, 'range text shows 60–100');
+eq(udoc.querySelectorAll('.check.unknown').length, 11, '11 checks marked unknown (6 crawler + 5 llms)');
+ok(udoc.querySelector('.unknown-box') && udoc.querySelector('.unknown-box').textContent.indexOf('What to check manually') !== -1, 'manual-check box rendered');
+eq(udoc.querySelector('#panel-paste').classList.contains('is-active'), true, 'stays on the paste pane after the unknown audit');
+click(udoc.querySelector('#paste-clear'));
+eq(udoc.querySelector('#robots-unknown').checked, false, 'clear resets the robots unknown box');
+eq(udoc.querySelector('#llms-unknown').checked, false, 'clear resets the llms unknown box');
 
 // CTA placeholder
 const cta = udoc.querySelector('#gumroad-cta');
@@ -660,7 +753,7 @@ ok(selfContent.checks.find((c) => c.id === 'lang-signals').status === 'pass', 'h
 const selfSchema = self.categories.find((c) => c.id === 'schema');
 ok(selfSchema.checks.find((c) => c.id === 'schema-faq').status === 'pass', 'FAQPage schema present');
 ok(selfSchema.checks.find((c) => c.id === 'schema-primary').status === 'pass', 'page-level schema present');
-eq(A.analyzeLlmsTxt(llmsTxt).points, 20, 'shipped llms.txt is complete');
+eq(A.analyzeLlmsTxt(llmsTxt).points, 10, 'shipped llms.txt is complete');
 eq(A.evaluateCrawlerAccess(robotsTxt).points, 30, 'shipped robots.txt allows every scored crawler');
 ok(llmsTxt.indexOf('?lang=ko') !== -1, 'llms.txt links the Korean version');
 
@@ -705,6 +798,8 @@ dOk.querySelector('#url-form').dispatchEvent(new domOk.window.Event('submit', { 
 await new Promise((r) => setTimeout(r, 120));
 eq(dOk.querySelector('#results').hidden, false, 'a fetchable URL produces a report');
 eq(dOk.querySelector('.gauge-score').textContent.trim(), '93', 'URL report scores 93 (404 robots.txt costs 7)');
+eq(dOk.querySelector('.report-range'), null, 'a 404 robots.txt is confirmed missing, not unknown');
+eq(dOk.querySelectorAll('.check.unknown').length, 0, 'no unknown checks when the server answered');
 ok(dOk.querySelector('.report-meta').textContent.indexOf('northwind.example.com') !== -1, 'report names the audited URL');
 eq(dOk.querySelector('#url-fallback').hidden, true, 'no fallback box on success');
 eq(dOk.querySelector('#url-run').disabled, false, 'run button re-enabled after the audit');
@@ -721,6 +816,26 @@ const pasteSwitch = dBl.querySelector('[data-fallback="paste"]');
 ok(!!pasteSwitch, 'fallback offers a one-click paste switch');
 pasteSwitch.dispatchEvent(new domBlocked.window.MouseEvent('click', { bubbles: true, cancelable: true }));
 eq(dBl.querySelector('#panel-paste').classList.contains('is-active'), true, 'one click switches to paste mode');
+
+// HTML and llms.txt load, but robots.txt is blocked by CORS: it becomes Unknown, not a 0-point fail.
+const corsFileFetch = (url) => {
+  const u = String(url);
+  if (u.indexOf('/robots.txt') !== -1) return Promise.reject(new TypeError('Failed to fetch'));
+  if (u.indexOf('/llms.txt') !== -1) {
+    return Promise.resolve({ ok: true, status: 200, headers: { get: () => 'text/plain' }, text: () => Promise.resolve(saas.llmsTxt) });
+  }
+  return Promise.resolve({ ok: true, status: 200, headers: { get: () => 'text/html' }, text: () => Promise.resolve(saas.html) });
+};
+const domCorsFile = urlDom(corsFileFetch);
+const dCorsFile = domCorsFile.window.document;
+dCorsFile.querySelector('#url-input').value = 'northwind.example.com';
+dCorsFile.querySelector('#url-form').dispatchEvent(new domCorsFile.window.Event('submit', { bubbles: true, cancelable: true }));
+await new Promise((r) => setTimeout(r, 120));
+eq(dCorsFile.querySelector('#results').hidden, false, 'URL report still renders when a root file is blocked by CORS');
+eq(dCorsFile.querySelector('.gauge-score').textContent.trim(), '70', 'blocked robots.txt: confirmed 70 (schema 30 + content 30 + llms 10)');
+ok(dCorsFile.querySelector('.report-range') && dCorsFile.querySelector('.report-range').textContent.indexOf('70–100') !== -1, 'blocked robots.txt shows a possible range 70–100');
+eq(dCorsFile.querySelectorAll('.check.unknown').length, 6, 'six crawler checks marked unknown after the CORS failure');
+ok(dCorsFile.querySelector('.cat .cat-pts').textContent.indexOf('Unknown') !== -1, 'crawler category header shows Unknown');
 
 const domBad = urlDom(okFetch);
 const dBad = domBad.window.document;

@@ -3,10 +3,10 @@
 서버비 $0으로 돌아가는 **단일 파일 정적 웹 도구**입니다. `index.html` 하나에 HTML·CSS·JS·영/한 사전이 전부 들어 있어 GitHub Pages, Cloudflare Pages, Vercel, 심지어 로컬 파일로 열어도 그대로 동작합니다. 외부 CDN·폰트·라이브러리 요청이 없습니다.
 
 - **진단기**: `index.html` (영문 기본, 한국어 전환, 브라우저 언어 자동 감지)
-- **검증**: `tests/run-tests.mjs` — **335개 검증 항목 전부 통과**
+- **검증**: `tests/run-tests.mjs` — **410개 검증 항목 전부 통과**
 - **판매 퍼널**: 같은 페이지 안 `#fix-pack` 섹션 + `#gumroad-placeholder` CTA (Gumroad URL 연결 전에는 결제가 잠긴 상태로 정직하게 표시)
 
-> 아직 **GitHub/Gumroad에 게시하지 않았습니다.** 로컬 제작·검증 완료 상태이며, 게시는 승인 후 진행합니다. (아래 "배포"와 "Gumroad 등록 키트" 참고)
+> GitHub Pages에 게시되어 있습니다: `https://odongho132.github.io/aeo-checker/`. Gumroad는 아직 연결 전이라 결제 CTA는 잠긴 상태로 정직하게 표시됩니다. (아래 "Gumroad 등록 키트" 참고)
 
 ---
 
@@ -33,7 +33,7 @@ products/aeo-checker/
 ├── og.png                # 1200×630 소셜 카드
 ├── .nojekyll             # GitHub Pages가 파일을 그대로 서빙하도록
 ├── README.md
-└── tests/run-tests.mjs   # jsdom 자동화 테스트 335개
+└── tests/run-tests.mjs   # jsdom 자동화 테스트 410개
 ```
 
 > `tests/run-tests.mjs`는 **복사본이 아니라 배포될 `index.html` 자체를 jsdom에 로드**해서 검사합니다. 로직과 화면이 따로 검증되는 일이 없습니다.
@@ -47,7 +47,7 @@ products/aeo-checker/
 | 탭 | 내용 |
 |---|---|
 | **Check a URL** | 브라우저가 페이지와 `/robots.txt`, `/llms.txt`를 직접 가져옵니다. CORS로 막히면 실패를 숨기지 않고, ①HTML 붙여넣기로 원클릭 전환 ②페이지 열기 ③robots.txt 열기 버튼을 보여 줍니다. 제3자 프록시로 URL을 몰래 보내지 않습니다. 직접 만든 프록시는 "고급"에 선택적으로 넣을 수 있습니다(`{url}` 템플릿 또는 접두사). |
-| **Paste your code** | HTML / robots.txt / llms.txt를 붙여넣거나 파일로 선택. 빈 칸은 "파일 없음"으로 계산합니다. |
+| **Paste your code** | HTML / robots.txt / llms.txt를 붙여넣거나 파일로 선택. 빈 칸은 "파일 없음"으로 계산합니다. 확인하지 못한 파일은 옆의 **"확인 불가" 체크박스**로 표시하면 0점 실패 대신 Unknown으로 처리되어 확정 점수에서 빠지고 가능 범위에만 반영됩니다. |
 | **Try a sample** | 4개 완성 세트(영문 SaaS, 영문 이커머스, 한인 병원, 한영 커머스)를 한 번에 불러옵니다. |
 | **Quick checklist** | 코드를 볼 수 없는 사장님용. 12개 항목 체크로 추정 점수(자기신고, 크롤링 아님)를 냅니다. |
 
@@ -56,19 +56,20 @@ products/aeo-checker/
 | 항목 | 배점 | 검사 |
 |---|---|---|
 | AI crawler access | 30 | GPTBot·OAI-SearchBot·ClaudeBot·PerplexityBot·Google-Extended 각 4점(명시 Allow 4 / 와일드카드 기본 허용 3 / 차단 0) + 한국 크롤러 묶음 10점(3종 모두 허용 10 / Yeti 차단 0 / 일부 차단 5) |
-| llms.txt | 20 | 존재 5, H1 이름 4, `>` 요약 3, H2 섹션 3, 설명 붙은 링크 5 |
-| Structured data | 25 | 유효 JSON-LD 7, Organization/WebSite 5, 페이지 유형 6, FAQPage/HowTo 4, 필수 필드 3 |
-| Answer-first content | 25 | H1 하나 4, 질문형 H2 4, 메타 설명 4, canonical 3, 직접 답변 문단 4, 본문 분량 2, lang+제목 2, hreflang/inLanguage 2 |
+| llms.txt (선택 사항) | 10 | 존재 2, H1 이름 2, `>` 요약 2, H2 섹션 2, 설명 붙은 링크 2(부분 1). 아직 제안 단계의 선택 신호로 가볍게 반영합니다 — Google은 Google AI 검색에 llms.txt가 필요하지 않다고 밝혔고, 페이지 문구도 이를 과장하지 않습니다. |
+| Structured data | 30 | 유효 JSON-LD 8, Organization/WebSite 6, 페이지 유형 7, FAQPage/HowTo 5, 필수 필드 4(부분 2) |
+| Answer-first content | 30 | H1 하나 5, 질문형 H2 5(부분 2), 메타 설명 5(부분 2), canonical 4, 직접 답변 문단 5(부분 2), 본문 분량 2, lang+제목 2, hreflang/inLanguage 2 |
 
 - **robots.txt 파서**: 주석 제거, 연속 `User-agent` 묶음, `*` 와일드카드, `$` 앵커, **최장 일치 우선**, 동점이면 Allow 우선, 대소문자 무시, 빈 `Disallow:`는 차단 없음, `Sitemap` 수집. (RFC 9309 방식)
 - **JSON-LD 파서**: `@graph` 평탄화, 배열 `@type` 정규화(`https://schema.org/Product` → `Product`), 깨진 JSON은 별도 집계, 유형별 필수 필드 검증.
-- **누락 입력 처리**: robots.txt나 HTML을 아예 주지 않으면 해당 항목은 "미검사"가 되고, 점수는 **확인된 항목의 배점 합으로 재정규화**합니다(예: HTML만 주면 50점 만점 → 100점 환산). 리포트에 "4개 항목 중 2개로 채점"이라고 표시됩니다.
+- **누락 입력 처리**: robots.txt나 HTML을 아예 주지 않으면 해당 항목은 "미검사"가 되고, 점수는 **확인된 항목의 배점 합으로 재정규화**합니다(예: HTML만 주면 60점 만점 → 100점 환산). 리포트에 "4개 항목 중 2개로 채점"이라고 표시됩니다.
+- **Unknown(확인 불가)과 점수 범위**: 붙여넣기 화면에서 robots.txt·llms.txt 옆 "확인 불가"를 체크하거나, URL 검사에서 `/robots.txt`·`/llms.txt` 요청이 404가 아닌 이유(CORS·네트워크·5xx)로 실패하면 해당 검사는 `Fail (0점)`이 아니라 **`Unknown / 확인 불가`**가 됩니다. 이때 리포트는 확정 점수와 가능 범위를 함께 표시합니다: `62 / 100 (가능 범위 62~82점 · 확인 불가 항목 제외 시)` — 확정 점수는 확인한 항목에서 얻은 점수이고(확인 불가 항목은 0점 처리), 범위의 상한은 확인 불가 항목이 모두 통과했을 때의 최대치입니다. 확인 불가 항목은 회수 가능 점수 액션에서 제외되고, 대신 "직접 확인해야 할 항목" 박스에 무엇을 열어볼지 적어 줍니다. 404는 서버가 확인해 준 "파일 없음"이므로 그대로 0점 실패로 계산합니다. 확인 불가 항목이 하나라도 있으면 A 등급은 B로 제한됩니다.
 - **등급**: 90+ A · 75–89 B · 55–74 C · 35–54 D · 34 이하 E. **한 항목이라도 Fail이면 90점이어도 A를 주지 않습니다**(B로 제한) — "준비 완료"라고 말하면서 빨간 실패가 함께 보이는 모순을 막기 위한 규칙입니다.
 
 ### 3-3. 결과 리포트
 
-- 원형 게이지 + 등급 + 점수, 항목별 Pass/Warn/Fail 카드(체크마다 근거 문장), 회수 가능 점수 순으로 정렬된 **액션 리스트**, `llms.txt` 초안 생성기, JSON-LD 템플릿 생성기(Organization/WebSite/SoftwareApplication/Product/LocalBusiness/FAQPage/HowTo), 리포트 복사·다운로드, 그리고 리포트 하단의 Fix Pack CTA.
-- 생성기는 붙여넣은 페이지의 제목·설명·H2 질문·canonical·inLanguage를 그대로 재료로 씁니다. 생성된 `llms.txt`는 다시 파서에 넣으면 20/20이 나오도록 테스트로 고정했습니다.
+- 원형 게이지 + 등급 + 점수, 항목별 Pass/Warn/Fail/Unknown(확인 불가) 카드(체크마다 근거 문장), 확인 불가 항목이 있으면 `확정 / 100 (가능 범위 low~high)` 문구와 "직접 확인해야 할 항목" 박스, 회수 가능 점수 순으로 정렬된 **액션 리스트**, `llms.txt` 초안 생성기, JSON-LD 템플릿 생성기(Organization/WebSite/SoftwareApplication/Product/LocalBusiness/FAQPage/HowTo), 리포트 복사·다운로드, 그리고 리포트 하단의 Fix Pack CTA.
+- 생성기는 붙여넣은 페이지의 제목·설명·H2 질문·canonical·inLanguage를 그대로 재료로 씁니다. 생성된 `llms.txt`는 다시 파서에 넣으면 10/10이 나오도록 테스트로 고정했습니다.
 
 ---
 
@@ -79,8 +80,8 @@ products/aeo-checker/
 | 샘플 | 언어 | 점수 | 등급 | 보여 주는 것 |
 |---|---|---|---|---|
 | Northwind Analytics (B2B SaaS) | EN | **100** | A | 만점 기준선: 모든 봇 명시 허용, 완성된 llms.txt, @graph 스키마, 질문형 H2 |
-| Harbor Supply Co. (이커머스) | EN | **48** | D | GPTBot·Google-Extended 차단, llms.txt 없음, `offers` 빠진 Product, H1 2개 |
-| LA 한인내과 (동네 병원) | KO | **28** | E | robots/llms/스키마 전무, 메타 설명·canonical 없음, 본문 얇음 |
+| Harbor Supply Co. (이커머스) | EN | **54** | D | GPTBot·Google-Extended 차단, llms.txt 없음, `offers` 빠진 Product, H1 2개 |
+| LA 한인내과 (동네 병원) | KO | **29** | E | robots/llms/스키마 전무, 메타 설명·canonical 없음, 본문 얇음 |
 | 고담커머스 (한영 커머스) | KO | **89** | B | 스키마·llms.txt는 완벽하지만 **네이버 Yeti 차단** → 10점 손실, 액션 1번이 "Yeti 허용" |
 
 자기 자신도 진단합니다: `index.html` + `robots.txt` + `llms.txt` → **100/100 (A)**. 테스트가 이 상태를 계속 강제하므로, 페이지를 고치다 AEO 신호를 깨면 테스트가 먼저 알려 줍니다.
@@ -98,22 +99,24 @@ npm i -D jsdom
 node tests/run-tests.mjs
 ```
 
-**결과: 335 assertions, 실패 0.** (`ALL TESTS PASSED`)
+**결과: 410 assertions, 실패 0.** (`ALL TESTS PASSED`)
 
 | 구간 | 검증 내용 |
 |---|---|
 | 0–1. 부팅·i18n | `window.AEO` 노출, **영/한 사전 키 개수·placeholder 일치**, 빈 번역 없음, 언어 전환 시 H1·리포트·샘플·FAQ 재렌더, localStorage 저장, `?lang=ko` 오버라이드, `html lang` |
+| 1b. 배점·문구 | 가중치 30/10/30/30 합 100, llms.txt 선택 사항·Google 언급·10점 문구(en/ko), 정적 배지·JSON-LD FAQ의 옛 20점 문구 제거 |
 | 2. robots 파서 | 그룹 묶음, 주석, `*`/`$`, 최장 일치, Allow 동점 우선, 대소문자, 빈 Disallow, Sitemap |
 | 3. 크롤러 | 명시 허용 30점, 차단 감점, 로봇 없음 23점, **한국 3종 묶음(10/8/5/0)**, Yeti 차단 시 Fail, 0~30 경계 |
 | 4. HTML 분석 | title/description/canonical/lang, H1·H2·질문 비율, script/style 제외 단어수, @graph, 깨진 JSON, 필수 필드 누락, hreflang·inLanguage, 요약 문단 선택, noindex |
 | 5. llms.txt | 만점 구조, 없는 파일, H1 누락, 설명 없는 링크, BOM, Optional 섹션 |
-| 6. 점수 | 샘플 100/48/28/89, 미검사 재정규화(50점 만점→100), 빈 입력 null, **90점+Fail → B 제한**, 액션 정렬·상한, 등급 경계 10종, 60회 랜덤 조합 0~100 |
-| 7. 체크리스트 | 항목별 배점 합 30/20/25/25, 전부/전무/일부 |
-| 8. 생성기 | llms.txt **재파싱 20/20**, 대괄호 이스케이프, 7개 스키마 유형 필수 필드, 가격 문자열, 한국어 fallback 질문 |
+| 6. 점수 | 샘플 100/54/29/89, 미검사 재정규화(60점 만점→100), 빈 입력 null, **90점+Fail → B 제한**, 액션 정렬·상한, 등급 경계 10종, 60회 랜덤 조합 0~100 |
+| 6c. Unknown | HTML만 + 확인 불가 2개 → 확정 60, 범위 60~100, 확인 불가 검사 11개(0점·액션 제외), 부분 확인 불가 35~65, A→B 제한, en/ko 범위 문구·수동 확인 박스·텍스트 리포트, 확인 불가만 있는 입력은 점수 null |
+| 7. 체크리스트 | 항목별 배점 합 30/10/30/30, 전부/전무/일부 |
+| 8. 생성기 | llms.txt **재파싱 10/10**, 대괄호 이스케이프, 7개 스키마 유형 필수 필드, 가격 문자열, 한국어 fallback 질문 |
 | 9. 보안 | 악성 HTML/llms.txt 투입 시 `<script>`·`<img onerror>`·`<svg onload>`·`javascript:` 미실행, 속성 따옴표 이스케이프, 마크다운 링크 탈출 차단 |
-| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 26점, 빈 붙여넣기 에러, 스키마 유형 변경, CTA placeholder, 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
+| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·확인 불가 11개·수동 확인 박스, Clear 시 체크박스 해제, CTA placeholder, 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
 | 11. 자기 진단 | 배포 페이지 100점, H1 1개, 질문형 H2, 메타 설명 길이, hreflang, FAQPage |
-| 11b–12. URL | URL 정규화, **fetch 스텁으로 성공 경로(93점)·CORS 실패 경로·잘못된 URL** 검증, 실패 시 리포트를 만들지 않고 붙여넣기로 전환 |
+| 11b–12. URL | URL 정규화, **fetch 스텁으로 성공 경로(93점, 404는 확인된 파일 없음)·CORS 실패 경로·잘못된 URL** 검증, 실패 시 리포트를 만들지 않고 붙여넣기로 전환, **robots.txt만 CORS 차단 시 70점·범위 70~100·확인 불가 6개** |
 
 ---
 
@@ -234,6 +237,8 @@ const CONFIG = {
 - **실제 크롤링 여부는 알 수 없습니다.** robots.txt 규칙 해석과 파일 존재 여부만 봅니다.
 - **한국어 본문 분량**은 단어 수 대신 약 900자 기준을 함께 씁니다(근사치).
 - **한국 크롤러 점수**는 한국어 고객을 상대할 때만 의미가 있습니다. 영어권만 상대하는 사이트는 이 10점을 손해로 볼 필요가 없습니다(리포트 문구에도 명시).
+- **llms.txt는 아직 선택 실험입니다.** Google은 Google AI 검색에 필요하지 않다고 밝혔고, 어느 AI 기업도 반드시 읽는다고 약속하지 않았습니다. 그래서 배점을 10점으로 낮추고 문구에서도 과장하지 않습니다.
+- **확인하지 못한 항목은 0점이 아니라 Unknown으로 표시합니다.** CORS나 파일 미제공처럼 브라우저가 확인할 수 없는 항목은 확정 점수와 가능 범위를 나눠 보여 주며, 404처럼 서버가 확인해 준 "파일 없음"만 0점 실패로 셉니다.
 - **샘플 점수는 코드가 계산한 값**입니다. 손으로 적은 기대값이 아니라 테스트가 로직 결과를 고정합니다.
 - **이미지 픽셀 검증은 하지 못했습니다.** 이 실행 환경에는 헤드리스 브라우저가 없어(Playwright 브라우저 다운로드 차단) 화면은 jsdom DOM 검증으로 확인했습니다. 게시 전 실제 브라우저에서 데스크톱/모바일 1회 육안 확인을 권합니다.
 
@@ -242,5 +247,5 @@ const CONFIG = {
 ## 10. 유지보수 메모
 
 - 문구를 고칠 때는 **`I18N.en`과 `I18N.ko`를 함께** 고치세요. 한쪽만 고치면 테스트 1번 구간이 즉시 실패합니다.
-- 새 검사를 추가하면 ①`CHECKLIST` 배점 합(30/20/25/25) ②`scoreReport`의 항목 배점 ③테스트의 기대 점수(샘플 100/48/28/89)를 같이 맞춰야 합니다.
+- 새 검사를 추가하면 ①`CHECKLIST` 배점 합(30/10/30/30) ②`scoreReport`의 항목 배점 ③테스트의 기대 점수(샘플 100/54/29/89)를 같이 맞춰야 합니다.
 - 앱 로직은 `index.html` 안 `<script>`에 인라인으로 들어 있습니다(단일 파일 요구). 테스트는 그 파일을 그대로 로드합니다.
