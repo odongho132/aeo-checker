@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Bilingual AEO Checklist (EN/KO) — AI Search Readiness | AI 검색 대비 무료 체크리스트</title>
+<meta name="description" content="A free 15-item bilingual (English/Korean) checklist for AI search readiness: AI crawler access, JSON-LD that matches the page, answer-first structure, NAP consistency, hreflang, optional llms.txt. Unknown is not a fail, and no checklist can guarantee a citation.">
+<style>
+  :root{
+    --ink:#16181d; --muted:#5b6270; --soft:#8a91a0;
+    --line:#e2e5ec; --line-2:#eef0f5; --panel:#f7f8fb; --panel-2:#f2f4f9;
+    --accent:#1f5fd8; --accent-soft:#eaf1ff; --warn:#8a5a00; --warn-bg:#fff8e6;
+    --ok:#0f7a4a; --ok-bg:#eaf7f0;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; padding:28px 20px 64px; background:#fff; color:var(--ink);
+    font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  .sheet{max-width:900px; margin:0 auto}
+  a{color:var(--accent); text-decoration:underline; text-underline-offset:3px}
+  a:hover{text-decoration-thickness:2px}
+  code{font:0.9em/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; background:var(--panel-2); padding:1px 5px; border-radius:4px; border:1px solid var(--line-2)}
+
+  /* header */
+  header.top{border-bottom:2px solid var(--ink); padding-bottom:18px; margin-bottom:8px}
+  .kicker{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); font-weight:700; margin:0 0 10px}
+  h1{margin:0; font-size:2rem; line-height:1.18; letter-spacing:-.02em}
+  h1 .ko-title{display:block; font-size:1.22rem; font-weight:650; color:var(--muted); margin-top:8px; letter-spacing:0}
+  .sub{margin:14px 0 0; color:var(--muted); max-width:70ch}
+  .sub .ko{display:block; margin-top:6px; color:var(--soft); font-size:.94rem}
+  .facts{display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 0; padding:0; list-style:none}
+  .facts li{font-size:.78rem; font-weight:650; color:var(--muted); background:var(--panel); border:1px solid var(--line); border-radius:999px; padding:4px 11px}
+
+  /* how to use */
+  .how{margin:26px 0 0; padding:18px 20px; border:1px solid var(--line); border-radius:12px; background:var(--panel)}
+  .how h2{margin:0 0 8px; font-size:.95rem; letter-spacing:.02em}
+  .how p{margin:0; font-size:.9rem; color:var(--muted)}
+  .how p + p{margin-top:8px}
+  .how .ko{display:block; color:var(--soft); font-size:.86rem; margin-top:4px}
+
+  /* fill-in */
+  .fill{margin:16px 0 0; display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px}
+  .fill label{display:block; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--soft); font-weight:700}
+  .fill .line{height:26px; border-bottom:1px solid var(--line); margin-top:4px}
+  .fill .ko{display:block; text-transform:none; letter-spacing:0; font-weight:600; color:var(--soft); margin-top:3px; font-size:.74rem}
+
+  /* sections */
+  section.group{margin:34px 0 0; break-inside:auto}
+  .group-head{display:flex; align-items:baseline; gap:12px; padding-bottom:8px; border-bottom:1px solid var(--line); margin-bottom:14px}
+  .group-head .n{font-size:.74rem; font-weight:800; color:#fff; background:var(--ink); border-radius:5px; padding:2px 8px; letter-spacing:.06em}
+  .group-head h2{margin:0; font-size:1.06rem; letter-spacing:-.01em}
+  .group-head .ko{color:var(--soft); font-size:.86rem; font-weight:600; margin-left:auto}
+
+  /* items */
+  ol.items{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+  li.item{display:grid; grid-template-columns:26px 1fr auto; gap:12px; align-items:start; padding:13px 15px; border:1px solid var(--line); border-radius:10px; break-inside:avoid}
+  .box{width:17px; height:17px; margin-top:4px; border:1.6px solid var(--soft); border-radius:4px; background:#fff}
+  .body{min-width:0}
+  .body h3{margin:0; font-size:.98rem; line-height:1.4}
+  .body h3 .num{color:var(--soft); font-variant-numeric:tabular-nums; margin-right:6px}
+  .body p{margin:5px 0 0; font-size:.88rem; color:var(--muted)}
+  .body .ko{display:block; margin-top:6px; padding-top:6px; border-top:1px dashed var(--line-2); color:var(--soft); font-size:.85rem}
+  .body .ko strong{color:var(--muted)}
+  .time{flex:none; font-size:.72rem; font-weight:700; color:var(--muted); background:var(--panel-2); border:1px solid var(--line-2); border-radius:999px; padding:2px 9px; white-space:nowrap; font-variant-numeric:tabular-nums}
+  .time.opt{color:var(--warn); background:var(--warn-bg); border-color:#f2e2b8}
+
+  /* callout */
+  .note{margin:26px 0 0; padding:16px 18px; border-left:4px solid var(--accent); background:var(--accent-soft); border-radius:0 10px 10px 0; break-inside:avoid}
+  .note h2{margin:0 0 8px; font-size:.95rem}
+  .note p{margin:0; font-size:.88rem; color:#22345c}
+  .note p + p{margin-top:8px}
+  .note .ko{display:block; margin-top:6px; color:#3c4f78; font-size:.84rem}
+
+  .honest{margin:26px 0 0; padding:16px 18px; border:1px solid var(--line); border-radius:10px; background:var(--panel); break-inside:avoid}
+  .honest h2{margin:0 0 10px; font-size:.95rem}
+  .honest ul{margin:0; padding-left:18px; font-size:.88rem; color:var(--muted)}
+  .honest li{margin:0 0 8px}
+  .honest li strong{color:var(--ink)}
+  .honest .ko{display:block; color:var(--soft); font-size:.84rem; margin-top:2px}
+
+  /* weights */
+  table.weights{width:100%; border-collapse:collapse; margin:12px 0 0; font-size:.85rem}
+  table.weights th,table.weights td{text-align:left; padding:7px 10px; border-bottom:1px solid var(--line-2)}
+  table.weights th{font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--soft)}
+  table.weights td.p{text-align:right; font-variant-numeric:tabular-nums; font-weight:700; white-space:nowrap}
+
+  /* cta */
+  .cta{margin:32px 0 0; padding:20px 22px; border:1px solid var(--ink); border-radius:12px; break-inside:avoid}
+  .cta h2{margin:0 0 8px; font-size:1.05rem}
+  .cta p{margin:0; font-size:.89rem; color:var(--muted)}
+  .cta p + p{margin-top:8px}
+  .cta .ko{display:block; color:var(--soft); font-size:.85rem; margin-top:4px}
+  .cta .links{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .cta .links a{display:inline-block; font-size:.86rem; font-weight:700; text-decoration:none; padding:9px 14px; border-radius:8px; border:1px solid var(--ink)}
+  .cta .links a.primary{background:var(--ink); color:#fff}
+  .cta .links a.ghost{color:var(--ink)}
+  .fine{margin:16px 0 0; font-size:.76rem; color:var(--soft)}
+
+  footer.foot{margin:34px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:.76rem; color:var(--soft); display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between}
+
+  /* print button */
+  .printbar{max-width:900px; margin:0 auto 18px; display:flex; justify-content:flex-end}
+  .printbar button{font:inherit; font-size:.82rem; font-weight:700; color:var(--ink); background:#fff; border:1px solid var(--ink); border-radius:8px; padding:8px 14px; cursor:pointer}
+
+  @media (max-width:640px){
+    body{padding:18px 14px 48px}
+    h1{font-size:1.55rem}
+    .fill{grid-template-columns:1fr}
+    li.item{grid-template-columns:22px 1fr; }
+    li.item .time{grid-column:2; justify-self:start; margin-top:2px}
+    .group-head{flex-wrap:wrap}
+    .group-head .ko{margin-left:0; width:100%}
+  }
+
+  @media print{
+    @page{size:A4; margin:14mm 13mm}
+    body{padding:0; font-size:11pt}
+    .printbar{display:none!important}
+    a{color:var(--ink)}
+    .sheet{max-width:none}
+    h1{font-size:19pt}
+    h1 .ko-title{font-size:12pt}
+    .how,.note,.honest,.cta,li.item{border-color:#c9ced9}
+    li.item{padding:9px 11px}
+    section.group{margin-top:22px}
+    .sub .ko, .body .ko, .how .ko, .note .ko, .honest .ko, .cta .ko{color:#5b6270}
+    table.weights{-webkit-print-color-adjust:exact; print-color-adjust:exact}
+  }
+</style>
+</head>
+<body>
+
+<div class="printbar"><button type="button" onclick="window.print()">Print / Save as PDF · 인쇄 · PDF 저장</button></div>
+
+<div class="sheet">
+
+  <header class="top">
+    <p class="kicker">Free checklist · 무료 체크리스트</p>
+    <h1>AI Search Readiness — 15-Item Checklist
+      <span class="ko-title" lang="ko">AI 검색 대비 15항목 체크리스트 (영문 · 국문)</span>
+    </h1>
+    <p class="sub">
+      A practical list for getting a small or bilingual business site into a state that AI answer engines
+      can read and quote. Work top to bottom, tick what you have proven, and leave the rest for next week.
+      <span class="ko" lang="ko">AI 답변 엔진이 읽고 인용할 수 있는 상태로 사이트를 만드는 실무 체크리스트입니다.
+      위에서 아래로 진행하고, 실제로 확인한 항목만 체크하세요. 못 한 항목은 다음 주로 넘겨도 됩니다.</span>
+    </p>
+    <ul class="facts">
+      <li>15 items · 15항목</li>
+      <li>All 15 ≈ 90 min · 전체 약 90분</li>
+      <li>30 min core · 핵심 30분</li>
+      <li>EN + KO</li>
+      <li>Free forever · 무료</li>
+    </ul>
+  </header>
+
+  <section class="how">
+    <h2>How to use this · 사용법</h2>
+    <p><strong>Only have 30 minutes?</strong> Do items <strong>1, 5 and 8</strong> first: allow the AI crawlers, add one JSON-LD block, and make your first paragraph answer the question. That is the core the free guide describes as the 30-minute version.</p>
+    <p><strong>Full pass:</strong> all 15 items take roughly 90 minutes for a small site. Items are independent, so a ticked box is a fact you can show, and an empty box is your to-do list.</p>
+    <p><strong>You do not have to hire anyone.</strong> A $29 done-for-you pack is offered at the end, and every item here can be finished by you or your web person without it.</p>
+    <p class="ko" lang="ko"><strong>30분만 있다면</strong> <strong>1·5·8번</strong>부터 하세요 — AI 크롤러 허용, JSON-LD 한 블록 추가, 첫 문단에 답부터 쓰기. 무료 가이드의 ‘핵심 30분’과 같은 범위입니다.
+    <strong>전체 15항목</strong>은 작은 사이트 기준 약 90분입니다. 항목이 서로 독립적이라 체크한 칸은 확인된 사실, 빈 칸은 할 일 목록이 됩니다.
+    <strong>누구를 고용하지 않아도 됩니다.</strong> 마지막에 $29 대행 패키지를 안내하지만, 여기 있는 항목은 전부 직접 또는 담당 개발자와 함께 끝낼 수 있습니다.</p>
+    <div class="fill">
+      <div><label for="site">Your site · 사이트 주소</label><span class="line" id="site"></span></div>
+      <div><label for="d1">Date · 날짜</label><span class="line" id="d1"></span></div>
+      <div><label for="s1">Score before / after · 점수 전/후</label><span class="line" id="s1"></span></div>
+    </div>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="n">A</span><h2>Crawler access — can AI even read you?</h2><span class="ko" lang="ko">크롤러 접근 — AI가 사이트를 읽을 수 있는가</span></div>
+    <ol class="items">
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">1.</span> Allow AI crawlers in <code>robots.txt</code></h3>
+          <p>Check that these are not blocked: <code>GPTBot</code> and <code>OAI-SearchBot</code> (ChatGPT), <code>ClaudeBot</code> (Anthropic),
+          <code>PerplexityBot</code>, and <code>Google-Extended</code> (Gemini grounding — separate from the Googlebot that indexes you).
+          If you serve Korean customers, also allow <code>Yeti</code> (Naver), <code>kakaotalk-scrap</code> (KakaoTalk link previews) and <code>Daumoa</code> (Daum).</p>
+          <p class="ko" lang="ko"><strong>1. robots.txt에서 AI 크롤러 허용</strong> — 위 로봇들이 막혀 있지 않은지 확인합니다.
+          <code>Google-Extended</code>는 검색 색인용 Googlebot과 별개로 Gemini 학습·그라운딩만 제어합니다.
+          한국 고객이 있다면 네이버 <code>Yeti</code>, 카카오 <code>kakaotalk-scrap</code>, 다음 <code>Daumoa</code>도 허용하세요.</p>
+        </div><span class="time">5 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">2.</span> Make sure the platform or CDN is not blocking them anyway</h3>
+          <p>A permissive <code>robots.txt</code> is not enough. On <strong>Squarespace</strong> check that both switches under Settings → Crawlers are off (its robots.txt is generated for you and cannot be edited).
+          On <strong>Wix</strong>, use the Robots.txt Editor under SEO &amp; GEO. On <strong>WordPress</strong>, a physical <code>robots.txt</code> file overrides the virtual one — check which file your site actually serves.
+          If you use Cloudflare or another CDN, check "block AI bots", bot-fight mode and any WAF rule that answers 403.</p>
+          <p class="ko" lang="ko"><strong>2. 플랫폼·CDN이 따로 막고 있지 않은지 확인</strong> — robots.txt만 열어 두면 끝이 아닙니다.
+          스퀘어스페이스는 설정 → 크롤러의 두 스위치가 꺼져 있어야 하고(robots.txt 자동 생성·직접 편집 불가),
+          위익스는 SEO &amp; GEO의 Robots.txt Editor를 씁니다. 워드프레스는 실제 파일 robots.txt가 가상 파일을 덮어쓰므로 어느 쪽이 응답하는지 확인하세요.
+          Cloudflare 등 CDN을 쓴다면 AI 봇 차단·봇 파이트 모드·403을 반환하는 WAF 규칙도 확인합니다.</p>
+        </div><span class="time">5 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">3.</span> Serve <code>robots.txt</code> as <code>text/plain</code> with HTTP 200</h3>
+          <p>Open <code>https://yourdomain.com/robots.txt</code> in a browser: you should see plain text, not your site's 404 page or a 5xx error.
+          Hard rules that matter most: do not answer 404 and do not accidentally ship a staging copy with <code>Disallow: /</code> still in it.</p>
+          <p class="ko" lang="ko"><strong>3. robots.txt가 HTTP 200 · text/plain으로 응답하는지</strong> — 브라우저에서 열었을 때 사이트의 404 페이지나 5xx 오류가 아니라 순수 텍스트가 보여야 합니다.
+          가장 중요한 두 가지: 404로 응답하지 않기, 그리고 테스트용 <code>Disallow: /</code>가 남은 채로 운영에 올리지 않기.</p>
+        </div><span class="time">3 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">4.</span> Submit your sitemap</h3>
+          <p>Put <code>sitemap.xml</code> in Google Search Console. If you serve Korean customers, also register the site in Naver Search Advisor and Daum.
+          A page that is not indexed has nothing for an AI engine to cite, however well structured it is.</p>
+          <p class="ko" lang="ko"><strong>4. 사이트맵 제출</strong> — <code>sitemap.xml</code>을 구글 서치 콘솔에 등록하고, 한국 고객이 있다면 네이버 서치어드바이저와 다음에도 등록합니다.
+          색인되지 않은 페이지는 구조가 아무리 좋아도 AI가 인용할 원본이 없습니다.</p>
+        </div><span class="time">10 min</span></li>
+
+    </ol>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="n">B</span><h2>Structured data — say what the page shows</h2><span class="ko" lang="ko">구조화 데이터 — 화면에 보이는 대로 말하기</span></div>
+    <ol class="items" start="5">
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">5.</span> Add at least one JSON-LD block</h3>
+          <p>Start with <code>Organization</code> or <code>LocalBusiness</code>, then add <code>Product</code>, <code>FAQPage</code> or <code>HowTo</code> only where the page really is that thing.
+          One <code>&lt;script type="application/ld+json"&gt;</code> per entity keeps it readable for both people and parsers.</p>
+          <p class="ko" lang="ko"><strong>5. JSON-LD 최소 한 블록 추가</strong> — <code>Organization</code> 또는 <code>LocalBusiness</code>로 시작하고,
+          <code>Product</code>·<code>FAQPage</code>·<code>HowTo</code>는 그 페이지가 실제로 그런 성격일 때만 넣습니다.
+          개체 하나에 <code>&lt;script type="application/ld+json"&gt;</code> 하나가 읽기에 가장 깔끔합니다.</p>
+        </div><span class="time">10 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">6.</span> Make the JSON-LD match what a visitor sees</h3>
+          <p>The name, address, phone, opening hours, price and currency in the markup should be the same as on the page.
+          The two failures we see most: schema says 24/7 while the page says Mon–Fri 9–5, and the phone number in schema is a tracking number that appears nowhere on the site.</p>
+          <p class="ko" lang="ko"><strong>6. JSON-LD와 화면 내용 일치</strong> — 마크업의 상호·주소·전화·영업시간·가격·통화가 페이지에 보이는 값과 같아야 합니다.
+          가장 흔한 두 가지 실패는 스키마는 24시간인데 화면은 평일 9~5시인 경우, 그리고 페이지 어디에도 없는 추적용 번호를 스키마에 넣은 경우입니다.</p>
+        </div><span class="time">5 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">7.</span> Only mark up FAQs that are visible</h3>
+          <p><code>FAQPage</code> markup must match Q&amp;A that is on the page as text. Do not mark up questions that exist only in an image,
+          inside a widget that loads by script, or on a different page.</p>
+          <p class="ko" lang="ko"><strong>7. 화면에 있는 FAQ만 마크업</strong> — <code>FAQPage</code>의 질문·답변은 페이지에 텍스트로 존재해야 합니다.
+          이미지 안에만 있거나, 스크립트로 불러오는 위젯 안에 있거나, 다른 페이지에 있는 질문을 마크업하면 안 됩니다.</p>
+        </div><span class="time">5 min</span></li>
+
+    </ol>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="n">C</span><h2>Content and identity — the part AI quotes</h2><span class="ko" lang="ko">본문과 신원 — AI가 실제로 인용하는 부분</span></div>
+    <ol class="items" start="8">
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">8.</span> Answer first, then sell</h3>
+          <p>One <code>H1</code> that names the business and the service, <code>H2</code>s phrased as the questions customers actually type,
+          and a first paragraph of 2–3 sentences that answers one of them before any marketing copy.
+          Answer engines lift short, self-contained statements — a sentence that makes sense without the rest of the page.</p>
+          <p class="ko" lang="ko"><strong>8. 답부터, 판매는 그다음</strong> — 상호와 서비스를 담은 <code>H1</code> 하나, 고객이 실제로 검색하는 질문 형태의 <code>H2</code>,
+          그리고 홍보 문구보다 먼저 질문 하나에 답하는 2~3문장의 첫 문단. AI는 페이지의 나머지 없이도 뜻이 통하는 짧은 문장을 인용하기 좋아합니다.</p>
+        </div><span class="time">10 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">9.</span> Keep NAP identical everywhere</h3>
+          <p>Name, address, phone and hours should be character-identical on the site footer and contact page, Google Business Profile, Yelp,
+          Naver Place, Instagram bio and invoices. Pick one canonical spelling and use it — <code>Suite 204</code>, not sometimes <code>Ste 204</code>.
+          For bilingual businesses, decide once whether the Korean and English listings use the same romanized name.</p>
+          <p class="ko" lang="ko"><strong>9. NAP(상호·주소·전화) 표기를 어디서나 동일하게</strong> — 사이트 푸터·연락처, 구글 비즈니스 프로필, 옐프, 네이버 플레이스, 인스타그램 소개, 견적서까지 글자 단위로 같아야 합니다.
+          대표 표기를 하나 정해 고정하세요(<code>Suite 204</code>를 <code>Ste 204</code>와 섞어 쓰지 않기).
+          한영 병기 업체라면 국문·영문 표기에서 로마자 상호를 같게 쓸지 한 번에 정합니다.</p>
+        </div><span class="time">10 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">10.</span> Put the key facts in text, not only in images</h3>
+          <p>A menu, price list, FAQ or opening hours baked into a JPG or a PDF cannot be read as facts. Keep the image if you like it,
+          and repeat the same information as HTML text nearby. Alt text is not a substitute — it describes a picture, it does not publish the prices.</p>
+          <p class="ko" lang="ko"><strong>10. 핵심 정보를 이미지가 아니라 텍스트로</strong> — 메뉴·가격표·FAQ·영업시간을 JPG나 PDF 이미지로만 올리면 사실로 읽히지 않습니다.
+          이미지는 그대로 두되 같은 내용을 HTML 텍스트로 한 번 더 적으세요. alt 텍스트는 대체가 아닙니다 — 그림을 설명할 뿐 가격을 게시하지는 않습니다.</p>
+        </div><span class="time">5 min</span></li>
+
+    </ol>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="n">D</span><h2>Language signals — for bilingual sites</h2><span class="ko" lang="ko">언어 신호 — 한영 병기 사이트</span></div>
+    <ol class="items" start="11">
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">11.</span> One URL per language, with <code>hreflang</code></h3>
+          <p>Give English and Korean their own URLs and point them at each other, including a self-reference and an <code>x-default</code>.
+          An auto-translate widget does not create a Korean page: there is no URL, no Korean title, nothing for a Korean question to match.</p>
+          <p class="ko" lang="ko"><strong>11. 언어별 URL 하나 + hreflang</strong> — 영문과 국문에 각각 URL을 주고 서로를 가리키게 합니다(자기 참조와 <code>x-default</code> 포함).
+          자동 번역 위젯은 한국어 페이지를 만들지 않습니다 — URL도, 한국어 제목도 없어 한국어 질문과 맞물릴 대상이 없습니다.</p>
+        </div><span class="time">10 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">12.</span> Make <code>lang</code> and <code>inLanguage</code> tell the truth</h3>
+          <p>The Korean page should carry <code>&lt;html lang="ko"&gt;</code> and <code>"inLanguage": "ko-KR"</code> in its JSON-LD; the English page,
+          <code>lang="en"</code> and <code>"en-US"</code> or <code>"en"</code>. A Korean page tagged <code>lang="en"</code> loses the signal even when <code>hreflang</code> is right.</p>
+          <p class="ko" lang="ko"><strong>12. lang·inLanguage를 실제 언어와 일치</strong> — 국문 페이지는 <code>&lt;html lang="ko"&gt;</code>와 JSON-LD <code>"inLanguage": "ko-KR"</code>,
+          영문 페이지는 <code>lang="en"</code>과 <code>"en-US"</code> 또는 <code>"en"</code>. hreflang이 맞아도 <code>lang="en"</code>으로 태깅된 국문 페이지는 언어 신호를 잃습니다.</p>
+        </div><span class="time">3 min</span></li>
+
+    </ol>
+  </section>
+
+  <section class="group">
+    <div class="group-head"><span class="n">E</span><h2>Share preview and identity</h2><span class="ko" lang="ko">공유 미리보기와 신원 표시</span></div>
+    <ol class="items" start="13">
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">13.</span> Open Graph tags, plus a visible "who publishes this"</h3>
+          <p>Add <code>og:title</code>, <code>og:description</code>, <code>og:image</code> (1200×630) and <code>og:url</code> so links do not arrive as a blank box in KakaoTalk, iMessage or Slack.
+          Then make the footer show the legal or trading name, a contact route and a "last updated" date — that is what lets a reader, and a model summarising the page, tell who is speaking.</p>
+          <p class="ko" lang="ko"><strong>13. Open Graph + 게시 주체 표시</strong> — <code>og:title</code>·<code>og:description</code>·<code>og:image</code>(1200×630)·<code>og:url</code>을 넣어
+          카카오톡·iMessage·Slack에서 빈 칸으로 공유되지 않게 합니다. 푸터에는 상호(법인명 또는 영업명), 연락 경로, 최종 수정일을 보이게 하세요.
+          사람과 요약 모델 모두 ‘누가 말하는지’를 이 부분에서 판단합니다.</p>
+        </div><span class="time">5 min</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">14.</span> <code>llms.txt</code> — optional, last</h3>
+          <p>A plain-text index of your most important pages at <code>/llms.txt</code>. It is a proposal, not a standard:
+          Google has said it does not crawl <code>llms.txt</code> and that it is not required for Google AI search, and no major AI search product has committed to relying on it.
+          Do items 1–13 first. In our checker it is worth at most 10 of 100 points.</p>
+          <p class="ko" lang="ko"><strong>14. <code>llms.txt</code> — 선택 사항, 맨 마지막</strong> — 주요 페이지를 모아 둔 텍스트 파일을 <code>/llms.txt</code>에 두는 제안입니다.
+          표준이 아니라 제안이며, 구글은 llms.txt를 크롤링하지 않고 구글 AI 검색에 필요하지 않다고 밝혔습니다.
+          주요 AI 검색 서비스도 이를 의존한다고 공식 발표한 곳이 없습니다. 1~13번을 먼저 하세요. 저희 진단기에서도 배점은 100점 중 최대 10점입니다.</p>
+        </div><span class="time opt">5 min · optional</span></li>
+
+      <li class="item"><span class="box" aria-hidden="true"></span>
+        <div class="body">
+          <h3><span class="num">15.</span> Measure before and after — and know that "Unknown" is not a fail</h3>
+          <p>Run the free checker, save the score with today's date, fix the top three items it lists, then run it again.
+          If a file cannot be read (a <code>robots.txt</code> blocked by browser CORS, for example), the report marks that check <strong>Unknown</strong> and shows a score range
+          instead of a failure — <em>cannot check</em> is not <em>broken</em>, and it is not a reason to change working code.
+          Re-run in 30 days: AI answers and the sources behind them shift from week to week.</p>
+          <p class="ko" lang="ko"><strong>15. 전후 측정 — ‘확인 불가’는 실패가 아닙니다</strong> — 무료 진단기로 점수를 재고 날짜와 함께 저장한 뒤, 상위 3개 항목을 고치고 다시 재세요.
+          파일을 읽을 수 없을 때(예: 브라우저 CORS로 막힌 <code>robots.txt</code>)는 그 항목을 <strong>확인 불가(Unknown)</strong>로 표시하고 실패 대신 점수 범위를 보여 줍니다.
+          <em>확인할 수 없음</em>은 <em>고장</em>이 아니며, 멀쩡한 코드를 바꿀 이유도 아닙니다. 30일 뒤 다시 재세요. AI 답변과 그 근거는 주 단위로 달라집니다.</p>
+        </div><span class="time">5 min</span></li>
+
+    </ol>
+  </section>
+
+  <section class="note">
+    <h2>How the free score is built · 무료 점수 계산 방식</h2>
+    <p>Four categories, 100 points. Access and structure carry the weight because they are the parts you can actually control.</p>
+    <table class="weights">
+      <thead><tr><th>Category · 항목</th><th>What it covers · 내용</th><th style="text-align:right">Pts</th></tr></thead>
+      <tbody>
+        <tr><td>AI crawler access · 크롤러 접근</td><td>robots.txt rules for AI bots, Korean crawlers · AI 봇·국내 봇 규칙</td><td class="p">30</td></tr>
+        <tr><td>Structured data · 구조화 데이터</td><td>JSON-LD types and whether they match the page · JSON-LD 종류와 화면 일치</td><td class="p">30</td></tr>
+        <tr><td>Answer-first content · 답변 우선 본문</td><td>Headings, first-paragraph answer, NAP · 제목 구조·첫 문단·NAP</td><td class="p">30</td></tr>
+        <tr><td>llms.txt <em>(optional)</em></td><td>Presence and format of an optional file · 선택 파일의 유무·형식</td><td class="p">10</td></tr>
+      </tbody>
+    </table>
+    <p class="ko" lang="ko">네 범주 100점. 접근성과 구조가 배점의 대부분인 이유는, 그 두 가지가 실제로 직접 손댈 수 있는 부분이기 때문입니다.</p>
+  </section>
+
+  <section class="honest">
+    <h2>What this checklist does not promise · 이 체크리스트가 약속하지 않는 것</h2>
+    <ul>
+      <li><strong>No citation or ranking guarantee.</strong> Whether ChatGPT, Perplexity, Gemini or Naver's AI answer cites you depends on the model, the question and the sources it picks at that moment. Nobody can promise it.
+        <span class="ko" lang="ko">인용·순위를 보장하지 않습니다. 어떤 AI가 우리 사이트를 인용할지는 모델, 질문, 그 시점에 고른 출처에 달려 있어 누구도 약속할 수 없습니다.</span></li>
+      <li><strong>"Unknown" is not "fail".</strong> A check that could not be performed is reported as unknown, with the confirmed score and the possible range. Do not "fix" something that was never shown to be broken.
+        <span class="ko" lang="ko">‘확인 불가’는 ‘실패’가 아닙니다. 수행하지 못한 검사는 확인된 점수와 가능 범위로 보고합니다. 고장으로 확인되지 않은 것을 고치지 마세요.</span></li>
+      <li><strong><code>llms.txt</code> is optional.</strong> Google has stated it is not required for Google AI search. Treat it as a bonus, not a prerequisite.
+        <span class="ko" lang="ko"><code>llms.txt</code>는 선택 사항입니다. 구글이 구글 AI 검색에 필요하지 않다고 밝혔습니다. 필수가 아니라 보너스로 보세요.</span></li>
+      <li><strong>A checklist cannot see everything.</strong> It reads the files and markup you give it; it does not know what an AI company actually crawled, and it does not render your JavaScript.
+        <span class="ko" lang="ko">체크리스트는 전부를 볼 수 없습니다. 주어진 파일과 마크업을 읽을 뿐, AI 기업의 실제 크롤링 여부를 알지 못하고 자바스크립트를 실행하지도 않습니다.</span></li>
+    </ul>
+  </section>
+
+  <section class="cta">
+    <h2>Check your own site in about two minutes · 2분이면 내 사이트 점검</h2>
+    <p>The free checker reads your <code>robots.txt</code>, <code>llms.txt</code>, JSON-LD and page structure against the same rules as this list and
+      returns a 0–100 score with a prioritized fix list. It runs in your browser: no account, no upload, English and Korean reports.</p>
+    <p class="ko" lang="ko">무료 진단기는 이 목록과 같은 기준으로 <code>robots.txt</code>·<code>llms.txt</code>·JSON-LD·페이지 구조를 읽고 0~100점과 우선순위 수정 목록을 보여 줍니다.
+      브라우저 안에서만 동작하며 계정도 업로드도 필요 없고, 영문·국문 리포트를 모두 제공합니다.</p>
+    <div class="links">
+      <a class="primary" href="https://odongho132.github.io/aeo-checker/?utm_source=gumroad&amp;utm_medium=checklist">Run the free checker · 무료 진단기</a>
+      <a class="ghost" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=gumroad&amp;utm_medium=checklist">AEO Fix Pack — $29 · 대행 패키지</a>
+    </div>
+    <p class="fine">Rather not do it yourself: the $29 Fix Pack is a human pass over your site — templates instantly after checkout, four custom files within 48 hours, one revision round within 14 days. It is files and a plan, not a ranking or citation guarantee.
+      <span class="ko" lang="ko">직접 하기 어렵다면 $29 Fix Pack은 사람이 사이트를 직접 보고 만드는 패키지입니다 — 결제 직후 템플릿, 48시간 내 맞춤 파일 4종, 14일 내 수정 1회. 결과물과 계획이며 순위·인용 보장은 아닙니다.</span></p>
+  </section>
+
+  <footer class="foot">
+    <span>Free Bilingual AEO Checklist (EN/KO) · v1.0 · 2026-12 · 무료 배포용</span>
+    <span>aeo-checker · odongho.gumroad.com</span>
+  </footer>
+
+</div>
+</body>
+</html>

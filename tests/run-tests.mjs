@@ -727,6 +727,25 @@ eq(cta.getAttribute('rel'), 'noopener noreferrer', 'CTA sets rel=noopener norefe
 eq(cta.getAttribute('data-pending'), null, 'CTA is not marked pending when Gumroad is configured');
 eq(!!udoc.querySelector('#gumroad-placeholder'), true, 'placeholder anchor exists');
 
+// free checklist lead magnet — secondary link in the report area
+const CHECKLIST_URL = 'https://odongho.gumroad.com/l/aeo-checklist';
+eq(A.CONFIG.checklistUrl, CHECKLIST_URL, 'CONFIG.checklistUrl holds the live free checklist URL');
+const clLink = udoc.querySelector('#report .report-guide a[data-track-location="checklist_lead_magnet"]');
+ok(!!clLink, 'report area links to the free checklist');
+if (clLink) {
+  eq(clLink.getAttribute('href'), CHECKLIST_URL + '?utm_source=aeo_checker&utm_medium=report', 'checklist link carries UTM tags');
+  eq(clLink.getAttribute('target'), '_blank', 'checklist link opens in a new tab');
+  eq(clLink.getAttribute('rel'), 'noopener noreferrer', 'checklist link sets rel=noopener noreferrer');
+  eq(clLink.getAttribute('data-track-location'), 'checklist_lead_magnet', 'checklist link carries its own tracking label');
+}
+const secondGuideP = udoc.querySelectorAll('#report .report-guide');
+eq(secondGuideP.length, 2, 'the report keeps the guide link and adds the checklist link');
+ok(secondGuideP.length === 2 && secondGuideP[0].querySelector('a[href="./guide-ko.html"]') !== null, 'the guide link stays first in the report');
+ok(!udoc.querySelector('#report .report-cta a[data-track-location]'), 'the checklist link is not inside the Fix Pack CTA row');
+ok(/checklist/i.test(A.I18N.en['rep.checklist']), 'EN checklist label names the checklist');
+ok(A.I18N.ko['rep.checklist'].indexOf('체크리스트') !== -1, 'KO checklist label names the checklist');
+ok(A.I18N.ko['rep.checklist'].indexOf('15') !== -1 && A.I18N.en['rep.checklist'].indexOf('15') !== -1, 'both labels name the 15 items');
+
 // theme
 const themeBtn = udoc.querySelector('#theme-toggle');
 const before = udoc.documentElement.getAttribute('data-theme');
@@ -1302,6 +1321,8 @@ trackClick(adom, adoc.querySelector('#report .report-guide a'));
 ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'report guide link sends guide_click {target: guide_ko}');
 trackClick(adom, adoc.querySelector('#report .report-cta a'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'report'), 'report CTA sends gumroad_click {location: report}');
+trackClick(adom, adoc.querySelector('#report .report-guide a[data-track-location="checklist_lead_magnet"]'));
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'report checklist link sends gumroad_click {location: checklist_lead_magnet}');
 trackClick(adom, adoc.querySelector('#gumroad-cta'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'fix_pack'), 'Fix Pack button sends gumroad_click {location: fix_pack}');
 trackClick(adom, adoc.querySelector('footer a[href="guide-en.html"]'));
@@ -1334,7 +1355,7 @@ const allTracked = [...atracks(), ...adomUrl.window.__tracks];
 const allPayloadText = allTracked.map((t) => JSON.stringify(t.data)).join(' ');
 ok(!/northwind|secret-business|https?:|\.com|\.example|<|>/i.test(allPayloadText), 'no URL, business name, HTML or pasted text ever reaches umami.track', allPayloadText.slice(0, 200));
 const allowedKeys = { diagnosis_completed: ['mode', 'tier'], gumroad_click: ['location'], guide_click: ['target'], checklist_click: ['location'] };
-const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'other', 'guide_en', 'guide_ko'], target: ['guide_en', 'guide_ko'] };
+const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
 const badShape = allTracked.filter((t) => {
   const want = allowedKeys[t.name];
   if (!want) return true;

@@ -617,6 +617,7 @@
   const CONFIG = {
     siteUrl: 'https://odongho132.github.io/aeo-checker/',
     gumroadUrl: 'https://odongho.gumroad.com/l/aeo-fix-pack', // $29 AEO Fix Pack (live on Gumroad)
+    checklistUrl: 'https://odongho.gumroad.com/l/aeo-checklist', // free 15-item EN/KO checklist (live on Gumroad)
     utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
     requestTimeoutMs: 12000
   };
@@ -820,6 +821,7 @@
       'rep.reportTitle': 'AEO readiness report — {score}/100',
       'rep.new': 'Start over',
       'rep.guide': 'Read the Korean AEO guide →',
+      'rep.checklist': 'Prefer a printable list? Get the free 15-item AEO checklist (EN/KO) →',
       'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a 30-day plan.',
 
       'prog.fetch': 'Fetching {url} …',
@@ -1150,6 +1152,7 @@
       'rep.reportTitle': 'AEO 준비도 리포트 — {score}/100',
       'rep.new': '처음부터',
       'rep.guide': '한국어 AEO 수정 가이드 보기 →',
+      'rep.checklist': '인쇄용 목록이 필요하면 — 무료 AEO 체크리스트 15항목(영·한) 받기 →',
       'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 30일 계획이 포함됩니다.',
 
       'prog.fetch': '{url} 가져오는 중 …',
@@ -2568,6 +2571,9 @@
     html += '</div>';
 
     html += '<p class="report-guide"><a href="./guide-ko.html">' + escapeHtml(t('rep.guide')) + '</a></p>';
+    if (CONFIG.checklistUrl) {
+      html += '<p class="report-guide"><a href="' + escapeHtml(CONFIG.checklistUrl + '?utm_source=aeo_checker&utm_medium=report') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet">' + escapeHtml(t('rep.checklist')) + '</a></p>';
+    }
 
     html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p>';
     html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a></div>';
