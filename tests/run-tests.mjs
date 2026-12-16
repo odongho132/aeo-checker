@@ -752,13 +752,17 @@ eq(udoc.querySelectorAll('.tab[role="tab"]').length, 4, 'tabs use the tab role')
 ok(udoc.querySelector('.skip-link'), 'skip link present');
 ok(udoc.querySelector('noscript'), 'noscript notice present');
 
-// single-file / offline
-// single-file / offline: nothing is fetched from another origin
+// single-file page: only the cookieless Umami analytics script loads from another origin
 const externalEls = [...udoc.querySelectorAll('script[src], link[rel="stylesheet"], img[src], iframe[src], video[src], audio[src]')]
   .map((el) => el.getAttribute('src') || el.getAttribute('href'))
   .filter((u) => /^https?:/.test(u || ''));
-eq(externalEls.length, 0, 'no external scripts, styles, images or frames', externalEls.slice(0, 4).join(', '));
-eq([...udoc.querySelectorAll('script')].filter((s) => s.getAttribute('src')).length, 0, 'every script is inline');
+eq(externalEls.length, 1, 'only the Umami analytics script loads from another origin', externalEls.slice(0, 4).join(', '));
+eq(externalEls[0], 'https://cloud.umami.is/script.js', 'the one external script is Umami Cloud');
+const umamiTag = udoc.querySelector('script[src="https://cloud.umami.is/script.js"]');
+ok(!!umamiTag, 'Umami script tag is present');
+ok(!!umamiTag && umamiTag.hasAttribute('defer'), 'Umami script is deferred');
+ok(!!umamiTag && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(umamiTag.getAttribute('data-website-id') || ''), 'Umami script carries a website id', umamiTag && umamiTag.getAttribute('data-website-id'));
+eq([...udoc.querySelectorAll('script')].filter((s) => s.getAttribute('src')).length, 1, 'exactly one external script tag');
 ok(html.indexOf('@import') === -1, 'no CSS @import');
 ok(html.length < 260000, 'page stays a single reasonably sized file:', html.length);
 
@@ -995,11 +999,15 @@ ok(!/guarantee/i.test(guideText), 'guide contains no English "guarantee" claim')
 ok(/보장하지\s*않습니다|보장되지\s*않습니다/.test(guideText), 'guide states explicitly that nothing is guaranteed');
 ok(!/반드시\s*1위|100%\s*노출/.test(guideText), 'no absolute ranking promises');
 
-// 13g. self-contained page (same rule as index.html)
+// 13g. self-contained page except the Umami analytics script
 const guideExternal = [...guideDoc.querySelectorAll('script[src], link[rel="stylesheet"], img[src], iframe[src], video[src], audio[src]')]
   .map((el) => el.getAttribute('src') || el.getAttribute('href'))
   .filter((u) => /^https?:/.test(u || ''));
-eq(guideExternal.length, 0, 'guide loads nothing from another origin', guideExternal.slice(0, 4).join(', '));
+eq(guideExternal.length, 1, 'guide loads only the Umami analytics script from another origin', guideExternal.slice(0, 4).join(', '));
+eq(guideExternal[0], 'https://cloud.umami.is/script.js', 'the guide external script is Umami Cloud');
+const guideUmami = guideDoc.querySelector('script[src="https://cloud.umami.is/script.js"]');
+ok(!!guideUmami && guideUmami.hasAttribute('defer'), 'guide Umami script is deferred');
+ok(!!guideUmami && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(guideUmami.getAttribute('data-website-id') || ''), 'guide Umami script carries the website id');
 ok(guide.length < 120000, 'guide stays a single reasonably sized file:', guide.length);
 ok(guide.indexOf('data-theme') !== -1, 'guide reuses the dark/light theme tokens');
 
@@ -1184,11 +1192,15 @@ ok(!/\b(we|this guide|this page|the fix pack)\s+(guarantee|promise)s?\b/i.test(g
 ok(!/#1\s*(ranking|spot)|guaranteed\s+(rank|ranking|rankings|citations?|visibility)|100%\s+(visibility|ranking)/i.test(guideEnText), 'guide-en has no absolute ranking or citation promises');
 ok(!/rank(ing)?\s+(on\s+)?page\s+one|top of google/i.test(guideEnText), 'guide-en has no page-one ranking promise');
 
-// 14h. self-contained page
+// 14h. self-contained page except the Umami analytics script
 const guideEnExternal = [...guideEnDoc.querySelectorAll('script[src], link[rel="stylesheet"], img[src], iframe[src], video[src], audio[src]')]
   .map((el) => el.getAttribute('src') || el.getAttribute('href'))
   .filter((u) => /^https?:/.test(u || ''));
-eq(guideEnExternal.length, 0, 'guide-en loads nothing from another origin', guideEnExternal.slice(0, 4).join(', '));
+eq(guideEnExternal.length, 1, 'guide-en loads only the Umami analytics script from another origin', guideEnExternal.slice(0, 4).join(', '));
+eq(guideEnExternal[0], 'https://cloud.umami.is/script.js', 'guide-en external script is Umami Cloud');
+const guideEnUmami = guideEnDoc.querySelector('script[src="https://cloud.umami.is/script.js"]');
+ok(!!guideEnUmami && guideEnUmami.hasAttribute('defer'), 'guide-en Umami script is deferred');
+ok(!!guideEnUmami && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(guideEnUmami.getAttribute('data-website-id') || ''), 'guide-en Umami script carries the website id');
 ok(guideEn.length < 120000, 'guide-en stays a single reasonably sized file:', guideEn.length);
 ok(guideEn.indexOf('data-theme') !== -1, 'guide-en reuses the dark/light theme tokens');
 ok(guideEn.indexOf("localStorage") !== -1 && guideEn.indexOf('aeo-theme') !== -1, 'guide-en shares the aeo-theme toggle');
@@ -1228,6 +1240,142 @@ ok(tocEnTotal >= 30 && tocEnTotal <= 35, 'guide-en TOC step times add up to the 
 ok(guideEnText.indexOf('The core 3 steps take about 30 minutes (or ~35 minutes with optional llms.txt); the full 7-item checklist below takes ~55 minutes.') !== -1, 'guide-en lede distinguishes the core 3 steps (~30–35 min) from the full 7-item checklist (~55 min)');
 ok(guideEnText.indexOf('30–40') === -1 && guideEnText.indexOf('30-40') === -1, 'guide-en no longer states a 30–40 minute range');
 ok(tocEn.some((li) => /does not promise/i.test(li.textContent)), 'guide-en table of contents links the limits section');
+
+/* =========================================================
+   15. Cookieless analytics (Umami) — privacy wording + events
+   ========================================================= */
+section('15. Umami analytics — privacy notice and custom events');
+
+// 15a. honest privacy copy: diagnostic inputs never uploaded, anonymous cookieless counts disclosed
+ok(html.indexOf('Nothing is uploaded, stored or logged') === -1, 'old absolute no-upload wording is gone from EN limits');
+ok(html.indexOf('아무것도 업로드·저장·기록하지 않습니다') === -1, 'old absolute no-upload wording is gone from KO limits');
+ok(!!udoc.querySelector('footer .footer-privacy'), 'footer privacy notice is rendered');
+ok(/never uploaded/i.test(A.I18N.en['foot.privacy']), 'EN footer notice says inputs are never uploaded');
+ok(/anonymous page views and button clicks/i.test(A.I18N.en['foot.privacy']) && /cookieless analytics/i.test(A.I18N.en['foot.privacy']), 'EN footer notice discloses anonymous cookieless page views and clicks');
+ok(A.I18N.ko['foot.privacy'].indexOf('업로드되지 않습니다') !== -1, 'KO footer notice says inputs are not uploaded');
+ok(A.I18N.ko['foot.privacy'].indexOf('익명') !== -1 && A.I18N.ko['foot.privacy'].indexOf('쿠키 없는') !== -1, 'KO footer notice discloses anonymous cookieless counts');
+ok(/never uploaded/i.test(A.I18N.en['limits.l5']) && /cookieless analytics/i.test(A.I18N.en['limits.l5']), 'EN limits.l5 matches the new privacy notice');
+ok(A.I18N.ko['limits.l5'].indexOf('업로드되지 않습니다') !== -1 && A.I18N.ko['limits.l5'].indexOf('쿠키 없는') !== -1, 'KO limits.l5 matches the new privacy notice');
+ok(/cookieless analytics/i.test(A.I18N.en['faq.a4']) && A.I18N.ko['faq.a4'].indexOf('쿠키 없는') !== -1, 'FAQ q4 explains anonymous cookieless analytics in both languages');
+const ldGraph = JSON.parse(udoc.querySelector('script[type="application/ld+json"]').textContent)['@graph'];
+const faqLdIndex = ldGraph.find((n) => n['@type'] === 'FAQPage');
+const faqUpload = faqLdIndex && faqLdIndex.mainEntity.find((q) => /uploaded/i.test(q.name));
+ok(!!faqUpload && /never leave your browser/i.test(faqUpload.acceptedAnswer.text) && /cookieless analytics/i.test(faqUpload.acceptedAnswer.text), 'JSON-LD FAQ answer matches the updated privacy copy');
+
+// 15b. script tag on all three aeo-checker pages
+[['index.html', html], ['guide-ko.html', guide], ['guide-en.html', guideEn]].forEach(([name, text]) => {
+  const d = new JSDOM(text).window.document;
+  const tags = [...d.querySelectorAll('script[src="https://cloud.umami.is/script.js"]')];
+  eq(tags.length, 1, name + ' loads the Umami script exactly once');
+  ok(!!tags[0] && tags[0].hasAttribute('defer'), name + ' Umami script is deferred');
+  ok(!!tags[0] && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tags[0].getAttribute('data-website-id') || ''), name + ' Umami website id format');
+});
+
+// 15c. runtime event hooks in index.html (stubbed window.umami)
+function analyticsDom(fetchImpl) {
+  return new JSDOM(html, {
+    runScripts: 'dangerously',
+    url: 'https://odongho132.github.io/aeo-checker/',
+    pretendToBeVisual: true,
+    virtualConsole: new VirtualConsole(),
+    beforeParse(window) {
+      window.__tracks = [];
+      window.umami = { track: (name, data) => window.__tracks.push({ name, data: data ? Object.assign({}, data) : {} }) };
+      if (fetchImpl) window.fetch = fetchImpl;
+    }
+  });
+}
+function trackClick(dom, el) {
+  el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+}
+const adom = analyticsDom();
+const adoc = adom.window.document;
+const atracks = () => adom.window.__tracks;
+const alast = (name) => { const l = atracks().filter((t) => t.name === name); return l[l.length - 1]; };
+
+trackClick(adom, adoc.querySelector('#tab-checklist'));
+ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'tab'), 'opening the checklist tab sends checklist_click {location: tab}');
+trackClick(adom, adoc.querySelector('[data-sample="saas"]'));
+let diag = alast('diagnosis_completed');
+ok(!!diag && diag.data.mode === 'sample' && diag.data.tier === 'high', 'sample audit sends diagnosis_completed {mode: sample, tier: high}', JSON.stringify(diag));
+trackClick(adom, adoc.querySelector('#report .report-guide a'));
+ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'report guide link sends guide_click {target: guide_ko}');
+trackClick(adom, adoc.querySelector('#report .report-cta a'));
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'report'), 'report CTA sends gumroad_click {location: report}');
+trackClick(adom, adoc.querySelector('#gumroad-cta'));
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'fix_pack'), 'Fix Pack button sends gumroad_click {location: fix_pack}');
+trackClick(adom, adoc.querySelector('footer a[href="guide-en.html"]'));
+ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_en'), 'footer guide-en link sends guide_click {target: guide_en}');
+trackClick(adom, adoc.querySelector('footer a[href="guide-ko.html"]'));
+ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'footer guide-ko link sends guide_click {target: guide_ko}');
+trackClick(adom, adoc.querySelector('#cl-run'));
+diag = alast('diagnosis_completed');
+ok(!!diag && diag.data.mode === 'checklist' && diag.data.tier === 'low', 'checklist run sends diagnosis_completed {mode: checklist, tier: low}', JSON.stringify(diag));
+ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'run'), 'checklist run sends checklist_click {location: run}');
+trackClick(adom, adoc.querySelector('[data-tab="paste"]'));
+trackClick(adom, adoc.querySelector('[data-fill="html"]'));
+trackClick(adom, adoc.querySelector('[data-fill="robots"]'));
+trackClick(adom, adoc.querySelector('[data-fill="llms"]'));
+trackClick(adom, adoc.querySelector('#paste-run'));
+diag = alast('diagnosis_completed');
+ok(!!diag && diag.data.mode === 'paste' && diag.data.tier === 'high', 'paste audit sends diagnosis_completed {mode: paste, tier: high}', JSON.stringify(diag));
+
+// URL mode with a stubbed fetch + umami stub
+const adomUrl = analyticsDom(okFetch);
+const adocUrl = adomUrl.window.document;
+adocUrl.querySelector('#url-input').value = 'https://secret-business.example.com/private-path';
+adocUrl.querySelector('#url-form').dispatchEvent(new adomUrl.window.Event('submit', { bubbles: true, cancelable: true }));
+await new Promise((r) => setTimeout(r, 120));
+const urlDiag = adomUrl.window.__tracks.filter((t) => t.name === 'diagnosis_completed').pop();
+ok(!!urlDiag && urlDiag.data.mode === 'url' && urlDiag.data.tier === 'high', 'URL audit sends diagnosis_completed {mode: url, tier: high}', JSON.stringify(urlDiag));
+
+// 15d. payload guard: fixed keys and values only; no URL, business name, HTML or pasted text
+const allTracked = [...atracks(), ...adomUrl.window.__tracks];
+const allPayloadText = allTracked.map((t) => JSON.stringify(t.data)).join(' ');
+ok(!/northwind|secret-business|https?:|\.com|\.example|<|>/i.test(allPayloadText), 'no URL, business name, HTML or pasted text ever reaches umami.track', allPayloadText.slice(0, 200));
+const allowedKeys = { diagnosis_completed: ['mode', 'tier'], gumroad_click: ['location'], guide_click: ['target'], checklist_click: ['location'] };
+const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'other', 'guide_en', 'guide_ko'], target: ['guide_en', 'guide_ko'] };
+const badShape = allTracked.filter((t) => {
+  const want = allowedKeys[t.name];
+  if (!want) return true;
+  const keys = Object.keys(t.data || {}).sort();
+  if (JSON.stringify(keys) !== JSON.stringify(want.slice().sort())) return true;
+  return keys.some((k) => !allowedValues[k] || allowedValues[k].indexOf(t.data[k]) === -1);
+});
+eq(badShape.length, 0, 'every umami event uses only whitelisted keys and fixed values', JSON.stringify(badShape.slice(0, 3)));
+const tdSrc = html.match(/function trackDiagnosis\(report, mode\) \{[\s\S]*?\n  \}/);
+ok(!!tdSrc && !/\.url\b|\.html\b|robots|llms/i.test(tdSrc[0]), 'trackDiagnosis never reads the audited URL or pasted content');
+ok(typeof adom.window.umami.track === 'function' && atracks().length > 5, 'umami.track receives the events');
+
+// 15e. guide pages track Gumroad + cross-guide clicks
+function guideAnalyticsDom(source, url) {
+  return new JSDOM(source, {
+    runScripts: 'dangerously',
+    url,
+    pretendToBeVisual: true,
+    virtualConsole: new VirtualConsole(),
+    beforeParse(window) {
+      window.__tracks = [];
+      window.umami = { track: (name, data) => window.__tracks.push({ name, data: data ? Object.assign({}, data) : {} }) };
+    }
+  });
+}
+const gkoDom = guideAnalyticsDom(guide, 'https://odongho132.github.io/aeo-checker/guide-ko.html');
+const gkoFix = [...gkoDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com') !== -1);
+ok(!!gkoFix, 'guide-ko has a Gumroad link');
+if (gkoFix) trackClick(gkoDom, gkoFix);
+ok(gkoDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'guide_ko'), 'guide-ko Gumroad click sends gumroad_click {location: guide_ko}');
+const gkoCross = [...gkoDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '') === 'guide-en.html');
+if (gkoCross) trackClick(gkoDom, gkoCross);
+ok(gkoDom.window.__tracks.some((t) => t.name === 'guide_click' && t.data.target === 'guide_en'), 'guide-ko cross-guide link sends guide_click {target: guide_en}');
+const genDom = guideAnalyticsDom(guideEn, 'https://odongho132.github.io/aeo-checker/guide-en.html');
+const genFix = [...genDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('odongho.gumroad.com') !== -1);
+ok(!!genFix, 'guide-en has a Gumroad link');
+if (genFix) trackClick(genDom, genFix);
+ok(genDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'guide_en'), 'guide-en Gumroad click sends gumroad_click {location: guide_en}');
+const genCross = [...genDom.window.document.querySelectorAll('a[href]')].find((a) => (a.getAttribute('href') || '') === 'guide-ko.html');
+if (genCross) trackClick(genDom, genCross);
+ok(genDom.window.__tracks.some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'guide-en cross-guide link sends guide_click {target: guide_ko}');
 
 /* =========================================================
    Done

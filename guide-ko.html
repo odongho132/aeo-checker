@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://odongho132.github.io/aeo-checker/guide-en.html" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <meta name="theme-color" content="#0a0d13" />
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b131a034-1f89-485a-8b94-d16869fa382c"></script>
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="AEO Checker" />
 <meta property="og:title" content="AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서" />
@@ -709,6 +710,19 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
 <script>
 (function () {
   'use strict';
+  // anonymous click events — fixed labels only, never page content
+  function track(name, data) {
+    try {
+      if (window.umami && typeof window.umami.track === 'function') window.umami.track(name, data || {});
+    } catch (e) { /* analytics must never break the page */ }
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('odongho.gumroad.com') !== -1) track('gumroad_click', { location: 'guide_ko' });
+    if (/(^|\/)guide-en\.html/.test(href)) track('guide_click', { target: 'guide_en' });
+  });
   var KEY = 'aeo-theme';
   var root = document.documentElement;
   try {

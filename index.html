@@ -11,6 +11,7 @@
 <link rel="alternate" hreflang="x-default" href="https://odongho132.github.io/aeo-checker/" />
 <meta name="robots" content="index,follow,max-image-preview:large" />
 <meta name="theme-color" content="#0a0d13" />
+<script defer src="https://cloud.umami.is/script.js" data-website-id="b131a034-1f89-485a-8b94-d16869fa382c"></script>
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="AEO Checker" />
 <meta property="og:title" content="AEO Readiness Checker — Free AI Search Audit" />
@@ -95,7 +96,7 @@
           "name": "Is my data uploaded anywhere?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No. The audit runs entirely in your browser. Pasted code stays in the page, and a URL check is a direct request from your browser to that site. There is no account, no server and no storage."
+            "text": "Your diagnostic inputs never leave your browser. The audit runs entirely in the page, and a URL check is a direct request from your browser to that site. There is no account and no server storage. Only anonymous page views and button clicks (mode, score band, link target — never your URL, HTML or pasted text) are counted with cookieless analytics."
           }
         }
       ]
@@ -579,7 +580,7 @@
             <li data-i18n="limits.l2">It cannot confirm that an AI company actually crawled you.</li>
             <li data-i18n="limits.l3">It reads the first 4 paragraphs for the summary check, not the whole page.</li>
             <li data-i18n="limits.l4">Korean crawler checks matter only if you serve Korean-language customers.</li>
-            <li data-i18n="limits.l5">Nothing is uploaded, stored or logged — there is no backend.</li>
+            <li data-i18n="limits.l5">Diagnostic inputs stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics.</li>
             <li data-i18n="limits.l6">llms.txt is an emerging, optional proposal: Google has said it is not required for Google AI search, so it is weighted at only 10 of 100 points.</li>
           </ul>
         </div>
@@ -601,9 +602,10 @@
       <a href="robots.txt">robots.txt</a>
     </div>
   </div>
+  <div class="wrap"><p class="footer-privacy micro" style="margin:14px 0 0" data-i18n="foot.privacy">Diagnostic inputs (URL, HTML and pasted text) stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics.</p></div>
 </footer>
 
-<noscript><div class="wrap"><p>This checker needs JavaScript to parse your files. Nothing is uploaded either way.</p></div></noscript>
+<noscript><div class="wrap"><p>This checker needs JavaScript to parse your files. Your diagnostic inputs are not uploaded either way.</p></div></noscript>
 
 <script>
 (function () {
@@ -618,6 +620,32 @@
     utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
     requestTimeoutMs: 12000
   };
+
+  /* =========================================================
+     Anonymous analytics events (Umami, cookieless)
+     Only fixed labels and a score band are sent — never a URL,
+     business name, pasted HTML, robots.txt or llms.txt text.
+     ========================================================= */
+  function trackEvent(name, data) {
+    try {
+      if (typeof window !== 'undefined' && window.umami && typeof window.umami.track === 'function') {
+        window.umami.track(name, data || {});
+      }
+    } catch (e) { /* analytics must never break the audit */ }
+  }
+
+  function scoreTier(score) {
+    if (score == null || isNaN(score)) return 'none';
+    if (score >= 75) return 'high';
+    if (score >= 55) return 'mid';
+    return 'low';
+  }
+
+  function trackDiagnosis(report, mode) {
+    if (!report) return;
+    const safeMode = (mode === 'url' || mode === 'paste' || mode === 'sample' || mode === 'checklist') ? mode : 'other';
+    trackEvent('diagnosis_completed', { mode: safeMode, tier: scoreTier(report.score) });
+  }
 
   const WEIGHTS = { crawler: 30, llms: 10, schema: 30, content: 30 };
 
@@ -719,7 +747,7 @@
       'faq.q3': 'Why does a URL check sometimes fail?',
       'faq.a3': 'Browsers block cross-origin reads, so a page without CORS headers cannot be fetched from this site. The checker says so instead of routing your URL through a third-party proxy, then offers a one-click switch to pasting the HTML, robots.txt and llms.txt.',
       'faq.q4': 'Is my data uploaded anywhere?',
-      'faq.a4': 'No. The audit runs entirely in your browser. Pasted code stays in the page, and a URL check is a direct request from your browser to that site. There is no account, no server and no storage.',
+      'faq.a4': 'Your diagnostic inputs never leave your browser. The audit runs in the page, a URL check is a direct request from your browser to that site, and there is no account or server storage. Only anonymous page views and button clicks (mode, score band, link target — never your URL, HTML or pasted text) are counted with cookieless analytics.',
       'faq.q5': 'I run a small Korean business. Do I need llms.txt?',
       'faq.a5': 'It is optional, and no AI company has promised to read it — Google has said it is not required for Google AI search, which is why it carries only 10 of 100 points here. It is also cheap: one file at the site root listing your key pages with one-line descriptions. For Korean customers, the larger wins are usually allowing Naver Yeti and Kakao crawlers, adding LocalBusiness JSON-LD with a Korean address, and writing one direct answer paragraph per service page.',
       'faq.q6': 'What exactly do I get for $29?',
@@ -732,10 +760,11 @@
       'limits.l2': 'It cannot confirm that an AI company actually crawled you.',
       'limits.l3': 'It reads the first four paragraphs for the summary check, not the whole page.',
       'limits.l4': 'Korean crawler checks matter only if you serve Korean-language customers.',
-      'limits.l5': 'Nothing is uploaded, stored or logged — there is no backend.',
+      'limits.l5': 'Diagnostic inputs stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics.',
       'limits.l6': 'llms.txt is an emerging, optional proposal: Google has said it is not required for Google AI search, so it is weighted at only 10 of 100 points.',
 
       'foot.copy': 'AEO Checker — free, bilingual, runs in your browser.',
+      'foot.privacy': 'Diagnostic inputs (URL, HTML and pasted text) stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics.',
       'foot.limits': 'Limits',
       'foot.guide': 'Korean AEO guide',
       'foot.guide_en': 'English AEO guide',
@@ -1048,7 +1077,7 @@
       'faq.q3': 'URL 검사가 실패하는 이유는 무엇인가요?',
       'faq.a3': '브라우저는 교차 출처 읽기를 막습니다. CORS 헤더가 없는 페이지는 이 사이트에서 가져올 수 없습니다. 검사기는 URL을 제3자 프록시로 몰래 보내지 않고 그 사실을 알린 뒤, HTML·robots.txt·llms.txt를 붙여넣는 방식으로 한 번에 전환해 드립니다.',
       'faq.q4': '제 데이터가 어디로 업로드되나요?',
-      'faq.a4': '업로드되지 않습니다. 진단은 전부 브라우저 안에서 실행됩니다. 붙여넣은 코드는 페이지를 떠나지 않고, URL 검사는 브라우저가 그 사이트로 직접 보내는 요청입니다. 계정도 서버도 저장도 없습니다.',
+      'faq.a4': '진단 입력은 브라우저를 떠나지 않습니다. 진단은 페이지 안에서 실행되고, URL 검사는 브라우저가 그 사이트로 직접 보내는 요청이며, 계정도 서버 저장도 없습니다. 익명 페이지 조회와 버튼 클릭(모드·점수 구간·링크 대상만 — URL·HTML·붙여넣은 텍스트는 전송하지 않음)만 쿠키 없는 분석으로 집계됩니다.',
       'faq.q5': '한국에서 작은 사업체를 하는데 llms.txt가 필요한가요?',
       'faq.a5': '선택 사항이고, 아직 어떤 AI 기업도 llms.txt를 반드시 읽는다고 약속하지 않았습니다. 구글도 Google AI 검색에 필요하지 않다고 밝혔기 때문에 이 검사기에서도 100점 중 10점만 반영합니다. 대신 비용은 거의 없습니다. 사이트 루트에 핵심 페이지와 한 줄 설명을 담은 파일 하나면 됩니다. 한국 고객에게는 보통 네이버 Yeti·카카오 크롤러 허용, 한국 주소가 들어간 LocalBusiness JSON-LD, 서비스 페이지마다 직접 답변 문단 하나를 넣는 것이 더 큰 효과를 냅니다.',
       'faq.q6': '$29에 정확히 무엇을 받나요?',
@@ -1061,10 +1090,11 @@
       'limits.l2': 'AI 기업이 실제로 크롤링했는지는 확인할 수 없습니다.',
       'limits.l3': '요약 검사는 첫 4개 문단만 봅니다.',
       'limits.l4': '한국 크롤러 검사는 한국어 고객을 상대할 때만 의미가 있습니다.',
-      'limits.l5': '아무것도 업로드·저장·기록하지 않습니다. 백엔드가 없습니다.',
+      'limits.l5': '진단 입력은 브라우저에만 머물고 업로드되지 않습니다. 익명 페이지 조회와 버튼 클릭만 쿠키 없는 분석으로 집계됩니다.',
       'limits.l6': 'llms.txt는 아직 제안 단계의 선택 파일입니다. 구글은 Google AI 검색에 필요하지 않다고 밝혔기에 100점 중 10점만 반영합니다.',
 
       'foot.copy': 'AEO Checker — 무료, 이중언어, 브라우저에서 실행',
+      'foot.privacy': '진단 입력(URL·HTML·붙여넣은 텍스트)은 브라우저에만 머물고 업로드되지 않습니다. 익명 페이지 조회와 버튼 클릭만 쿠키 없는 분석으로 집계됩니다.',
       'foot.limits': '한계',
       'foot.guide': '한국어 AEO 가이드',
       'foot.guide_en': '영문 AEO 가이드',
@@ -2963,6 +2993,7 @@
     showResults();
     setProgress(t('prog.done'), 'ok');
     scrollToResults();
+    trackDiagnosis(report, report.meta && report.meta.source);
     return report;
   }
 
@@ -3174,6 +3205,29 @@
     applyI18n();
     updateGumroad();
 
+    // anonymous click events — fixed location/target labels only
+    document.addEventListener('click', function (e) {
+      const target = e.target;
+      const link = target && target.closest ? target.closest('a[href]') : null;
+      if (link) {
+        const href = link.getAttribute('href') || '';
+        if (href.indexOf('odongho.gumroad.com') !== -1) {
+          const loc = link.getAttribute('data-track-location') || (link.closest('#fix-pack') ? 'fix_pack' : 'other');
+          trackEvent('gumroad_click', { location: loc });
+        } else if (link.closest('.report-cta')) {
+          trackEvent('gumroad_click', { location: 'report' });
+        }
+        if (/(^|\/)guide-en\.html/.test(href)) trackEvent('guide_click', { target: 'guide_en' });
+        if (/(^|\/)guide-ko\.html/.test(href)) trackEvent('guide_click', { target: 'guide_ko' });
+      }
+      if (target && target.closest && target.closest('#tab-checklist')) {
+        trackEvent('checklist_click', { location: 'tab' });
+      }
+      if (target && target.closest && target.closest('#cl-run')) {
+        trackEvent('checklist_click', { location: 'run' });
+      }
+    });
+
     // tabs
     $$('.tab').forEach(function (b) {
       b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
@@ -3377,6 +3431,7 @@
         showResults();
         setProgress(t('prog.done'), 'ok');
         scrollToResults();
+        trackDiagnosis(report, 'checklist');
       });
     }
 
