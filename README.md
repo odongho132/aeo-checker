@@ -3,10 +3,10 @@
 서버비 $0으로 돌아가는 **단일 파일 정적 웹 도구**입니다. `index.html` 하나에 HTML·CSS·JS·영/한 사전이 전부 들어 있어 GitHub Pages, Cloudflare Pages, Vercel, 심지어 로컬 파일로 열어도 그대로 동작합니다. 외부 CDN·폰트·라이브러리 요청이 없습니다.
 
 - **진단기**: `index.html` (영문 기본, 한국어 전환, 브라우저 언어 자동 감지)
-- **검증**: `tests/run-tests.mjs` — **410개 검증 항목 전부 통과**
-- **판매 퍼널**: 같은 페이지 안 `#fix-pack` 섹션 + `#gumroad-placeholder` CTA (Gumroad URL 연결 전에는 결제가 잠긴 상태로 정직하게 표시)
+- **검증**: `tests/run-tests.mjs` — **413개 검증 항목 전부 통과**
+- **판매 퍼널**: 같은 페이지 안 `#fix-pack` 섹션 + Gumroad 결제 CTA (`https://odongho.gumroad.com/l/aeo-fix-pack`, UTM 자동 부착·새 탭 열기)
 
-> GitHub Pages에 게시되어 있습니다: `https://odongho132.github.io/aeo-checker/`. Gumroad는 아직 연결 전이라 결제 CTA는 잠긴 상태로 정직하게 표시됩니다. (아래 "Gumroad 등록 키트" 참고)
+> GitHub Pages에 게시되어 있습니다: `https://odongho132.github.io/aeo-checker/`. $29 AEO Fix Pack은 Gumroad(`https://odongho.gumroad.com/l/aeo-fix-pack`)에 공개되어 있고, 페이지의 결제 CTA가 이 상품에 연결되어 있습니다.
 
 ---
 
@@ -33,7 +33,7 @@ products/aeo-checker/
 ├── og.png                # 1200×630 소셜 카드
 ├── .nojekyll             # GitHub Pages가 파일을 그대로 서빙하도록
 ├── README.md
-└── tests/run-tests.mjs   # jsdom 자동화 테스트 410개
+└── tests/run-tests.mjs   # jsdom 자동화 테스트 413개
 ```
 
 > `tests/run-tests.mjs`는 **복사본이 아니라 배포될 `index.html` 자체를 jsdom에 로드**해서 검사합니다. 로직과 화면이 따로 검증되는 일이 없습니다.
@@ -99,7 +99,7 @@ npm i -D jsdom
 node tests/run-tests.mjs
 ```
 
-**결과: 410 assertions, 실패 0.** (`ALL TESTS PASSED`)
+**결과: 413 assertions, 실패 0.** (`ALL TESTS PASSED`)
 
 | 구간 | 검증 내용 |
 |---|---|
@@ -114,7 +114,7 @@ node tests/run-tests.mjs
 | 7. 체크리스트 | 항목별 배점 합 30/10/30/30, 전부/전무/일부 |
 | 8. 생성기 | llms.txt **재파싱 10/10**, 대괄호 이스케이프, 7개 스키마 유형 필수 필드, 가격 문자열, 한국어 fallback 질문 |
 | 9. 보안 | 악성 HTML/llms.txt 투입 시 `<script>`·`<img onerror>`·`<svg onload>`·`javascript:` 미실행, 속성 따옴표 이스케이프, 마크다운 링크 탈출 차단 |
-| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·확인 불가 11개·수동 확인 박스, Clear 시 체크박스 해제, CTA placeholder, 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
+| 10. UI | 탭 4개, 샘플 클릭 → 게이지 100, 카드 4·체크 24, 언어 전환 후 리포트 유지, 체크리스트 22점, 빈 붙여넣기 에러, 스키마 유형 변경, 확인 불가 체크박스 → 60점·범위 60~100·확인 불가 11개·수동 확인 박스, Clear 시 체크박스 해제, Gumroad CTA 연결(URL·UTM·새 탭·pending 해제), 테마 저장, 라벨/aria/skip link, 외부 요청 0 |
 | 11. 자기 진단 | 배포 페이지 100점, H1 1개, 질문형 H2, 메타 설명 길이, hreflang, FAQPage |
 | 11b–12. URL | URL 정규화, **fetch 스텁으로 성공 경로(93점, 404는 확인된 파일 없음)·CORS 실패 경로·잘못된 URL** 검증, 실패 시 리포트를 만들지 않고 붙여넣기로 전환, **robots.txt만 CORS 차단 시 70점·범위 70~100·확인 불가 6개** |
 
@@ -154,6 +154,7 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 | **카테고리/태그** | Business · Marketing / `aeo`, `llms.txt`, `geo`, `schema`, `json-ld`, `korean`, `bilingual`, `ai-search` |
 | **커버 이미지** | `og.png` (1200×630) |
 | **상품 유형** | Digital product + "Content" 탭에 구매 후 안내를 넣는 반자동 서비스 |
+| **상품 URL** | `https://odongho.gumroad.com/l/aeo-fix-pack` (공개됨 · 진단기 CTA 연결 완료) |
 
 ### 설명 (영문 초안)
 
@@ -210,7 +211,7 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 - [ ] Content 탭에 구매 후 안내 + 인테이크 질문 3개
 - [ ] 환불 정책 문구: "디지털 산출물 특성상 작업 착수 전 24시간 내 전액 환불, 착수 후에는 수정 라운드로 대응"
 - [ ] 무료 진단기 URL을 설명 첫 문단과 `llms.txt`에 기입
-- [ ] **Gumroad URL을 `CONFIG.gumroadUrl`에 넣고** CTA 활성화 → 실제 클릭·결제 페이지 확인
+- [x] **Gumroad URL을 `CONFIG.gumroadUrl`에 넣고** CTA 활성화 → 실제 클릭·결제 페이지 확인 (`https://odongho.gumroad.com/l/aeo-fix-pack`)
 
 ---
 
@@ -219,13 +220,13 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 ```js
 const CONFIG = {
   siteUrl: 'https://odongho132.github.io/aeo-checker/',
-  gumroadUrl: '',                  // ← Gumroad 상품 URL. 비어 있으면 CTA가 "연결되지 않음" 상태로 잠깁니다.
+  gumroadUrl: 'https://odongho.gumroad.com/l/aeo-fix-pack', // ← 연결된 Gumroad 상품 URL. 비우면 CTA가 "연결되지 않음" 상태로 잠깁니다.
   utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
   requestTimeoutMs: 12000
 };
 ```
 
-`gumroadUrl`이 비어 있으면 CTA는 `#gumroad-placeholder`로 이동하고, 클릭 시 "Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다"라고 안내합니다. **가짜 결제 버튼을 만들지 않기 위한 의도적 상태**이며, 테스트도 이 상태를 검사합니다. URL을 채우면 `target="_blank"`, `rel="noopener noreferrer"`, UTM이 자동으로 붙습니다.
+현재 `gumroadUrl`에는 공개된 $29 AEO Fix Pack인 `https://odongho.gumroad.com/l/aeo-fix-pack`이 들어 있어 CTA가 바로 결제 페이지로 이동합니다 — `target="_blank"`, `rel="noopener noreferrer"`, UTM(`utm_source=aeo_checker&utm_medium=cta`)이 자동으로 붙고, 테스트가 이 연결 상태를 검사합니다. 값을 비우면 CTA는 `#gumroad-placeholder`로 돌아가고 클릭 시 "Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다"라고 안내하는 **가짜 결제 버튼을 만들지 않기 위한 의도적 상태**로 잠깁니다.
 
 ---
 

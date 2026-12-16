@@ -696,10 +696,14 @@ click(udoc.querySelector('#paste-clear'));
 eq(udoc.querySelector('#robots-unknown').checked, false, 'clear resets the robots unknown box');
 eq(udoc.querySelector('#llms-unknown').checked, false, 'clear resets the llms unknown box');
 
-// CTA placeholder
+// CTA connected to the live Gumroad product
+const GUMROAD_URL = 'https://odongho.gumroad.com/l/aeo-fix-pack';
 const cta = udoc.querySelector('#gumroad-cta');
-eq(cta.getAttribute('href'), '#gumroad-placeholder', 'CTA points at the placeholder anchor');
-eq(cta.getAttribute('data-pending'), 'true', 'CTA marked as pending while Gumroad is unconfigured');
+eq(A.CONFIG.gumroadUrl, GUMROAD_URL, 'CONFIG.gumroadUrl holds the live Gumroad product URL');
+eq(cta.getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=cta', 'CTA links to the Gumroad product with UTM tags');
+eq(cta.getAttribute('target'), '_blank', 'CTA opens Gumroad in a new tab');
+eq(cta.getAttribute('rel'), 'noopener noreferrer', 'CTA sets rel=noopener noreferrer');
+eq(cta.getAttribute('data-pending'), null, 'CTA is not marked pending when Gumroad is configured');
 eq(!!udoc.querySelector('#gumroad-placeholder'), true, 'placeholder anchor exists');
 
 // theme
