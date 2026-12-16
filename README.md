@@ -172,7 +172,7 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 > - Custom `llms.txt` written from your real pages, in English **and** Korean
 > - JSON-LD bundle: Organization / LocalBusiness or Product / FAQPage / HowTo, with `hreflang` and `inLanguage` set
 > - Competitor prompt audit: 20 buying questions, who gets cited today, and why
-> - 30-day fix plan ordered by impact, with copy-paste snippets
+> - Prioritized fix plan ordered by impact, with copy-paste snippets
 > - One revision round within 14 days
 >
 > **Who it is for:** bilingual English/Korean businesses — 한인 병원·로펌·식당, 한국 SaaS·커머스 — that need to show up in both ChatGPT answers and Naver.
@@ -193,7 +193,7 @@ gh api "repos/odongho132/aeo-checker/pages" -X Post -f "source[branch]=main" -f 
 > - 실제 페이지를 기반으로 쓴 맞춤 `llms.txt` (영문·국문)
 > - JSON-LD 묶음: Organization / LocalBusiness·Product / FAQPage / HowTo + `hreflang`·`inLanguage`
 > - 경쟁 프롬프트 감사: 구매 질문 20개, 지금 누가 인용되는지, 왜인지
-> - 효과 순서 30일 수정 계획 + 복사해 쓰는 코드 조각
+> - 효과 순서 우선순위 수정 계획 + 복사해 쓰는 코드 조각
 > - 14일 내 1회 수정 라운드
 >
 > **이런 분께:** 한인 병원·로펌·식당, 한국 SaaS·커머스처럼 영어권과 한국어권 고객을 동시에 상대하는 비즈니스.
