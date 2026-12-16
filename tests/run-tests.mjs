@@ -1044,8 +1044,9 @@ const tocLlms = [...guideDoc.querySelectorAll('.toc li')].find((li) => li.textCo
 ok(tocLlms && /5\s*분/.test(tocLlms.textContent) && !/30\s*분/.test(tocLlms.textContent), 'table of contents gives llms.txt 5 minutes, not 30: ' + (tocLlms && tocLlms.textContent.replace(/\s+/g, ' ').trim()));
 const tocMinutes = [...guideDoc.querySelectorAll('.toc li')].map((li) => (li.textContent.match(/(\d+)\s*분/) || [])[1]).filter(Boolean).map(Number);
 const tocTotal = tocMinutes.reduce((a, b) => a + b, 0);
-ok(tocTotal >= 30 && tocTotal <= 40, 'the four steps add up inside the promised 30–40 minutes (' + tocTotal + '분)');
-ok(guideText.indexOf('30~40분') !== -1, 'the 30–40 minute promise is still stated in the lede');
+ok(tocTotal >= 30 && tocTotal <= 35, 'the TOC steps add up to the promised 30–35 minutes (' + tocTotal + '분)');
+ok(guideText.indexOf('핵심 3단계는 약 30~35분, 아래 전체 7항목 체크리스트(사이트맵·OG 등 포함)는 약 55분 걸립니다.') !== -1, 'the lede distinguishes the core 3 steps (30~35 min) from the full 7-item checklist (~55 min)');
+ok(guideText.indexOf('30~40분') === -1, 'the old 30~40 minute wording is gone');
 
 /* =========================================================
    14. English AEO guide page (guide-en.html)
@@ -1223,8 +1224,9 @@ ok(/optional/i.test(llmsChecklistEn.querySelector('strong').textContent), 'guide
 const tocEn = [...guideEnDoc.querySelectorAll('.toc li')];
 const tocEnMinutes = tocEn.map((li) => (li.textContent.match(/(\d+)\s*min/) || [])[1]).filter(Boolean).map(Number);
 const tocEnTotal = tocEnMinutes.reduce((a, b) => a + b, 0);
-ok(tocEnTotal >= 30 && tocEnTotal <= 40, 'guide-en step times add up inside the promised range (' + tocEnTotal + ' min)');
-ok(/about 30 minutes/i.test(guideEnText) && /about 35/i.test(guideEnText), 'guide-en states the required and optional time totals in the lede');
+ok(tocEnTotal >= 30 && tocEnTotal <= 35, 'guide-en TOC step times add up to the promised 30–35 minutes (' + tocEnTotal + ' min)');
+ok(guideEnText.indexOf('The core 3 steps take about 30 minutes (or ~35 minutes with optional llms.txt); the full 7-item checklist below takes ~55 minutes.') !== -1, 'guide-en lede distinguishes the core 3 steps (~30–35 min) from the full 7-item checklist (~55 min)');
+ok(guideEnText.indexOf('30–40') === -1 && guideEnText.indexOf('30-40') === -1, 'guide-en no longer states a 30–40 minute range');
 ok(tocEn.some((li) => /does not promise/i.test(li.textContent)), 'guide-en table of contents links the limits section');
 
 /* =========================================================
