@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found — Dongho Digital</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0a0d13" />
+<link rel="icon" href="https://odongho132.github.io/favicon.ico" sizes="any" />
+<link rel="icon" href="https://odongho132.github.io/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="https://odongho132.github.io/apple-touch-icon.png" />
+<link rel="manifest" href="https://odongho132.github.io/site.webmanifest" />
+<style>
+  :root{
+    --bg:#090c12; --panel:#111826; --line:#222c3d; --line-soft:#1b2433;
+    --text:#e9eef7; --muted:#93a1b8; --muted-2:#6f7d94; --accent:#5eead4;
+    --radius:16px; --shadow:0 18px 40px -24px rgba(0,0,0,.7);
+    --font:-apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono:ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --bg:#f5f7fb; --panel:#ffffff; --line:#dbe3ef; --line-soft:#e8eef7;
+      --text:#16202f; --muted:#51617a; --muted-2:#6b7a91; --accent:#0f8f80;
+      --shadow:0 18px 40px -28px rgba(15,30,60,.28);
+    }
+  }
+  *{ box-sizing:border-box; }
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+    min-height:100vh; display:flex; flex-direction:column;
+  }
+  a{ color:var(--accent); }
+  a:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+  .wrap{ width:min(760px, 100% - 32px); margin:0 auto; }
+  header.site{
+    display:flex; align-items:center; padding:20px 0; border-bottom:1px solid var(--line-soft);
+  }
+  .brand{ display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text); font-weight:700; letter-spacing:-.01em; }
+  .brand svg{ width:28px; height:28px; display:block; }
+  main{ padding:56px 0 40px; flex:1; }
+  .code{
+    display:inline-block; font-family:var(--mono); font-size:12px; font-weight:700; letter-spacing:.1em;
+    color:var(--accent); border:1px solid var(--line); border-radius:999px; padding:3px 11px; margin-bottom:16px;
+  }
+  h1{ margin:0 0 16px; font-size:clamp(26px, 5vw, 38px); line-height:1.2; letter-spacing:-.02em; }
+  h1 .ko{ display:block; font-size:clamp(19px, 3.6vw, 26px); color:var(--muted); font-weight:600; margin-top:6px; }
+  p{ margin:0 0 10px; color:var(--muted); font-size:16px; max-width:60ch; }
+  p[lang="ko"]{ font-size:15px; color:var(--muted-2); }
+  h2{ font-size:12.5px; text-transform:uppercase; letter-spacing:.1em; color:var(--muted-2); margin:32px 0 12px; }
+  ul.links{ list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:10px; }
+  ul.links a{
+    display:flex; flex-direction:column; gap:2px; text-decoration:none; color:var(--text);
+    background:var(--panel); border:1px solid var(--line-soft); border-radius:var(--radius);
+    padding:14px 16px; box-shadow:var(--shadow); transition:border-color .15s ease, transform .15s ease;
+  }
+  ul.links a:hover{ border-color:var(--accent); transform:translateY(-1px); }
+  ul.links .name{ font-weight:650; color:var(--text); }
+  ul.links .url{ font-family:var(--mono); font-size:11.5px; color:var(--muted-2); word-break:break-all; }
+  footer.site{
+    border-top:1px solid var(--line-soft); padding:18px 0 28px; font-size:12.5px; color:var(--muted-2);
+  }
+  @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site">
+    <a class="brand" href="https://odongho132.github.io/">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0a0d13"/><circle cx="32" cy="32" r="17" fill="none" stroke="#5eead4" stroke-width="5"/><circle cx="32" cy="32" r="5" fill="#5eead4"/></svg>
+      <span>Dongho Digital</span>
+    </a>
+  </header>
+
+  <main>
+    <span class="code">404</span>
+    <h1>Page not found<span class="ko" lang="ko">페이지를 찾을 수 없습니다</span></h1>
+    <p lang="en">The page you requested does not exist or may have moved. The free tools below run in your browser — no account needed.</p>
+    <p lang="ko">요청하신 페이지가 없거나 주소가 바뀌었을 수 있습니다. 아래 무료 도구는 브라우저에서 바로 실행되며 계정이 필요 없습니다.</p>
+
+    <h2>Free tools / 무료 도구</h2>
+    <ul class="links">
+      <li><a href="https://odongho132.github.io/"><span class="name">Dongho Digital home</span><span class="url">odongho132.github.io</span></a></li>
+      <li><a href="https://odongho132.github.io/aeo-checker/"><span class="name">AEO Readiness Checker</span><span class="url">odongho132.github.io/aeo-checker/</span></a></li>
+      <li><a href="https://odongho132.github.io/creator-tax-hub/"><span class="name">Creator Tax Hub</span><span class="url">odongho132.github.io/creator-tax-hub/</span></a></li>
+      <li><a href="https://odongho132.github.io/rental-true-cost/"><span class="name">Rental True Cost</span><span class="url">odongho132.github.io/rental-true-cost/</span></a></li>
+      <li><a href="https://payhip.com/odongho"><span class="name">Payhip store</span><span class="url">payhip.com/odongho</span></a></li>
+    </ul>
+  </main>
+
+  <footer class="site">© 2026 Dongho Digital</footer>
+</div>
+</body>
+</html>
