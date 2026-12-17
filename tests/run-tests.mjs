@@ -976,6 +976,25 @@ const guideDesc = guideDoc.querySelector('meta[name="description"]').getAttribut
 ok(guideDesc.length >= 80 && guideDesc.length <= 200, 'guide meta description 80-200 chars:', guideDesc.length);
 eq(guideDoc.querySelectorAll('h1').length, 1, 'guide has exactly one H1');
 ok(guideDoc.querySelector('meta[property="og:title"]'), 'guide has an og:title');
+// 13a-og. Share copy must be Korean, not the English guide's wording (Muse QA 461).
+const guideOgDesc = guideDoc.querySelector('meta[property="og:description"]').getAttribute('content');
+const guideTwDesc = guideDoc.querySelector('meta[name="twitter:description"]').getAttribute('content');
+const guideEnRaw = fs.readFileSync(path.join(ROOT, 'guide-en.html'), 'utf8');
+const enOgDesc = (guideEnRaw.match(/<meta property="og:description" content="([^"]*)"/) || [])[1] || '';
+ok(/[가-힣]/.test(guideOgDesc), 'guide og:description is Korean:', guideOgDesc.slice(0, 40));
+ok(/[가-힣]/.test(guideTwDesc), 'guide twitter:description is Korean:', guideTwDesc.slice(0, 40));
+ok(!!enOgDesc && guideOgDesc !== enOgDesc, 'guide og:description is not the English guide wording');
+eq(
+  (guideDoc.querySelector('meta[name="twitter:card"]') || { getAttribute: () => null }).getAttribute('content'),
+  'summary_large_image',
+  'guide twitter:card is summary_large_image (matches the 1200x630 og image)'
+);
+ok(
+  /^https:\/\/odongho132\.github\.io\/aeo-checker\/og\.png$/.test(
+    (guideDoc.querySelector('meta[property="og:image"]') || { getAttribute: () => '' }).getAttribute('content')
+  ),
+  'guide og:image points at the 1200x630 checker card'
+);
 ok(guideDoc.querySelectorAll('link[rel="alternate"][hreflang]').length >= 2, 'guide declares hreflang alternates');
 
 // 13b. JSON-LD validity and content
