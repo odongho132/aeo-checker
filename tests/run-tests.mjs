@@ -1035,6 +1035,9 @@ if (clLinkKo) {
   ok((clLinkKo.compareDocumentPosition(fixLink) & 4) !== 0, 'guide checklist link comes before the Fix Pack block');
   ok(/인쇄해서 체크하고 싶다면/.test(guideText) && /무료 15항목 AEO 체크리스트/.test(guideText) && /보장 없음/.test(guideText), 'guide checklist link states 15 items and no guarantee');
 }
+const guideFp = guideDoc.querySelector('.fp').textContent.replace(/\s+/g, ' ');
+ok(guideFp.indexOf('결제 직후 템플릿 ZIP, 인테이크 회신 후 48시간 안에 맞춤 파일 4종') !== -1, 'guide Fix Pack copy anchors the 48-hour clock to the intake reply');
+ok(guideFp.indexOf('ZIP, 48시간 안에') === -1, 'guide Fix Pack copy no longer promises an unanchored 48 hours');
 
 // 13d. content coverage: AI + Korean crawlers, schema types, priority order
 ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
@@ -1045,6 +1048,10 @@ ok(guideText.indexOf('네이버') !== -1 && guideText.indexOf('카카오') !== -
   ok(guideText.indexOf(t) !== -1, 'guide covers the ' + t + ' schema type');
 });
 ok(guideText.indexOf('hreflang') !== -1 && guideText.indexOf('inLanguage') !== -1, 'guide covers hreflang and inLanguage');
+const guideLede = guideDoc.querySelector('.hero .lede').textContent.replace(/\s+/g, ' ');
+['LocalBusiness', 'Product', 'Organization', 'FAQPage', 'HowTo'].forEach((t) => {
+  ok(guideLede.indexOf(t) !== -1, 'guide lede summary names the ' + t + ' schema type');
+});
 ok(guideText.indexOf('NAP') !== -1, 'guide covers NAP consistency');
 ok(guideText.indexOf('robots.txt') !== -1 && guideText.indexOf('llms.txt') !== -1, 'guide covers robots.txt and llms.txt');
 // priority order: robots.txt first, then structured data, then structure/signals, then llms.txt
@@ -1120,7 +1127,9 @@ ok(tocLlms && /5\s*분/.test(tocLlms.textContent) && !/30\s*분/.test(tocLlms.te
 const tocMinutes = [...guideDoc.querySelectorAll('.toc li')].map((li) => (li.textContent.match(/(\d+)\s*분/) || [])[1]).filter(Boolean).map(Number);
 const tocTotal = tocMinutes.reduce((a, b) => a + b, 0);
 ok(tocTotal >= 30 && tocTotal <= 35, 'the TOC steps add up to the promised 30–35 minutes (' + tocTotal + '분)');
-ok(guideText.indexOf('핵심 3단계는 약 30~35분, 아래 전체 7항목 체크리스트(사이트맵·OG 등 포함)는 약 55분 걸립니다.') !== -1, 'the lede distinguishes the core 3 steps (30~35 min) from the full 7-item checklist (~55 min)');
+ok(guideText.indexOf('핵심 3단계는 약 30분(선택 사항인 llms.txt까지 하면 약 35분), 아래 전체 7항목 체크리스트(사이트맵·OG 등 포함)는 약 55분 걸립니다.') !== -1, 'the lede states the core 3 steps as ~30 minutes (~35 with optional llms.txt) and the full checklist as ~55 minutes');
+ok(guideText.indexOf('핵심 3단계 약 30분 · 전체 체크리스트 약 55분') !== -1, 'the hero stats give the core 3 steps ~30 minutes, not the 30~35 band');
+ok(guideText.indexOf('30~35분') === -1, 'the ambiguous 30~35분 band is gone from the guide body');
 ok(guideText.indexOf('30~40분') === -1, 'the old 30~40 minute wording is gone');
 
 /* =========================================================
@@ -1209,6 +1218,9 @@ const fixLinkEn = [...guideEnDoc.querySelectorAll('a')].find((a) => (a.getAttrib
 ok(!!fixLinkEn && fixLinkEn.getAttribute('target') === '_blank', 'guide-en Fix Pack link opens in a new tab');
 ok(!!fixLinkEn && fixLinkEn.getAttribute('rel') === 'noopener noreferrer', 'guide-en Fix Pack link sets rel=noopener noreferrer');
 ok(!!fixLinkEn && fixLinkEn.getAttribute('href').indexOf('utm_medium=guide_en') !== -1, 'guide-en Fix Pack link carries the guide_en UTM tag');
+const guideEnFp = guideEnDoc.querySelector('.fp').textContent.replace(/\s+/g, ' ');
+ok(guideEnFp.indexOf('four custom files within 48 hours of your intake reply') !== -1, 'guide-en Fix Pack copy anchors the 48-hour clock to the intake reply');
+ok(guideEnFp.indexOf('four custom files within 48 hours.') === -1, 'guide-en Fix Pack copy no longer promises an unanchored 48 hours');
 ok(!![...guideEnDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribute('href') === './'), 'guide-en has a primary CTA button to the free checker');
 const clLinkEn = [...guideEnDoc.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('https://odongho.gumroad.com/l/aeo-checklist') === 0);
 ok(!!clLinkEn, 'guide-en links to the $0 AEO checklist on Gumroad');
