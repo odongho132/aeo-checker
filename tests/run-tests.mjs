@@ -1300,6 +1300,10 @@ ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/guide-en.ht
 ok(sitemapXml.indexOf('hreflang="en" href="https://odongho132.github.io/aeo-checker/guide-en.html"') !== -1, 'sitemap.xml gives guide-en.html an en alternate');
 ok(sitemapXml.indexOf('hreflang="ko" href="https://odongho132.github.io/aeo-checker/guide-ko.html"') !== -1, 'sitemap.xml cross-links the guides (ko alternate present)');
 ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-en.html') !== -1, 'llms.txt links guide-en.html');
+ok(llmsTxt.indexOf('within 48 hours of your intake reply') !== -1, 'llms.txt anchors the Fix Pack 48-hour clock to the intake reply');
+const llmsEnGuideLine = llmsTxt.split('\n').find((l) => l.indexOf('guide-en.html') !== -1) || '';
+['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => ok(llmsEnGuideLine.indexOf(bot) !== -1, 'llms.txt English guide entry lists ' + bot));
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-17</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-17 lastmod for the checker page');
 ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-en\.html\): .+/m.test(llmsTxt), 'llms.txt guide-en entry is a described link line');
 ok(html.indexOf('href="guide-en.html"') !== -1, 'index.html links to guide-en.html');
 ok(!!udoc.querySelector('footer a[href="guide-en.html"]'), 'the guide-en footer link is rendered in the shipped page');

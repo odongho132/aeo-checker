@@ -7,10 +7,10 @@ AEO Readiness Checker runs entirely in the visitor's browser: it parses robots.t
 ## Key pages
 
 - [Free AEO checker](https://odongho132.github.io/aeo-checker/): Run a 0-100 AI search readiness audit on a URL, pasted HTML or a checklist.
-- [English AEO guide](https://odongho132.github.io/aeo-checker/guide-en.html): The practical order for small and bilingual businesses on Squarespace, Wix and WordPress — robots.txt crawler access (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, plus Naver Yeti and kakaotalk-scrap for Korean customers), JSON-LD, answer-first structure with hreflang and NAP, and the optional llms.txt step.
+- [English AEO guide](https://odongho132.github.io/aeo-checker/guide-en.html): The practical order for small and bilingual businesses on Squarespace, Wix and WordPress — robots.txt crawler access (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, plus Naver Yeti, Daumoa and kakaotalk-scrap for Korean customers), JSON-LD, answer-first structure with hreflang and NAP, and the optional llms.txt step.
 - [Korean AEO guide (한국어 가이드)](https://odongho132.github.io/aeo-checker/guide-ko.html): The practical order for Korean and Korean-American businesses — robots.txt crawler access (Yeti, kakaotalk-scrap, Daumoa, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot), JSON-LD, answer-first structure with hreflang, and the optional llms.txt step.
 - [What the score measures](https://odongho132.github.io/aeo-checker/#how-it-works): The 25 checks across crawler access, llms.txt, structured data and answer-first content.
-- [AEO Fix Pack ($29)](https://odongho132.github.io/aeo-checker/#fix-pack): Human audit with a bilingual llms.txt, JSON-LD bundle and a prioritized fix plan. Custom files arrive by email within 48 hours, with one revision within 14 days. Buy on Gumroad (https://odongho.gumroad.com/l/aeo-fix-pack) or Payhip (https://payhip.com/b/ketGv).
+- [AEO Fix Pack ($29)](https://odongho132.github.io/aeo-checker/#fix-pack): Human audit with a bilingual llms.txt, JSON-LD bundle and a prioritized fix plan. Custom files arrive by email within 48 hours of your intake reply, with one revision within 14 days. Buy on Gumroad (https://odongho.gumroad.com/l/aeo-fix-pack) or Payhip (https://payhip.com/b/ketGv).
 - [Limits](https://odongho132.github.io/aeo-checker/#limits): What a static readiness checker can and cannot verify.
 
 ## Free checklist
