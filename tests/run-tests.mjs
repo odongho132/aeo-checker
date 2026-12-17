@@ -1057,6 +1057,8 @@ if (clLinkKo) {
 const guideFp = guideDoc.querySelector('.fp').textContent.replace(/\s+/g, ' ');
 ok(guideFp.indexOf('결제 직후 템플릿 ZIP, 인테이크 회신 후 48시간 안에 맞춤 파일 4종') !== -1, 'guide Fix Pack copy anchors the 48-hour clock to the intake reply');
 ok(guideFp.indexOf('ZIP, 48시간 안에') === -1, 'guide Fix Pack copy no longer promises an unanchored 48 hours');
+ok(guideFp.indexOf('맞춤 llms.txt (영·한) — robots.txt AI 크롤러 블록은 템플릿 ZIP에 포함') !== -1, 'guide KO Fix Pack bullet files the robots.txt block under the templates ZIP');
+ok(guideFp.indexOf('맞춤 llms.txt (영·한)와 robots.txt') === -1, 'guide KO Fix Pack bullet no longer lists robots.txt as one of the custom files');
 
 // 13d. content coverage: AI + Korean crawlers, schema types, priority order
 ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
@@ -1240,6 +1242,8 @@ ok(!!fixLinkEn && fixLinkEn.getAttribute('href').indexOf('utm_medium=guide_en') 
 const guideEnFp = guideEnDoc.querySelector('.fp').textContent.replace(/\s+/g, ' ');
 ok(guideEnFp.indexOf('four custom files within 48 hours of your intake reply') !== -1, 'guide-en Fix Pack copy anchors the 48-hour clock to the intake reply');
 ok(guideEnFp.indexOf('four custom files within 48 hours.') === -1, 'guide-en Fix Pack copy no longer promises an unanchored 48 hours');
+ok(guideEnFp.indexOf('the robots.txt AI-crawler block ships in the templates ZIP') !== -1, 'guide-en Fix Pack bullet files the robots.txt block under the templates ZIP');
+ok(guideEnFp.indexOf('Custom llms.txt (English and Korean) and a robots.txt') === -1, 'guide-en Fix Pack bullet no longer lists robots.txt as one of the custom files');
 ok(!![...guideEnDoc.querySelectorAll('a.btn-primary')].find((a) => a.getAttribute('href') === './'), 'guide-en has a primary CTA button to the free checker');
 const clLinkEn = [...guideEnDoc.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('https://odongho.gumroad.com/l/aeo-checklist') === 0);
 ok(!!clLinkEn, 'guide-en links to the $0 AEO checklist on Gumroad');
