@@ -1520,6 +1520,24 @@ if (genCross) trackClick(genDom, genCross);
 ok(genDom.window.__tracks.some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'guide-en cross-guide link sends guide_click {target: guide_ko}');
 
 /* =========================================================
+   16. Favicon pack links (2026-12-17, Muse 404/favicon pack)
+   ========================================================= */
+section('16. Favicon pack links');
+
+const ICON_LINKS = [
+  '<link rel="icon" href="https://odongho132.github.io/favicon.ico" sizes="any" />',
+  '<link rel="icon" href="https://odongho132.github.io/logo.svg" type="image/svg+xml" />',
+  '<link rel="apple-touch-icon" href="https://odongho132.github.io/apple-touch-icon.png" />',
+  '<link rel="manifest" href="https://odongho132.github.io/site.webmanifest" />',
+];
+for (const [iconFile, iconSrc] of [['index.html', html], ['guide-en.html', guideEn], ['guide-ko.html', guide]]) {
+  for (const line of ICON_LINKS) {
+    ok(iconSrc.indexOf(line) !== -1, iconFile + ' head carries ' + line.replace(/^.*href="([^"]+)".*$/, '$1'));
+  }
+  ok(iconSrc.indexOf('data:image/svg+xml,%3Csvg') === -1, iconFile + ' uses the shared absolute favicon links, not an inline data-URI icon');
+}
+
+/* =========================================================
    Done
    ========================================================= */
 console.log('\n' + '─'.repeat(56));
