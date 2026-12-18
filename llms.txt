@@ -2,7 +2,7 @@
 
 > Free bilingual (English/Korean) tool that scores a website 0-100 for AI answer engines — AI crawler access, llms.txt, JSON-LD schema and answer-first content — and generates the fixes.
 
-AEO Readiness Checker runs entirely in the visitor's browser: it parses robots.txt rules, the llms.txt structure, JSON-LD blocks and page structure, then returns a weighted score with a prioritized fix list and copy-ready llms.txt and schema templates. No account, no backend, no upload.
+AEO Readiness Checker runs entirely in the visitor's browser: it parses robots.txt rules, the llms.txt structure, JSON-LD blocks and page structure, then returns a weighted score with a prioritized fix list and copy-ready llms.txt and schema templates. No account, no backend, no upload. Anonymous, cookieless page views and button clicks are counted with Umami; audit inputs themselves never leave the browser.
 
 ## Key pages
 

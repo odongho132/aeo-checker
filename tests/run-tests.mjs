@@ -1326,7 +1326,7 @@ ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-en.html') !==
 ok(llmsTxt.indexOf('within 48 hours of your intake reply') !== -1, 'llms.txt anchors the Fix Pack 48-hour clock to the intake reply');
 const llmsEnGuideLine = llmsTxt.split('\n').find((l) => l.indexOf('guide-en.html') !== -1) || '';
 ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => ok(llmsEnGuideLine.indexOf(bot) !== -1, 'llms.txt English guide entry lists ' + bot));
-ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-17</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-17 lastmod for the checker page');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-18</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-18 lastmod for the checker page');
 ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-en\.html\): .+/m.test(llmsTxt), 'llms.txt guide-en entry is a described link line');
 ok(html.indexOf('href="guide-en.html"') !== -1, 'index.html links to guide-en.html');
 ok(!!udoc.querySelector('footer a[href="guide-en.html"]'), 'the guide-en footer link is rendered in the shipped page');
@@ -1388,13 +1388,15 @@ ok(!!faqUpload && /never leave your browser/i.test(faqUpload.acceptedAnswer.text
   ok(!!tags[0] && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(tags[0].getAttribute('data-website-id') || ''), name + ' Umami website id format');
 });
 
-// 15b2. both guides carry the same footer privacy notice as index.html, in their own language
+// 15b2. both guides carry the 557-row footer privacy notice (Umami named, collected scope excluded)
+const GUIDE_PRIVACY_EN = 'Privacy: diagnostic inputs stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics (Umami) — never your URL, HTML or pasted text.';
+const GUIDE_PRIVACY_KO = '개인정보: 진단 입력은 브라우저에만 머물고 업로드되지 않습니다. 쿠키 없는 분석 도구(Umami)로 익명 방문·클릭만 집계하며, 입력한 URL·HTML·텍스트는 수집하지 않습니다.';
 const guideEnPrivacy = guideEnDoc.querySelector('footer .footer-privacy');
 const guideKoPrivacy = guideDoc.querySelector('footer .footer-privacy');
 ok(!!guideEnPrivacy, 'guide-en has a footer privacy notice');
 ok(!!guideKoPrivacy, 'guide-ko has a footer privacy notice');
-eq(normText(guideEnPrivacy && guideEnPrivacy.textContent), A.I18N.en['foot.privacy'], 'guide-en footer privacy wording matches index.html EN');
-eq(normText(guideKoPrivacy && guideKoPrivacy.textContent), A.I18N.ko['foot.privacy'], 'guide-ko footer privacy wording matches index.html KO');
+eq(normText(guideEnPrivacy && guideEnPrivacy.textContent), GUIDE_PRIVACY_EN, 'guide-en footer privacy carries the 557-row confirmed EN wording');
+eq(normText(guideKoPrivacy && guideKoPrivacy.textContent), GUIDE_PRIVACY_KO, 'guide-ko footer privacy carries the 557-row confirmed KO wording');
 ok(/never uploaded/i.test(guideEnPrivacy ? guideEnPrivacy.textContent : '') && /cookieless analytics/i.test(guideEnPrivacy ? guideEnPrivacy.textContent : ''), 'guide-en footer notice says inputs are never uploaded and discloses cookieless counts');
 ok((guideKoPrivacy ? guideKoPrivacy.textContent : '').indexOf('업로드되지 않습니다') !== -1 && (guideKoPrivacy ? guideKoPrivacy.textContent : '').indexOf('쿠키 없는') !== -1, 'guide-ko footer notice says inputs are not uploaded and discloses cookieless counts');
 ok(!/Nothing is uploaded|nothing is uploaded, stored/i.test(guideEn), 'guide-en has no absolute no-upload wording that contradicts the analytics notice');
@@ -1558,6 +1560,68 @@ for (const href of [
 ]) {
   ok(p404.indexOf('href="' + href + '"') !== -1, '404 links to ' + href);
 }
+
+/* =========================================================
+   17. 2026-12-18 two-channel links, analytics notices and checklist clock
+   ========================================================= */
+section('17. 2026-12-18 two-channel links, analytics notices and checklist clock');
+
+// 17a. aeo-checker index: Payhip secondary link beside the Gumroad primary CTA
+const indexPayhip = [...udoc.querySelectorAll('#fix-pack a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('https://payhip.com/b/ketGv') === 0);
+ok(!!indexPayhip, 'index.html Fix Pack has a Payhip link');
+if (indexPayhip) {
+  ok(indexPayhip.getAttribute('href').indexOf('utm_source=aeo_checker') !== -1 && indexPayhip.getAttribute('href').indexOf('utm_medium=cta') !== -1, 'index.html Payhip link carries the checker CTA UTM tags');
+  ok(indexPayhip.getAttribute('target') === '_blank' && indexPayhip.getAttribute('rel') === 'noopener noreferrer', 'index.html Payhip link opens in a new tab safely');
+  eq(indexPayhip.textContent.trim(), 'Payhip', 'index.html Payhip link text is the Payhip word in the sentence');
+}
+const gumroadNoteText = normText(udoc.querySelector('#gumroad-note') && udoc.querySelector('#gumroad-note').textContent);
+ok(gumroadNoteText.indexOf('Prefer Payhip? The same $29 pack is also on Payhip.') !== -1, 'index.html EN note offers the same $29 pack on Payhip', gumroadNoteText);
+ok(gumroadNoteText.indexOf('Checkout runs on Gumroad') === 0, 'index.html EN note keeps the Gumroad checkout line', gumroadNoteText);
+const indexCtaHref = udoc.querySelector('#gumroad-cta') ? (udoc.querySelector('#gumroad-cta').getAttribute('href') || '') : '';
+ok(indexCtaHref.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack') === 0, 'index.html keeps the Gumroad CTA as the primary button', indexCtaHref);
+ok(!!A.I18N.ko['fp.notePayhipLead'] && A.I18N.ko['fp.notePayhipLead'].indexOf('Payhip') !== -1 && A.I18N.ko['fp.notePayhipTail'].indexOf('구매할 수 있습니다') !== -1, 'index.html KO note translates the Payhip line');
+
+// 17b. guides: Payhip secondary link + footer notice names Umami
+[['guide-en.html', guideEn, guideEnDoc, 'guide_en'], ['guide-ko.html', guide, guideDoc, 'guide_ko']].forEach(([name, src, d, medium]) => {
+  const link = [...d.querySelectorAll('.fp a[href]')].find((a) => (a.getAttribute('href') || '').indexOf('https://payhip.com/b/ketGv') === 0);
+  ok(!!link, name + ' Fix Pack block links to Payhip');
+  if (link) {
+    ok(link.getAttribute('href').indexOf('utm_source=aeo_checker') !== -1 && link.getAttribute('href').indexOf('utm_medium=' + medium) !== -1, name + ' Payhip link carries the ' + medium + ' UTM tags');
+    ok(link.getAttribute('target') === '_blank' && link.getAttribute('rel') === 'noopener noreferrer', name + ' Payhip link opens in a new tab safely');
+  }
+  const priv = d.querySelector('footer .footer-privacy');
+  ok(!!priv && /\(Umami\)/.test(priv.textContent), name + ' footer privacy notice names Umami');
+  ok(!!priv && /never your URL, HTML or pasted text|입력한 URL·HTML·텍스트는 수집하지 않습니다/.test(priv.textContent), name + ' footer privacy notice excludes the collected items');
+  ok(src.indexOf('"dateModified": "2026-12-18"') !== -1, name + ' dateModified moves to 2026-12-18');
+});
+ok(normText(guideEnDoc.querySelector('.fp').textContent).indexOf('Checkout is handled by Gumroad; the same $29 pack is also available on Payhip. This is not a ranking or citation guarantee — you receive files and a plan.') !== -1, 'guide-en CTA line offers Payhip without adding a guarantee');
+ok(normText(guideDoc.querySelector('.fp').textContent).indexOf('결제는 Gumroad에서 처리되며, 같은 $29 팩을 Payhip에서도 구매할 수 있습니다. 순위나 인용을 보장하는 상품이 아니며, 파일과 계획을 제공하는 상품입니다.') !== -1, 'guide-ko CTA line offers Payhip without adding a guarantee');
+
+// 17c. aeo-checker/llms.txt Umami notice
+ok(llmsTxt.indexOf('Anonymous, cookieless page views and button clicks are counted with Umami; audit inputs themselves never leave the browser.') !== -1, 'aeo-checker/llms.txt states the Umami analytics scope');
+
+// 17d. lead-magnet checklist: intake-reply clock + both channels with the lead_magnet UTM
+const checklistPath = path.join(ROOT, 'lead-magnet', 'AEO-Free-Checklist-EN-KO.html');
+const checklistHtml = fs.existsSync(checklistPath) ? fs.readFileSync(checklistPath, 'utf8') : '';
+ok(checklistHtml.length > 0, 'lead-magnet checklist HTML exists');
+ok(checklistHtml.indexOf('four custom files within 48 hours of your intake reply') !== -1, 'checklist EN anchors the Fix Pack clock to the intake reply');
+ok(checklistHtml.indexOf('인테이크 회신 후 48시간 안에 맞춤 파일 4종') !== -1, 'checklist KO anchors the Fix Pack clock to the intake reply');
+ok(checklistHtml.indexOf('four custom files within 48 hours,') === -1, 'checklist drops the unanchored 48-hour wording');
+ok(checklistHtml.indexOf('48시간 내 맞춤 파일 4종') === -1, 'checklist drops the unanchored Korean 48-hour wording');
+const clGum = (checklistHtml.match(/href="https:\/\/odongho\.gumroad\.com\/l\/aeo-fix-pack\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet"/g) || []).length;
+const clPay = (checklistHtml.match(/href="https:\/\/payhip\.com\/b\/ketGv\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet"/g) || []).length;
+const clChk = (checklistHtml.match(/href="https:\/\/odongho132\.github\.io\/aeo-checker\/\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet"/g) || []).length;
+ok(clGum >= 3, 'checklist links the Gumroad Fix Pack with the lead_magnet UTM', String(clGum));
+ok(clPay >= 3, 'checklist links the Payhip Fix Pack with the lead_magnet UTM', String(clPay));
+ok(clChk >= 3, 'checklist links the free checker with the lead_magnet UTM', String(clChk));
+ok(checklistHtml.indexOf('payhip.com/b/ketGv') !== -1 && checklistHtml.indexOf('odongho.gumroad.com/l/aeo-fix-pack') !== -1, 'checklist prints both channel URLs as visible text');
+ok(checklistHtml.indexOf('utm_source=gumroad&amp;utm_medium=checklist') === -1, 'checklist no longer uses the old gumroad-checklist UTM');
+
+// 17e. 404 Gumroad store line (shared copy in this repo too), no analytics notice without a script
+ok(p404.indexOf('href="https://odongho.gumroad.com"') !== -1, 'aeo-checker 404 links to the Gumroad store');
+ok(p404.indexOf('>Gumroad store<') !== -1, 'aeo-checker 404 names the Gumroad store');
+ok(p404.indexOf('cloud.umami.is') === -1, '404 loads no analytics script, so it carries no analytics notice');
+ok(p404.indexOf('href="https://odongho.gumroad.com?') === -1, '404 Gumroad store link carries no UTM tags');
 
 /* =========================================================
    Done
