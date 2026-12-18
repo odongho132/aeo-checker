@@ -1594,6 +1594,15 @@ ok(!!A.I18N.ko['fp.notePayhipLead'] && A.I18N.ko['fp.notePayhipLead'].indexOf('P
   ok(!!priv && /never your URL, HTML or pasted text|입력한 URL·HTML·텍스트는 수집하지 않습니다/.test(priv.textContent), name + ' footer privacy notice excludes the collected items');
   ok(src.indexOf('"dateModified": "2026-12-18"') !== -1, name + ' dateModified moves to 2026-12-18');
 });
+// 17b2. guides: 842-row guide footer privacy notice (exact EN/KO wording from 01 doc)
+const GUIDE_NOTICE_EN_842 = 'Privacy: this guide collects no account or form data. Anonymous page views and link clicks are counted with cookieless analytics — never your site URL, HTML, or pasted text. The free checker runs only in your browser.';
+const GUIDE_NOTICE_KO_842 = '프라이버시: 이 가이드는 계정·양식 정보를 수집하지 않습니다. 익명 페이지 조회와 링크 클릭만 쿠키 없는 분석으로 집계하며, 사이트 주소·HTML·붙여넣은 텍스트는 집계하지 않습니다. 무료 진단기는 브라우저 안에서만 실행됩니다.';
+const guideEnPrivacy842 = guideEnDoc.querySelector('footer .footer-privacy-guide');
+const guideKoPrivacy842 = guideDoc.querySelector('footer .footer-privacy-guide');
+ok(!!guideEnPrivacy842, 'guide-en has the 842-row guide footer privacy notice');
+ok(!!guideKoPrivacy842, 'guide-ko has the 842-row guide footer privacy notice');
+eq(normText(guideEnPrivacy842 && guideEnPrivacy842.textContent), GUIDE_NOTICE_EN_842, 'guide-en guide footer privacy notice carries the 842-row confirmed EN wording');
+eq(normText(guideKoPrivacy842 && guideKoPrivacy842.textContent), GUIDE_NOTICE_KO_842, 'guide-ko guide footer privacy notice carries the 842-row confirmed KO wording');
 ok(normText(guideEnDoc.querySelector('.fp').textContent).indexOf('Checkout is handled by Gumroad; the same $29 pack is also available on Payhip. This is not a ranking or citation guarantee — you receive files and a plan.') !== -1, 'guide-en CTA line offers Payhip without adding a guarantee');
 ok(normText(guideDoc.querySelector('.fp').textContent).indexOf('결제는 Gumroad에서 처리되며, 같은 $29 팩을 Payhip에서도 구매할 수 있습니다. 순위나 인용을 보장하는 상품이 아니며, 파일과 계획을 제공하는 상품입니다.') !== -1, 'guide-ko CTA line offers Payhip without adding a guarantee');
 
