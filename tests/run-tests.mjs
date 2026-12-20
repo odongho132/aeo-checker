@@ -1346,7 +1346,7 @@ ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-en.html') !==
 ok(llmsTxt.indexOf('within 48 hours of your intake reply') !== -1, 'llms.txt anchors the Fix Pack 48-hour clock to the intake reply');
 const llmsEnGuideLine = llmsTxt.split('\n').find((l) => l.indexOf('guide-en.html') !== -1) || '';
 ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => ok(llmsEnGuideLine.indexOf(bot) !== -1, 'llms.txt English guide entry lists ' + bot));
-ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-18</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-18 lastmod for the checker page');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-20</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-20 lastmod for the checker page');
 ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-en\.html\): .+/m.test(llmsTxt), 'llms.txt guide-en entry is a described link line');
 ok(html.indexOf('href="guide-en.html"') !== -1, 'index.html links to guide-en.html');
 ok(!!udoc.querySelector('footer a[href="guide-en.html"]'), 'the guide-en footer link is rendered in the shipped page');
@@ -1652,6 +1652,65 @@ ok(p404.indexOf('href="https://odongho.gumroad.com"') !== -1, 'aeo-checker 404 l
 ok(p404.indexOf('>Gumroad store<') !== -1, 'aeo-checker 404 names the Gumroad store');
 ok(p404.indexOf('cloud.umami.is') === -1, '404 loads no analytics script, so it carries no analytics notice');
 ok(p404.indexOf('href="https://odongho.gumroad.com?') === -1, '404 Gumroad store link carries no UTM tags');
+
+/* =========================================================
+   18. 2026-12-20 AEO Fix Pack sample report (EN + KO) + entry links
+   ========================================================= */
+section('18. AEO Fix Pack sample report pages');
+const SR_EN_PATH = path.join(ROOT, 'sample-report-en.html');
+const SR_KO_PATH = path.join(ROOT, 'sample-report-ko.html');
+ok(fs.existsSync(SR_EN_PATH), 'sample-report-en.html exists');
+ok(fs.existsSync(SR_KO_PATH), 'sample-report-ko.html exists');
+const srEnRaw = fs.existsSync(SR_EN_PATH) ? fs.readFileSync(SR_EN_PATH, 'utf8') : '';
+const srKoRaw = fs.existsSync(SR_KO_PATH) ? fs.readFileSync(SR_KO_PATH, 'utf8') : '';
+const srEnDoc = new JSDOM(srEnRaw, { url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html' }).window.document;
+const srKoDoc = new JSDOM(srKoRaw, { url: 'https://odongho132.github.io/aeo-checker/sample-report-ko.html' }).window.document;
+ok(srEnRaw.length > 20000 && srEnRaw.length < 120000, 'EN sample report is a single reasonable-sized file');
+ok(srKoRaw.length > 20000 && srKoRaw.length < 120000, 'KO sample report is a single reasonable-sized file');
+eq(srEnDoc.documentElement.getAttribute('lang'), 'en', 'EN sample report lang=en');
+eq(srKoDoc.documentElement.getAttribute('lang'), 'ko', 'KO sample report lang=ko');
+ok(srEnDoc.querySelector('h1') && srEnDoc.querySelector('h1').textContent.length > 5, 'EN sample report has an h1');
+ok(srKoDoc.querySelector('h1') && /[가-힣]/.test(srKoDoc.querySelector('h1').textContent), 'KO sample report h1 is Korean');
+eq(srEnDoc.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/sample-report-en.html', 'EN sample report canonical');
+eq(srKoDoc.querySelector('link[rel="canonical"]').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/sample-report-ko.html', 'KO sample report canonical');
+ok(!!srEnDoc.querySelector('link[rel="alternate"][hreflang="ko"][href="https://odongho132.github.io/aeo-checker/sample-report-ko.html"]'), 'EN sample report has ko alternate');
+ok(!!srKoDoc.querySelector('link[rel="alternate"][hreflang="en"][href="https://odongho132.github.io/aeo-checker/sample-report-en.html"]'), 'KO sample report has en alternate');
+ok(!!srEnDoc.querySelector('a[href="sample-report-ko.html"]'), 'EN sample report links its Korean sibling');
+ok(!!srKoDoc.querySelector('a[href="sample-report-en.html"]'), 'KO sample report links its English sibling');
+ok(srEnRaw.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_en') !== -1, 'EN sample report CTA carries the Gumroad sample_report_en UTM');
+ok(srKoRaw.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_ko') !== -1, 'KO sample report CTA carries the Gumroad sample_report_ko UTM');
+ok(srEnRaw.indexOf('https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_en') !== -1, 'EN sample report lists Payhip');
+ok(srKoRaw.indexOf('https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_ko') !== -1, 'KO sample report lists Payhip');
+ok(srEnRaw.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html') !== -1 && srKoRaw.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html') !== -1, 'both sample reports link the instant free checklist');
+ok(srEnRaw.indexOf('29') !== -1 && srKoRaw.indexOf('29') !== -1, 'sample reports carry the 29/100 demo score');
+ok(srEnRaw.indexOf('full refund within 7 days') === -1 || /refund within 7 days/i.test(srEnRaw), 'EN sample report keeps the 7-day refund wording');
+ok(/7일 안에 전액 환불/.test(srKoRaw), 'KO sample report keeps the 7-day refund wording');
+ok(srEnRaw.indexOf('24 hours') === -1 && srKoRaw.indexOf('24시간') === -1, 'sample reports contain no stale 24-hour refund wording');
+// JSON-LD blocks on both pages parse as JSON
+for (const [name, raw] of [['EN', srEnRaw], ['KO', srKoRaw]]) {
+  const blocks = [...raw.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+  ok(blocks.length === 1, name + ' sample report has one JSON-LD block');
+  let parsed = null;
+  try { parsed = JSON.parse(blocks[0]); } catch (e) { ok(false, name + ' sample report JSON-LD parses', e.message); }
+  ok(!!parsed && parsed['@graph'] && parsed['@graph'].length >= 2, name + ' sample report JSON-LD has WebPage + Breadcrumb');
+}
+// entry links from the checker and the guides
+ok(html.indexOf('id="fp-sample"') !== -1, 'checker Fix Pack section carries a sample report entry link');
+ok(!!udoc.querySelector('#fix-pack #fp-sample a'), 'Fix Pack sample link is rendered in the shipped page');
+eq(udoc.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-en.html', 'EN Fix Pack sample link opens the EN sample report');
+click(udoc.querySelector('[data-lang-set="ko"]'));
+eq(udoc.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-ko.html', 'KO Fix Pack sample link switches to the KO sample report');
+ok(/샘플/.test(udoc.querySelector('#fix-pack #fp-sample a').textContent), 'KO Fix Pack sample link text is Korean');
+click(udoc.querySelector('[data-lang-set="en"]'));
+eq(udoc.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-en.html', 'EN Fix Pack sample link returns to the EN page');
+ok(!!udoc.querySelector('#report .report-cta a[href="./sample-report-en.html"]'), 'report CTA row links the sample report');
+ok(!!A.I18N.en['fp.sample.link'] && !!A.I18N.ko['fp.sample.link'] && !!A.I18N.en['rep.sample'] && !!A.I18N.ko['rep.sample'], 'sample report i18n keys exist in both languages');
+ok(fs.readFileSync(path.join(ROOT, 'guide-en.html'), 'utf8').indexOf('href="sample-report-en.html"') !== -1, 'guide-en.html links the EN sample report');
+ok(fs.readFileSync(path.join(ROOT, 'guide-ko.html'), 'utf8').indexOf('href="sample-report-ko.html"') !== -1, 'guide-ko.html links the KO sample report');
+ok(llmsTxt.indexOf('sample-report-en.html') !== -1 && llmsTxt.indexOf('sample-report-ko.html') !== -1, 'llms.txt links both sample reports');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/sample-report-en.html</loc>') !== -1, 'sitemap.xml lists sample-report-en.html');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/sample-report-ko.html</loc>') !== -1, 'sitemap.xml lists sample-report-ko.html');
+ok(sitemapXml.indexOf('hreflang="ko" href="https://odongho132.github.io/aeo-checker/sample-report-ko.html"') !== -1, 'sitemap.xml cross-links the sample reports');
 
 /* =========================================================
    Done

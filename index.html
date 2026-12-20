@@ -319,6 +319,8 @@
   .cta .muted-small{font-size:.76rem; color:var(--muted-2); margin:8px 0 0}
   .cta p.fp-checklist{margin:6px 0 0; font-size:.82rem; line-height:1.55}
   .cta p.fp-checklist a{color:var(--accent); text-decoration:underline; text-underline-offset:2px}
+  .cta p.fp-sample{margin:6px 0 0; font-size:.82rem; line-height:1.55}
+  .cta p.fp-sample a{color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:2px}
   .report-guide{margin:14px 0 0; font-size:.83rem}
   .report-guide a{color:var(--accent); font-weight:600; text-decoration:underline; text-underline-offset:3px}
   .report-cta{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:22px; padding:16px 18px; border:1px dashed var(--line); border-radius:11px; background:var(--panel-2)}
@@ -557,6 +559,7 @@
           <a class="btn btn-primary" id="gumroad-cta" href="#gumroad-placeholder" data-i18n="fp.cta">Get the Fix Pack — $29</a>
           <p class="muted-small" id="gumroad-note"><span data-i18n="fp.note">Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.</span> <span data-i18n="fp.notePayhipLead">Prefer Payhip? The same $29 pack is also on</span> <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer">Payhip</a><span data-i18n="fp.notePayhipTail">.</span></p>
           <p class="muted-small fp-refund" id="fp-refund" data-i18n="fp.refund">Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
+          <p class="muted-small fp-sample" id="fp-sample"><a href="./sample-report-en.html" data-i18n="fp.sample.link" data-i18n-href="fp.sample.url">See a full sample report — what the $29 Fix Pack delivers →</a></p>
           <p class="muted-small fp-checklist" id="fp-checklist"><span data-i18n="fp.checklist.lead">Not ready for the paid pack?</span> <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=checker_direct" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="checker_direct" data-i18n="fp.checklist.direct">Open the free 15-item AEO checklist now (HTML, no signup)</a> <span data-i18n="fp.checklist.or">or get it free on Gumroad:</span> <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="checker" data-i18n="fp.checklist.link">Get the free 15-item AEO checklist (EN/KO)</a> <span data-i18n="fp.checklist.tail">— $0, no ranking or citation promises.</span></p>
           <span id="gumroad-placeholder" class="hidden" aria-hidden="true"></span>
         </div>
@@ -754,6 +757,8 @@
       'fp.checklist.link': 'Get the free 15-item AEO checklist (EN/KO)',
       'fp.checklist.tail': '— $0, no ranking or citation promises.',
       'fp.pending': 'The Gumroad link is not connected in this build, so checkout is closed. Everything else on this page works.',
+      'fp.sample.link': 'See a full sample report — what the $29 Fix Pack delivers →',
+      'fp.sample.url': './sample-report-en.html',
       'gen.faq.q1': 'How much does it cost?',
       'gen.faq.q2': 'Where are you located?',
 
@@ -844,6 +849,7 @@
       'rep.checklist': 'Prefer a printable list? Get the free 15-item AEO checklist (EN/KO) — $0, no ranking or citation promises →',
       'rep.checklist.direct': 'Open the free 15-item AEO checklist now (HTML, EN/KO, no signup, no checkout) →',
       'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a prioritized fix plan.',
+      'rep.sample': 'See a sample Fix Pack report →',
 
       'prog.fetch': 'Fetching {url} …',
       'prog.fetchRobots': 'Reading robots.txt …',
@@ -1098,6 +1104,8 @@
       'fp.checklist.link': '무료 15항목 AEO 체크리스트(영·한)를 받아 가세요',
       'fp.checklist.tail': '— $0, 노출·인용 보장 없음.',
       'fp.pending': '이 빌드에는 Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다. 페이지의 다른 기능은 모두 정상 동작합니다.',
+      'fp.sample.link': '샘플 리포트 전체 보기 — $29 Fix Pack이 무엇을 주는지 →',
+      'fp.sample.url': './sample-report-ko.html',
       'gen.faq.q1': '비용은 얼마인가요?',
       'gen.faq.q2': '어디에 있나요?',
 
@@ -1188,6 +1196,7 @@
       'rep.checklist': '인쇄용 목록이 필요하면 — 무료 15항목 AEO 체크리스트(영·한) — $0, 노출·인용 보장 없음 →',
       'rep.checklist.direct': '무료 15항목 AEO 체크리스트 바로 열기 (HTML, 영·한, 가입·결제 없음) →',
       'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 우선순위 수정 계획이 포함됩니다.',
+      'rep.sample': '샘플 Fix Pack 리포트 보기 →',
 
       'prog.fetch': '{url} 가져오는 중 …',
       'prog.fetchRobots': 'robots.txt 읽는 중 …',
@@ -2615,8 +2624,9 @@
       html += '<a href="' + escapeHtml(CONFIG.checklistUrl + '?utm_source=aeo_checker&utm_medium=report') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="report">' + escapeHtml(t('rep.checklist')) + '</a></p>';
     }
 
-    html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p>';
-    html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a></div>';
+    html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p><span class="report-cta-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap">';
+    html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a>';
+    html += '<a class="btn btn-ghost btn-small" href="' + escapeHtml(t('fp.sample.url')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.sample')) + '</a></span></div>';
 
     html += '</div>';
     return html;
@@ -2919,6 +2929,10 @@
     });
     $$('[data-i18n-aria]').forEach(function (el) {
       el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria')));
+    });
+    $$('[data-i18n-href]').forEach(function (el) {
+      const val = t(el.getAttribute('data-i18n-href'));
+      if (val) el.setAttribute('href', val);
     });
     $$('[data-lang-set]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === LANG ? 'true' : 'false');
