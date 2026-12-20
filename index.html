@@ -556,8 +556,8 @@
           <p class="price">$29 <small data-i18n="fp.priceNote">one-time · templates and intake guide instantly after checkout</small></p>
           <a class="btn btn-primary" id="gumroad-cta" href="#gumroad-placeholder" data-i18n="fp.cta">Get the Fix Pack — $29</a>
           <p class="muted-small" id="gumroad-note"><span data-i18n="fp.note">Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.</span> <span data-i18n="fp.notePayhipLead">Prefer Payhip? The same $29 pack is also on</span> <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer">Payhip</a><span data-i18n="fp.notePayhipTail">.</span></p>
-          <p class="muted-small fp-refund" id="fp-refund" data-i18n="fp.refund">Full refund within 24 hours of purchase, before the custom work starts. After that, a revision round instead of a refund.</p>
-          <p class="muted-small fp-checklist" id="fp-checklist"><span data-i18n="fp.checklist.lead">Not ready for the paid pack?</span> <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="checker" data-i18n="fp.checklist.link">Get the free 15-item AEO checklist (EN/KO)</a> <span data-i18n="fp.checklist.tail">— $0, no ranking or citation promises.</span></p>
+          <p class="muted-small fp-refund" id="fp-refund" data-i18n="fp.refund">Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
+          <p class="muted-small fp-checklist" id="fp-checklist"><span data-i18n="fp.checklist.lead">Not ready for the paid pack?</span> <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=checker_direct" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="checker_direct" data-i18n="fp.checklist.direct">Open the free 15-item AEO checklist now (HTML, no signup)</a> <span data-i18n="fp.checklist.or">or get it free on Gumroad:</span> <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="checker" data-i18n="fp.checklist.link">Get the free 15-item AEO checklist (EN/KO)</a> <span data-i18n="fp.checklist.tail">— $0, no ranking or citation promises.</span></p>
           <span id="gumroad-placeholder" class="hidden" aria-hidden="true"></span>
         </div>
       </div>
@@ -626,6 +626,7 @@
     siteUrl: 'https://odongho132.github.io/aeo-checker/',
     gumroadUrl: 'https://odongho.gumroad.com/l/aeo-fix-pack', // $29 AEO Fix Pack (live on Gumroad)
     checklistUrl: 'https://odongho.gumroad.com/l/aeo-checklist', // free 15-item EN/KO checklist (live on Gumroad)
+    checklistDirectUrl: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html', // instant self-hosted copy (no signup, no checkout)
     utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
     requestTimeoutMs: 12000
   };
@@ -741,13 +742,15 @@
       'fp.now.b1': 'Intake guide (PDF, EN + KO): the 10-minute pass, the 48-hour timeline and the limits in plain words',
       'fp.now.b2': 'llms.txt templates in English and Korean, the robots.txt AI-crawler block, six JSON-LD templates and the hreflang snippet',
       'fp.later.h': 'Within 48 hours of your intake reply, by email',
-      'fp.refund': 'Full refund within 24 hours of purchase, before the custom work starts. After that, a revision round instead of a refund.',
+      'fp.refund': 'Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.',
       'fp.priceNote': 'one-time · templates and intake guide instantly after checkout',
       'fp.cta': 'Get the Fix Pack — $29',
       'fp.note': 'Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.',
       'fp.notePayhipLead': 'Prefer Payhip? The same $29 pack is also on',
       'fp.notePayhipTail': '.',
       'fp.checklist.lead': 'Not ready for the paid pack?',
+      'fp.checklist.direct': 'Open the free 15-item AEO checklist now (HTML, no signup)',
+      'fp.checklist.or': 'or get it free on Gumroad:',
       'fp.checklist.link': 'Get the free 15-item AEO checklist (EN/KO)',
       'fp.checklist.tail': '— $0, no ranking or citation promises.',
       'fp.pending': 'The Gumroad link is not connected in this build, so checkout is closed. Everything else on this page works.',
@@ -839,6 +842,7 @@
       'rep.new': 'Start over',
       'rep.guide': 'Read the Korean AEO guide →',
       'rep.checklist': 'Prefer a printable list? Get the free 15-item AEO checklist (EN/KO) — $0, no ranking or citation promises →',
+      'rep.checklist.direct': 'Open the free 15-item AEO checklist now (HTML, EN/KO, no signup, no checkout) →',
       'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a prioritized fix plan.',
 
       'prog.fetch': 'Fetching {url} …',
@@ -1082,13 +1086,15 @@
       'fp.now.b1': '인테이크 안내 PDF (영·한): 10분 준비 요령, 48시간 일정, 한계를 쉬운 말로',
       'fp.now.b2': 'llms.txt 영·한 템플릿, robots.txt AI 크롤러 블록, JSON-LD 6종 템플릿, hreflang 스니펫',
       'fp.later.h': '인테이크 회신 후 48시간 안에 이메일로 받는 것',
-      'fp.refund': '맞춤 작업 착수 전, 구매 후 24시간 안에 전액 환불합니다. 그 이후에는 환불 대신 1회 수정 라운드를 제공합니다.',
+      'fp.refund': '맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불합니다. 그 이후에는 환불 대신 1회 수정 라운드를 제공합니다.',
       'fp.priceNote': '1회 결제 · 템플릿과 안내서는 결제 직후 바로',
       'fp.cta': 'Fix Pack 받기 — $29',
       'fp.note': '결제는 Gumroad에서 진행됩니다 — 결제하는 순간 템플릿 ZIP과 인테이크 안내서가 열립니다.',
       'fp.notePayhipLead': 'Payhip을 선호하시나요? 같은 $29 팩을',
       'fp.notePayhipTail': '에서도 구매할 수 있습니다.',
       'fp.checklist.lead': '유료 팩이 부담되면',
+      'fp.checklist.direct': '무료 15항목 AEO 체크리스트 바로 열기 (HTML, 가입 없음)',
+      'fp.checklist.or': '또는 Gumroad에서 무료로 받기:',
       'fp.checklist.link': '무료 15항목 AEO 체크리스트(영·한)를 받아 가세요',
       'fp.checklist.tail': '— $0, 노출·인용 보장 없음.',
       'fp.pending': '이 빌드에는 Gumroad 링크가 연결되어 있지 않아 결제가 닫혀 있습니다. 페이지의 다른 기능은 모두 정상 동작합니다.',
@@ -1180,6 +1186,7 @@
       'rep.new': '처음부터',
       'rep.guide': '한국어 AEO 수정 가이드 보기 →',
       'rep.checklist': '인쇄용 목록이 필요하면 — 무료 15항목 AEO 체크리스트(영·한) — $0, 노출·인용 보장 없음 →',
+      'rep.checklist.direct': '무료 15항목 AEO 체크리스트 바로 열기 (HTML, 영·한, 가입·결제 없음) →',
       'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 우선순위 수정 계획이 포함됩니다.',
 
       'prog.fetch': '{url} 가져오는 중 …',
@@ -2601,7 +2608,11 @@
 
     html += '<p class="report-guide"><a href="./guide-ko.html">' + escapeHtml(t('rep.guide')) + '</a></p>';
     if (CONFIG.checklistUrl) {
-      html += '<p class="report-guide"><a href="' + escapeHtml(CONFIG.checklistUrl + '?utm_source=aeo_checker&utm_medium=report') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="report">' + escapeHtml(t('rep.checklist')) + '</a></p>';
+      html += '<p class="report-guide">';
+      if (CONFIG.checklistDirectUrl) {
+        html += '<a href="' + escapeHtml(CONFIG.checklistDirectUrl + '?utm_source=aeo_checker&utm_medium=report_direct') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="report_direct">' + escapeHtml(t('rep.checklist.direct')) + '</a><br>';
+      }
+      html += '<a href="' + escapeHtml(CONFIG.checklistUrl + '?utm_source=aeo_checker&utm_medium=report') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="report">' + escapeHtml(t('rep.checklist')) + '</a></p>';
     }
 
     html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p>';
@@ -3256,6 +3267,9 @@
           if (href.indexOf('/l/aeo-checklist') !== -1) {
             trackEvent('checklist_click', { location: link.getAttribute('data-checklist-location') || 'other' });
           }
+        } else if (href.indexOf('lead-magnet/AEO-Free-Checklist') !== -1) {
+          // instant self-hosted checklist: same event, its own placement label
+          trackEvent('checklist_click', { location: link.getAttribute('data-checklist-location') || 'other' });
         } else if (link.closest('.report-cta')) {
           trackEvent('gumroad_click', { location: 'report' });
         }

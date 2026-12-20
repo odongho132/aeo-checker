@@ -774,13 +774,33 @@ ok(fpCheckText.indexOf('Not ready for the paid pack?') === 0, 'EN Fix Pack check
 click(udoc.querySelector('[data-lang-set="ko"]'));
 const fpCheckTextKo = (udoc.querySelector('#fp-checklist').textContent || '').replace(/\s+/g, ' ').trim();
 ok(fpCheckTextKo.indexOf('무료 15항목') !== -1 && fpCheckTextKo.indexOf('$0') !== -1 && fpCheckTextKo.indexOf('보장 없음') !== -1, 'KO Fix Pack checklist line names the free 15-item checklist, $0 and the limits', fpCheckTextKo);
-eq(udoc.querySelector('#fp-checklist a').textContent.trim(), A.I18N.ko['fp.checklist.link'], 'Fix Pack checklist link text localizes to Korean');
+eq(udoc.querySelector('#fp-checklist a[data-checklist-location="checker"]').textContent.trim(), A.I18N.ko['fp.checklist.link'], 'Fix Pack checklist link text localizes to Korean');
 click(udoc.querySelector('[data-lang-set="en"]'));
-eq(udoc.querySelector('#fp-checklist a').textContent.trim(), A.I18N.en['fp.checklist.link'], 'Fix Pack checklist link text returns to English');
+eq(udoc.querySelector('#fp-checklist a[data-checklist-location="checker"]').textContent.trim(), A.I18N.en['fp.checklist.link'], 'Fix Pack checklist link text returns to English');
+
+// 2026-12-19 instant self-hosted checklist (no signup/checkout) — primary link, Gumroad kept as the secondary
+const DIRECT_URL = 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html';
+eq(A.CONFIG.checklistDirectUrl, DIRECT_URL, 'CONFIG.checklistDirectUrl holds the live instant checklist URL');
+const fpDirect = udoc.querySelector('#fp-checklist a[data-checklist-location="checker_direct"]');
+ok(!!fpDirect, 'Fix Pack section offers the instant checklist first');
+if (fpDirect) {
+  eq(fpDirect.getAttribute('href'), DIRECT_URL + '?utm_source=aeo_checker&utm_medium=checker_direct', 'instant checklist link carries its own UTM tags');
+  eq(fpDirect.getAttribute('target'), '_blank', 'instant checklist link opens in a new tab');
+  eq(fpDirect.getAttribute('rel'), 'noopener noreferrer', 'instant checklist link sets rel=noopener noreferrer');
+  eq(fpDirect.getAttribute('data-track-location'), 'checklist_lead_magnet_direct', 'instant checklist link has its own tracking label');
+  ok(!!fpCheckAnchor && (fpDirect.compareDocumentPosition(fpCheckAnchor) & 4) !== 0, 'the instant checklist link comes before the Gumroad checklist link');
+}
+const repDirect = udoc.querySelector('#report .report-guide a[data-track-location="checklist_lead_magnet_direct"]');
+ok(!!repDirect, 'report area offers the instant checklist too');
+if (repDirect) {
+  eq(repDirect.getAttribute('href'), DIRECT_URL + '?utm_source=aeo_checker&utm_medium=report_direct', 'report instant checklist link carries its own UTM tags');
+  eq(repDirect.getAttribute('data-checklist-location'), 'report_direct', 'report instant checklist link tags its placement');
+}
 
 // the funnel link must exist in the bytes a crawler gets, not only after JS runs
 const rawFixPack = html.slice(html.indexOf('id="fix-pack"'), html.indexOf('id="faq"'));
 ok(rawFixPack.indexOf('odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker') !== -1, 'the static Fix Pack HTML carries the checklist link and its UTM tags');
+ok(rawFixPack.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=checker_direct') !== -1, 'the static Fix Pack HTML carries the instant checklist link first');
 ok(rawFixPack.indexOf('Get the free 15-item AEO checklist') !== -1 && rawFixPack.indexOf('no ranking or citation promises') !== -1, 'the static Fix Pack HTML carries the checklist wording for crawlers');
 
 // theme
@@ -1439,9 +1459,19 @@ ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 're
 trackClick(adom, adoc.querySelector('#gumroad-cta'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'fix_pack'), 'Fix Pack button sends gumroad_click {location: fix_pack}');
 adom.window.__tracks.length = 0;
-trackClick(adom, adoc.querySelector('#fix-pack #fp-checklist a'));
+trackClick(adom, adoc.querySelector('#fix-pack #fp-checklist a[data-checklist-location="checker"]'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'Fix Pack checklist link sends gumroad_click {location: checklist_lead_magnet}');
 ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'checker'), 'Fix Pack checklist link sends checklist_click {location: checker}');
+adom.window.__tracks.length = 0;
+trackClick(adom, adoc.querySelector('#fix-pack #fp-checklist a[data-checklist-location="checker_direct"]'));
+ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'checker_direct'), 'instant checklist link sends checklist_click {location: checker_direct}');
+ok(!atracks().some((t) => t.name === 'gumroad_click'), 'instant checklist click does not count as a gumroad click');
+adom.window.__tracks.length = 0;
+trackClick(adom, adoc.querySelector('#report .report-guide a[data-checklist-location="report_direct"]'));
+ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'report_direct'), 'report instant checklist link sends checklist_click {location: report_direct}');
+adom.window.__tracks.length = 0;
+trackClick(adom, adoc.querySelector('#report .report-guide a[data-checklist-location="report"]'));
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'report checklist link still sends gumroad_click after the instant link');
 trackClick(adom, adoc.querySelector('footer a[href="guide-en.html"]'));
 ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_en'), 'footer guide-en link sends guide_click {target: guide_en}');
 trackClick(adom, adoc.querySelector('footer a[href="guide-ko.html"]'));
@@ -1472,7 +1502,7 @@ const allTracked = [...atracks(), ...adomUrl.window.__tracks];
 const allPayloadText = allTracked.map((t) => JSON.stringify(t.data)).join(' ');
 ok(!/northwind|secret-business|https?:|\.com|\.example|<|>/i.test(allPayloadText), 'no URL, business name, HTML or pasted text ever reaches umami.track', allPayloadText.slice(0, 200));
 const allowedKeys = { diagnosis_completed: ['mode', 'tier'], gumroad_click: ['location'], guide_click: ['target'], checklist_click: ['location'] };
-const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'checker', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
+const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'checker', 'checker_direct', 'report_direct', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
 const badShape = allTracked.filter((t) => {
   const want = allowedKeys[t.name];
   if (!want) return true;
