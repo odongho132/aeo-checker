@@ -1730,7 +1730,7 @@ section('2026-12-21 crawler split & static fallbacks');
 {
   const inf = A.evaluateCrawlerAccess(A.SAMPLES.find((s) => s.id === 'saas').robotsTxt);
   eq(inf.training.length, 3, 'three training/consent tokens listed separately');
-  ok(inf.info.length >= 40 && inf.info.some((x) => x.token === 'KakaoBot' ? false : x.token === 'trendictionbot'), 'trendictionbot is in the informational crawler list');
+  ok(inf.info.length >= 40 && inf.info.some((x) => x.token === 'trendictionbot') && inf.info.some((x) => x.token === 'similarweb'), 'trendictionbot and similarweb are in the informational crawler list');
   ok(inf.info.some((x) => x.token === 'AwarioSmartBot') && inf.info.some((x) => x.token === 'AwarioRssBot'), 'Awario bots are informational only');
   ok(inf.info.some((x) => x.token === 'SERankingBacklinksBot') && inf.info.some((x) => x.token === 'SISTRIX Crawler') && inf.info.some((x) => x.token === 'SeobilityBot'), 'SEO audit crawlers are informational only');
   const rep = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsTxt: saas.llmsTxt });
