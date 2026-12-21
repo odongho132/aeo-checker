@@ -305,7 +305,7 @@
     <div class="wrap">
       <p class="badge"><span class="dot" aria-hidden="true"></span>AEO Fix Pack · 샘플 리포트 · 2026년 12월 20일</p>
       <h1>사기 전에 리포트부터 보세요</h1>
-      <p class="lede">$29 AEO Fix Pack은 템플릿 묶음이 아니라 실제 리포트로 끝납니다. 페이지 채점표, 복사해 바로 붙이는 코드가 붙은 우선순위 수정 계획, 영어·한국어 맞춤 llms.txt, JSON-LD 묶음을 받습니다. 이 페이지는 그 결과물이 어느 정도 깊이인지 먼저 확인하시라고 만든 전체 예시 리포트입니다. 무료 진단기의 내장 데모 <strong>LA 한인내과</strong>(실제 병원이 아닌 샘플 데이터)를 무료 진단기와 같은 25개 항목 기준으로 2026년 12월 20일에 채점한 결과를 씁니다.</p>
+      <p class="lede">$29 AEO Fix Pack은 템플릿 묶음이 아니라 실제 리포트로 끝납니다. 페이지 채점표, 복사해 바로 붙이는 코드가 붙은 우선순위 수정 계획, 영어·한국어 맞춤 llms.txt, JSON-LD 묶음을 받습니다. 이 페이지는 그 결과물이 어느 정도 깊이인지 먼저 확인하시라고 만든 전체 예시 리포트입니다. <a href="https://odongho132.github.io/aeo-checker/">무료 진단기</a>의 내장 데모 <strong>LA 한인내과</strong>(실제 병원이 아닌 샘플 데이터)를 무료 진단기와 같은 23개 항목 기준으로 2026년 12월 20일에 채점한 결과를 씁니다.</p>
       <ul class="hero-stats">
         <li>데모 점수 29/100 · 등급 E</li>
         <li>8개 수정으로 +45점 회복</li>
@@ -383,13 +383,14 @@
               <tr><td>2</td><td>LocalBusiness 페이지 유형</td><td><span class="nowrap">+7</span></td><td>병원용 LocalBusiness 스키마: 이름, 주소, 전화, 진료 시간, 위치, 권역.</td></tr>
               <tr><td>3</td><td>Organization 또는 WebSite</td><td><span class="nowrap">+6</span></td><td>name·url을 넣은 Organization/WebSite를 선언합니다(실제일 때만 logo·sameAs 추가).</td></tr>
               <tr><td>4</td><td>첫 부분의 직접 답변</td><td><span class="nowrap">+5</span></td><td>홍보 문단보다 먼저 40~60단어로 이 페이지가 무엇을 하는지 직접 답합니다. AI 시스템은 그 블록을 인용합니다.</td></tr>
-              <tr><td>5</td><td>메타 설명</td><td><span class="nowrap">+5</span></td><td>약속과 지역·업종을 담아 120~155자로 씁니다. 엔진이 클릭 전에 보여 주는 문장입니다.</td></tr>
+              <tr><td>5</td><td>메타 설명</td><td><span class="nowrap">+5</span></td><td>약속과 지역·업종을 담아 50~160자(잘리지 않게 120~155자 권장)로 씁니다. 엔진이 클릭 전에 보여 주는 문장입니다.</td></tr>
               <tr><td>6</td><td>질문형 H2</td><td><span class="nowrap">+5</span></td><td>H2를 실제 질문으로 바꿉니다(“진료비는 얼마인가요?”, “한국 보험도 받나요?”). 그리고 첫 두 문장 안에 답합니다.</td></tr>
-              <tr><td>7</td><td>FAQPage 또는 HowTo</td><td><span class="nowrap">+5</span></td><td>환자가 가장 많이 묻는 질문 3개를 FAQPage로 마크업합니다. 답변 엔진은 이 블록을 거의 그대로 인용합니다.</td></tr>
+              <tr><td>7</td><td>FAQPage 또는 HowTo</td><td><span class="nowrap">+5</span></td><td>환자가 가장 많이 묻는 질문 3개를 FAQPage로 마크업합니다 — 선택적 기계 판독 라벨이며 Google은 FAQ 리치 결과를 더 이상 표시하지 않습니다. 답변 엔진은 보이는 Q&amp;A 본문을 여전히 읽습니다.</td></tr>
               <tr><td>8</td><td>canonical URL</td><td><span class="nowrap">+4</span></td><td>&lt;link rel="canonical" href="…"&gt;을 넣어 중복 URL이 신호를 나누지 않게 합니다.</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="micro">+45점은 위 페이지 수정 8개만의 합계입니다. 패키지에는 아래에 보이는 robots.txt 크롤러 블록과 영·한 llms.txt도 포함돼 점수표의 크롤러 접근·llms.txt 잔여 갭을 다루지만, 회복 점수는 플랫폼이 파일을 서빙하는 방식에 따라 달라 +45점에 넣지 않았습니다.</p>
       <h3>계획에서 발췌한 코드 조각 — 전 → 후</h3>
       <p class="code-label">전 (오늘의 데모 페이지)</p>
       <pre><code>&lt;head&gt;
@@ -563,7 +564,7 @@
         <li>llms.txt 템플릿 (영·한)</li>
         <li>robots.txt AI 크롤러 블록 (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot + 네이버 Yeti·카카오·다음)</li>
         <li>JSON-LD 템플릿 6종과 hreflang 스니펫</li>
-        <li>무료 진단기와 같은 25개 검사: 크롤러 접근, llms.txt, 구조화 데이터, 답변 우선 구조</li>
+        <li>무료 진단기와 같은 23개 검사: 크롤러 접근, llms.txt, 구조화 데이터, 답변 우선 구조</li>
       </ul>
     </div>
   </section>
@@ -572,7 +573,7 @@
     <div class="wrap">
       <div class="band-head">
         <h2>8. 같은 날 기준 비교 — 다른 홈페이지에 같은 기준을</h2>
-        <p>2026년 12월 20일, 홈페이지만 무료 진단기로 채점한 값입니다. 고정된 25개 항목에서의 준비도이며 순위가 아니고, 어느 사이트의 검색 성과를 평가하는 것도 아닙니다.</p>
+        <p>2026년 12월 20일, 홈페이지만 무료 진단기로 채점한 값입니다. 고정된 23개 항목에서의 준비도이며 순위가 아니고, 어느 사이트의 검색 성과를 평가하는 것도 아닙니다.</p>
       </div>
       <div class="tbl-wrap">
         <table class="tbl">
@@ -593,7 +594,7 @@
     <div class="wrap">
       <h2>9. 한계와 정직한 범위</h2>
       <ul>
-        <li>25개 검사의 준비도 점수이며 순위나 인용 보장이 아닙니다. ChatGPT나 Perplexity가 인용하리라고 어떤 도구도 약속할 수 없습니다.</li>
+        <li>23개 검사의 준비도 점수이며 순위나 인용 보장이 아닙니다. ChatGPT나 Perplexity가 인용하리라고 어떤 도구도 약속할 수 없습니다.</li>
         <li>llms.txt는 선택 사항입니다: 구글은 Google AI 검색에 필요하지 않다고 밝혔고, 그래서 100점 중 10점만 반영합니다.</li>
         <li>무료 진단기는 정적 HTML·robots.txt·llms.txt·JSON-LD만 읽고 JavaScript는 실행하지 않습니다.</li>
         <li>LA 한인내과는 진단기의 내장 데모 샘플이며 실제 업체가 아닙니다. 외부 홈페이지 점수는 2026-12-20에 가져온 값입니다.</li>
@@ -613,6 +614,7 @@
         </div>
         <p class="cta-checklist">인쇄용 목록이 필요하면 <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_ko" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_ko">무료 15항목 AEO 체크리스트 (영·한) 받기</a> — $0, 노출·인용 보장 없음.</p>
         <p class="micro">맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불합니다. 그 이후에는 환불 대신 1회 수정 라운드를 제공합니다.</p>
+        <p class="micro">무료 진단기 돌려보기: https://odongho132.github.io/aeo-checker/ · $29 AEO Fix Pack 구매 — Gumroad: https://odongho.gumroad.com/l/aeo-fix-pack · Payhip: https://payhip.com/b/ketGv</p>
       </div>
     </div>
   </section>
@@ -632,7 +634,7 @@
     </div>
   </div>
   <div class="wrap"><p class="footer-privacy micro" style="margin:14px 0 0">개인정보: 진단 입력(URL·HTML·붙여넣은 텍스트)은 브라우저에만 머물고 업로드되지 않습니다. 익명 페이지 조회와 버튼 클릭만 쿠키 없는 분석(Umami)으로 집계되며, URL·HTML·붙여넣은 내용은 보내지 않습니다.</p></div>
-  <div class="wrap footer-tools"><p class="micro" style="margin:10px 0 0"><a href="https://odongho132.github.io/">Dongho Digital의 다른 무료 도구</a> — <a href="https://odongho132.github.io/creator-tax-hub/">프리랜서 세무 허브</a> · <a href="https://odongho132.github.io/rental-true-cost/">렌터카 총액 계산기</a></p></div>
+  <div class="wrap footer-tools"><p class="micro" style="margin:10px 0 0"><a href="https://odongho132.github.io/">Dongho Digital의 다른 무료 도구</a> — <a href="https://odongho132.github.io/creator-tax-hub/">프리랜서 세무 허브</a> · <a href="https://odongho132.github.io/rental-true-cost/">렌터카 총액 계산기</a> · <a href="https://odongho132.github.io/ca-apostille-precheck/">Document Desk — 캘리포니아 아포스티유 사전검토</a> (사전검토만 — 견적·결제·원본 접수는 아직 열려 있지 않습니다)</p></div>
 </footer>
 
 <script>

@@ -337,7 +337,7 @@
     <div class="wrap">
       <p class="badge"><span class="dot" aria-hidden="true"></span>For small &amp; bilingual businesses · Updated December 2026</p>
       <h1>AI search readiness: what to fix first</h1>
-      <p class="lede"><strong>The short version:</strong> ① open <code>robots.txt</code> to AI crawlers (and to Naver's <code>Yeti</code> and <code>kakaotalk-scrap</code> if you serve Korean customers), ② add JSON-LD — <code>LocalBusiness</code>, <code>Product</code>, <code>Organization</code>, <code>FAQPage</code>, <code>HowTo</code> — that matches what visitors actually see, and ③ lead with the answer while keeping NAP details and <code>lang</code> / <code>hreflang</code> / <code>inLanguage</code> consistent on bilingual sites. <code>llms.txt</code> is optional: Google has stated it is not required for Google AI search. The core 3 steps take about 30 minutes (or ~35 minutes with optional llms.txt); the full 7-item checklist below takes ~55 minutes.</p>
+      <p class="lede"><strong>The short version:</strong> ① open <code>robots.txt</code> to the AI search crawlers (<code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, <code>PerplexityBot</code>, <code>Bingbot</code> and <code>Googlebot</code>; plus Naver's <code>Yeti</code>, <code>KakaoBot</code> and <code>Daumoa</code> if you serve Korean customers), ② add JSON-LD — <code>LocalBusiness</code>, <code>Product</code>, <code>Organization</code>, <code>FAQPage</code>, <code>HowTo</code> — that matches what visitors actually see, and ③ lead with the answer while keeping NAP details and <code>lang</code> / <code>hreflang</code> / <code>inLanguage</code> consistent on bilingual sites. <code>llms.txt</code> is optional: Google has stated it is not required for Google AI search. The core 3 steps take about 30 minutes (or ~35 minutes with optional llms.txt); the full 7-item checklist below takes ~55 minutes.</p>
       <ul class="hero-stats">
         <li>4 steps · in priority order</li>
         <li>Core 3 steps ~30 min · full checklist ~55 min</li>
@@ -374,56 +374,57 @@
             <tr><th scope="col">User-Agent</th><th scope="col">What it does</th><th scope="col">What blocking it costs you</th></tr>
           </thead>
           <tbody>
-            <tr><td><code>GPTBot</code></td><td>OpenAI's content-collection crawler</td><td>ChatGPT products cannot read your pages</td></tr>
-            <tr><td><code>OAI-SearchBot</code></td><td>OpenAI's crawler for ChatGPT Search indexing</td><td>Your pages drop out of search-answer candidates</td></tr>
-            <tr><td><code>ClaudeBot</code></td><td>Anthropic's crawler</td><td>Claude cannot read your page text</td></tr>
+            <tr><td><code>Googlebot</code></td><td>Google Search's crawler. Brave Search publishes no separate crawler and follows Googlebot's rules</td><td>Google Search (and Brave) cannot index your pages</td></tr>
+            <tr><td><code>OAI-SearchBot</code></td><td>OpenAI's crawler for ChatGPT search indexing</td><td>Your pages drop out of ChatGPT search-answer candidates</td></tr>
+            <tr><td><code>Claude-SearchBot</code></td><td>Anthropic's crawler for Claude search</td><td>Claude search cannot index your pages</td></tr>
             <tr><td><code>PerplexityBot</code></td><td>Perplexity's index and citation crawler</td><td>Perplexity answers cannot cite your pages</td></tr>
-            <tr><td><code>Google-Extended</code></td><td>Token controlling use of your content for Gemini training and grounding</td><td>Separate from Google Search indexing and ranking: blocking it does not penalize Google Search, and allowing it does not boost it</td></tr>
-            <tr><td><code>Bingbot</code></td><td>Bing's search index crawler, which powers Copilot and DuckDuckGo answers</td><td>Copilot and DuckDuckGo answers cannot draw on your pages</td></tr>
+            <tr><td><code>Bingbot</code></td><td>Bing's search index crawler (powers Copilot answers and Bing-sourced DuckDuckGo links)</td><td>Copilot and Bing-backed answers cannot draw on your pages</td></tr>
             <tr><td><code>Yeti</code></td><td>Naver's search crawler</td><td>Naver cannot collect your pages (matters only if you serve Korean customers)</td></tr>
-            <tr><td><code>kakaotalk-scrap</code></td><td>Scraper for KakaoTalk link previews</td><td>Shared links show an empty title or image (Korean customers)</td></tr>
+            <tr><td><code>KakaoBot</code></td><td>Kakao's search crawler, which collects pages for Kakao search results</td><td>Your pages are missing from Kakao search (Korean customers)</td></tr>
             <tr><td><code>Daumoa</code></td><td>Daum search crawler</td><td>Daum Search does not collect your pages (Korean customers)</td></tr>
           </tbody>
         </table>
       </div>
 
       <h4>Copy-ready block</h4>
-<pre><code><span class="c"># AI crawlers</span>
-User-agent: GPTBot
+<pre><code><span class="c"># Google Search (Googlebot's rules also govern Brave Search)</span>
+User-agent: Googlebot
 Allow: /
 
+<span class="c"># AI search crawlers</span>
 User-agent: OAI-SearchBot
 Allow: /
 
-User-agent: ClaudeBot
+User-agent: Claude-SearchBot
 Allow: /
 
 User-agent: PerplexityBot
 Allow: /
 
-<span class="c"># Gemini training/grounding control (does not affect Google Search indexing)</span>
-User-agent: Google-Extended
-Allow: /
-
-<span class="c"># Bing index (Copilot and DuckDuckGo answers)</span>
+<span class="c"># Bing index (Copilot and Bing-sourced DuckDuckGo links)</span>
 User-agent: Bingbot
 Allow: /
 
-<span class="c"># Korean search and link sharing (only needed if you serve Korean customers)</span>
+<span class="c"># Korean search (only needed if you serve Korean customers)</span>
 User-agent: Yeti
 Allow: /
 
-User-agent: kakaotalk-scrap
+User-agent: KakaoBot
 Allow: /
 
 User-agent: Daumoa
 Allow: /
 
+<span class="c"># Training and consent tokens are separate, optional choices (not required here):
+#   GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, meta-externalagent,
+#   Amazonbot, MistralAI-Training, YandexAdditional, Seznam-Extended, CCBot
+# e.g. to opt out of Gemini training/grounding: User-agent: Google-Extended / Disallow: /</span>
+
 <span class="c"># Sitemap location</span>
 Sitemap: https://example.com/sitemap.xml</code></pre>
 
       <div class="note warn">
-        <p><strong>Three easy-to-miss traps.</strong> ① A missing robots.txt (<code>404</code>) usually means &ldquo;allow all&rdquo; to crawlers, but a <code>5xx</code> server error may be treated as &ldquo;block everything&rdquo; — a broken robots.txt is not the same as no robots.txt. ② If robots.txt is served as an HTML page, crawlers may ignore the rules; keep <code>Content-Type: text/plain</code>. ③ Bot-blocking toggles at Cloudflare, Vercel or a similar front end run separately from robots.txt. Check both.</p>
+        <p><strong>Three easy-to-miss traps.</strong> ① A missing robots.txt (<code>404</code>) simply means &ldquo;no rules — crawlers may read everything&rdquo;, but a <code>5xx</code> server error or a <code>429</code> can be treated as &ldquo;block everything&rdquo; until it clears — a broken robots.txt is not the same as no robots.txt. ② If robots.txt is served as an HTML page, crawlers may ignore the rules; keep <code>Content-Type: text/plain</code> with HTTP 200. ③ Bot-blocking toggles at Cloudflare, Vercel or a similar front end run separately from robots.txt. Check both.</p>
       </div>
 
       <h3>Where to edit it: Squarespace, Wix and WordPress</h3>
@@ -447,9 +448,19 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
       <h3>Serving Korean customers? Yeti, Daum and KakaoTalk need more than robots.txt</h3>
       <ul class="bullets">
         <li><strong>Naver</strong> — Verify the site in <a href="https://searchadvisor.naver.com/" target="_blank" rel="noopener noreferrer">Naver Search Advisor</a> and submit your sitemap (or RSS). The dashboard also shows collection status and a robots.txt rule checker. Allowing <code>Yeti</code> is a necessary condition but not a ranking factor; Naver visibility depends on registration, site quality and content evaluation.</li>
+        <li><strong>Kakao has two bots</strong> — <code>KakaoBot</code> collects pages for Kakao search results (and falls back to the wildcard <code>*</code> group if it is not named), while <code>kakaotalk-scrap</code> only builds link previews. Allowing one does not open the other, so list both if you serve Korean customers.</li>
         <li><strong>Daum</strong> — Register the site at <a href="https://register.search.daum.net/" target="_blank" rel="noopener noreferrer">Daum Search Registration</a>. Allowing <code>Daumoa</code> and registering are separate steps.</li>
         <li><strong>KakaoTalk</strong> — Link previews consult robots.txt, but special-purpose preview bots may not follow every rule. In practice, <code>og:title</code>, <code>og:description</code> and <code>og:image</code> (1200×630) are what make shared links look right.</li>
-        <li><strong>Verify</strong> — After deploying, check server logs for <code>Yeti</code>, <code>GPTBot</code> and <code>PerplexityBot</code> user agents. If they never appear, nothing has happened yet.</li>
+        <li><strong>Verify</strong> — After deploying, check server logs for <code>Yeti</code>, <code>OAI-SearchBot</code> and <code>PerplexityBot</code> user agents. If they never appear, nothing has happened yet.</li>
+      </ul>
+
+      <h3>Training tokens and other crawlers — informational only, not scored</h3>
+      <p>The checker scores only the eight search crawlers above (30 points). The tokens below are <strong>not</strong> part of that score and do <strong>not</strong> belong in a default Allow block. They are listed so you can decide about them for your own market. The same names appear in the checker report under &ldquo;Training tokens and other crawlers — informational only&rdquo;.</p>
+      <ul class="bullets">
+        <li><strong>Training and consent tokens (your choice)</strong> — <code>GPTBot</code> (OpenAI training; blocking it does not affect ChatGPT search, which is <code>OAI-SearchBot</code>), <code>ClaudeBot</code> (Anthropic training; Claude search is <code>Claude-SearchBot</code>), <code>Google-Extended</code> (not a crawler — a product token for Gemini training and grounding outside Google Search; blocking it does not remove you from Google Search or AI Overviews), <code>Applebot-Extended</code> (Apple foundation-model training; blocking keeps Apple search), <code>meta-externalagent</code> (Meta training), <code>Amazonbot</code> (Amazon product improvement, may train models), <code>MistralAI-Training</code>, <code>YandexAdditional</code> (Yandex AI answers — it ignores the <code>*</code> group, so name it explicitly), <code>Seznam-Extended</code> (Seznam AI answers), <code>CCBot</code> (Common Crawl public dataset — used downstream for training and some search indexes, not a direct answer crawler), <code>Bytespider</code> (ByteDance; its documentation is contradictory, so do not treat it as an answer gateway — optional block plus server or CDN filtering), <code>AI2Bot</code> (Allen Institute open-model training), <code>DeepseekBot</code> (DeepSeek training). No official crawler token exists today for <strong>Cohere</strong> (it says it runs no training crawler) or <strong>xAI Grok</strong> (it publishes no crawler name or robots.txt policy) — do not add invented tokens such as <code>GrokBot</code> or <code>cohere-ai</code> to a default Allow block.</li>
+        <li><strong>Other search and AI surfaces</strong> — <code>Applebot</code> (Spotlight, Siri and Safari search; if it is unnamed and Googlebot is named, Applebot follows the Googlebot rules, so name it), <code>meta-webindexer</code> (Meta AI citations; separate from <code>meta-externalagent</code> training and <code>facebookexternalhit</code> link previews, which may bypass robots on security checks), <code>Amzn-SearchBot</code> (Alexa search; inherits other search-bot rules when unnamed), <code>Amzn-User</code> (user-requested fetch; check your WAF), <code>meta-externalfetcher</code> (user-requested fetch; robots may be bypassed), <code>DuckAssistBot</code> (DuckDuckGo AI answers with live citations; not training; stops within 72 hours of a disallow), <code>DuckDuckBot</code> (DuckDuckGo's own index crawler; many results are Bing-sourced), <code>GoogleOther</code> and <code>Google-CloudVertexBot</code> (not search or AI citation gateways), <code>Baiduspider</code>, <code>Sogou web spider</code>, <code>360Spider</code>, <code>PetalBot</code> (Huawei; its index also feeds Huawei AI Search), <code>MojeekBot</code>, <code>Qwantbot</code> (Europe; its index also feeds Qwant AI answers), <code>YouBot</code> (You.com), <code>SeznamBot</code>, <code>YandexBot</code>. These matter for the market they serve; none is scored here.</li>
+        <li><strong>User-triggered fetchers (a third category)</strong> — <code>Claude-User</code> fetches pages when a Claude user asks, and Anthropic says its bots honor robots.txt — do not disallow it if you want Claude to read your pages on request. <code>ChatGPT-User</code> and <code>Perplexity-User</code> also fetch on a user's request, but OpenAI says robots.txt rules may not apply to ChatGPT-User and Perplexity says Perplexity-User generally ignores robots.txt; for those two, check that your server or WAF is not blocking their user agents or published IP ranges instead of relying on robots.txt.</li>
+        <li><strong>Ads, shopping and SEO audit crawlers — not AI citation gateways</strong> — <code>AdsBot-Google</code> and <code>Mediapartners-Google</code> (ads quality and ad serving; they ignore the <code>*</code> group, name them explicitly), <code>Storebot-Google</code> (Google Shopping; may ignore robots after a Merchant Center agreement), <code>adidxbot</code> (Microsoft Advertising, separate from Bingbot), <code>meta-externalads</code> (Meta ads), <code>Diffbot</code> / <code>Diffbot-User</code> (knowledge graph and user fetch), <code>AhrefsBot</code> / <code>AhrefsSiteAudit</code>, <code>SemrushBot</code> and its ~10 tool-specific variants, <code>MJ12bot</code> (Majestic), <code>dotbot</code> / <code>rogerbot</code> (Moz), <code>DataForSeoBot</code>, <code>serpstatbot</code>, <code>barkrowler</code>, <code>SERankingBacklinksBot</code> / <code>SEBot-WA</code>, <code>SeobilityBot</code>, <code>SISTRIX Crawler</code> / <code>Optimizer</code>, <code>AwarioSmartBot</code> / <code>AwarioRssBot</code> (brand-mention monitoring), <code>trendictionbot</code> (Trendiction/Talkwalker media monitoring — its robots.txt token is <code>trendictionbot</code> while the user agent carries <code>trendictionbot0.5.0</code>, and its robots.txt cache can delay a rule change by up to 5 days). All of these are backlink, audit or monitoring crawlers; allowing or blocking them does not guarantee or block an AI citation, and several ignore the <code>*</code> group or keep retrying 404 pages.</li>
       </ul>
     </div>
   </section>
@@ -545,6 +556,10 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
 &lt;/script&gt;</code></pre>
 
       <div class="note">
+        <p><strong>FAQPage and HowTo are optional machine-readable labels now.</strong> FAQPage and HowTo are still valid schema.org types and can label visible Q&amp;A or steps for machines, but Google no longer shows FAQ or HowTo rich results (HowTo ended in 2023; FAQ ended May 7, 2026), so do not add them expecting an expanded Google listing. Keep the visible questions and steps; treat the markup as optional. Validate supported types in Google's Rich Results Test and check FAQPage/HowTo syntax with the Schema.org validator instead.</p>
+      </div>
+
+      <div class="note">
         <p><strong>The line you must not cross.</strong> Markup must match what is visible on the page. Invented prices, stock levels, reviews or ratings can cost rich-result eligibility or earn a manual action. Attach <code>FAQPage</code> only to Q&amp;A a visitor can actually open, and include answers <strong>in full</strong> rather than a truncated sentence. On multi-page sites, keep <code>Organization</code> on every page and one page-specific type per page.</p>
       </div>
 
@@ -567,12 +582,12 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
 
       <h3>Answer-first structure — changing the order is most of the work</h3>
       <ol class="steps">
-        <li><strong>One H1.</strong> State the page topic in one sentence. Two or more H1s leave a machine unsure which is the subject.</li>
+        <li><strong>One clear H1.</strong> State the page topic in the first visible H1 so readers, screen readers and title-link selection get an unambiguous label. Extra H1s will not hurt Google rankings — Google says heading count and order do not matter to Search — but a single clear H1 is easier to maintain, so tidy duplicates when you next edit the template.</li>
         <li><strong>Write H2s as questions.</strong> &ldquo;Parking&rdquo; becomes &ldquo;Where can I park?&rdquo; — closer to the words people actually search.</li>
         <li><strong>Put the answer in the first paragraph.</strong> Background comes after. Two or three sentences, roughly 40–60 words, is enough.</li>
         <li><strong>Separate facts into tables and lists.</strong> Prices, opening hours and delivery times are the values people ask about most; a table makes them extractable.</li>
         <li><strong>Information that exists only in an image does not exist.</strong> A menu, price list or address posted only as an image cannot be read. Put the same content in text as well.</li>
-        <li><strong>Meta description: 80–160 characters.</strong> Write the one sentence that answers the page's question, not a generic summary.</li>
+        <li><strong>Meta description: 50–160 characters (aim for 120–155 so it is not cut).</strong> Write the one sentence that answers the page's question, not a generic summary.</li>
       </ol>
 
       <h3>Bilingual signals — the three every English/Korean site needs</h3>
@@ -620,7 +635,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
       <p class="step-num">Priority 4 · Optional</p>
       <h2>llms.txt — useful to have, not required</h2>
       <div class="answer">
-        <p><code>llms.txt</code> is a <strong>proposed</strong> Markdown file at the site root that tells an AI system which pages matter once it already knows the site exists. It is <strong>not a standard</strong>, and Google has said it does not crawl llms.txt and that it is not required for Google AI search. John Mueller (Google) also said no AI systems currently use it. That is why the checker weights it at only <strong>10 of 100 points</strong>.</p>
+        <p><code>llms.txt</code> is a <strong>proposed</strong> Markdown file at the site root that tells an AI system which pages matter once it already knows the site exists. It is <strong>not a standard</strong>, and Google has said it does not crawl llms.txt and that it is not required for Google AI search. John Mueller (Google) also said no AI systems currently use it. That is why the checker weights it at only <strong>10 of 100 points</strong>. Skipping it is fine — just note the ceiling: without an llms.txt the highest score is 90/100, since this category is worth 10 points. Marking it Unknown instead shows a score range.</p>
       </div>
 
       <ul class="bullets">
@@ -666,13 +681,13 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
       <h2>55-minute checklist</h2>
       <p class="micro" style="margin-bottom:14px">Work from top to bottom. Item times add up to 50 minutes required + 5 minutes optional llms.txt = 55 minutes. Whatever is still unchecked is your next task.</p>
       <ul class="checklist">
-        <li><span class="box" aria-hidden="true"></span><span><strong>Allow AI crawlers in robots.txt</strong>GPTBot · OAI-SearchBot · ClaudeBot · PerplexityBot · Google-Extended · Bingbot, plus Yeti · kakaotalk-scrap · Daumoa if you serve Korean customers</span><span class="time">5 min</span></li>
-        <li><span class="box" aria-hidden="true"></span><span><strong>Submit your sitemap</strong>Google Search Console, plus Naver Search Advisor and Daum if you serve Korean customers</span><span class="time">10 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Allow AI search crawlers in robots.txt</strong>Googlebot · OAI-SearchBot · Claude-SearchBot · PerplexityBot · Bingbot, plus Yeti · KakaoBot · Daumoa if you serve Korean customers (training tokens are a separate choice)</span><span class="time">5 min</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>Submit your sitemap</strong>Google Search Console, then Bing Webmaster Tools via GSC import (confirm it under Sitemaps); plus Naver Search Advisor and Daum if you serve Korean customers</span><span class="time">10 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>One or more JSON-LD types</strong>Start with Organization or LocalBusiness. FAQPage only where the Q&amp;A is visible on the page</span><span class="time">10 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>Direct answer in the first paragraph</strong>One H1, question-form H2s, a 2–3 sentence answer</span><span class="time">10 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>NAP consistency</strong>Name, address and phone on the site, Google Business Profile, Yelp and Naver Place if used</span><span class="time">10 min</span></li>
         <li><span class="box" aria-hidden="true"></span><span><strong>Open Graph tags</strong>og:title · og:description · og:image (1200×630) for link previews on KakaoTalk, iMessage, Slack and social</span><span class="time">5 min</span></li>
-        <li><span class="box" aria-hidden="true"></span><span><strong>llms.txt (optional)</strong>Only after the items above. Missing it costs at most 10 points</span><span class="time">5 min (optional)</span></li>
+        <li><span class="box" aria-hidden="true"></span><span><strong>llms.txt (optional)</strong>Only after the items above. Without it the highest score is 90/100 (this item is worth 10 points)</span><span class="time">5 min (optional)</span></li>
       </ul>
     </div>
   </section>
@@ -713,12 +728,12 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
     <div class="wrap">
       <div class="cta">
         <h2>Check where your site stands</h2>
-        <p>You do not have to check every item above by hand. The free checker reads robots.txt, llms.txt, JSON-LD and page structure against the same criteria and returns a 0–100 score with a prioritized fix list. It runs only in your browser — no account, no upload.</p>
+        <p>You do not have to check every item above by hand. <a href="https://odongho132.github.io/aeo-checker/">The free checker</a> reads robots.txt, llms.txt, JSON-LD and page structure against the same criteria and returns a 0–100 score with a prioritized fix list. It runs only in your browser — no account, no upload.</p>
         <div class="cta-actions">
           <a class="btn btn-primary" href="./">Run the free checker</a>
           <a class="btn btn-ghost" href="#step1">Back to step 1</a>
         </div>
-        <p class="cta-checklist">Prefer a printable version? <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet">Get the free 15-item AEO checklist (EN/KO)</a> — $0, no ranking or citation promises.</p>
+        <p class="cta-checklist">Prefer a printable version? <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="guide_en">Get the free 15-item AEO checklist (EN/KO) instantly in your browser — no signup or checkout</a> ($0, no ranking or citation promises. <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="guide_en">Also on Gumroad at $0</a> if you prefer a download.)</p>
         <div class="fp">
           <h3>Rather not do it yourself? — AEO Fix Pack · $29</h3>
           <p>A human reads your site and builds the files for you. Templates ZIP right after checkout, four custom files within 48 hours of your intake reply.</p>
@@ -730,7 +745,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
           </ul>
           <a class="btn btn-ghost" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer">See the Fix Pack ($29)</a>
           <p class="micro" style="margin:10px 0 0"><a href="sample-report-en.html">See a full sample report of what the $29 Fix Pack delivers →</a></p>
-          <p class="micro" style="margin-top:10px">Checkout is handled by Gumroad; the same $29 pack is also available on <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer">Payhip</a>. This is not a ranking or citation guarantee — you receive files and a plan.</p>
+          <p class="micro" style="margin-top:10px">Checkout is handled by Gumroad; the same $29 pack is also available on <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=guide_en" target="_blank" rel="noopener noreferrer">Payhip</a>. This is not a ranking or citation guarantee — you receive files and a plan. Full refund within 7 days of purchase, any time before the custom work starts.</p>
         </div>
       </div>
     </div>
@@ -752,7 +767,7 @@ Sitemap: https://example.com/sitemap.xml</code></pre>
     </div>
   </div>
   <div class="wrap"><p class="footer-privacy micro" style="margin:14px 0 0">Privacy: diagnostic inputs stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics (Umami) — never your URL, HTML or pasted text.</p></div>
-  <div class="wrap footer-tools"><p class="micro" style="margin:10px 0 0"><a href="https://odongho132.github.io/">More free tools from Dongho Digital</a> — <a href="https://odongho132.github.io/creator-tax-hub/">Creator Tax Hub (1099 set-aside)</a> · <a href="https://odongho132.github.io/rental-true-cost/">Rental True Cost</a></p></div>
+  <div class="wrap footer-tools"><p class="micro" style="margin:10px 0 0"><a href="https://odongho132.github.io/">More free tools from Dongho Digital</a> — <a href="https://odongho132.github.io/creator-tax-hub/">Creator Tax Hub (1099 set-aside)</a> · <a href="https://odongho132.github.io/rental-true-cost/">Rental True Cost</a> · <a href="https://odongho132.github.io/ca-apostille-precheck/">Document Desk — California Apostille Precheck</a> (precheck only — quotes, payment and original-document intake are not open yet)</p></div>
 </footer>
 
 <script>

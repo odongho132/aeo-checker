@@ -305,7 +305,7 @@
     <div class="wrap">
       <p class="badge"><span class="dot" aria-hidden="true"></span>AEO Fix Pack · Sample report · December 20, 2026</p>
       <h1>See the report before you buy</h1>
-      <p class="lede">The $29 AEO Fix Pack ends with a real report, not a template dump: a scored snapshot of your pages, a prioritized fix plan with copy-paste snippets, a custom llms.txt in English and Korean, and a JSON-LD bundle. This page is a full worked example so you can judge the depth of the work before paying. It uses the free checker’s built-in demo clinic — <strong>LA 한인내과</strong>, a fixture, not a real clinic — scored with the same 25-check rubric the free checker runs.</p>
+      <p class="lede">The $29 AEO Fix Pack ends with a real report, not a template dump: a scored snapshot of your pages, a prioritized fix plan with copy-paste snippets, a custom llms.txt in English and Korean, and a JSON-LD bundle. This page is a full worked example so you can judge the depth of the work before paying. It uses the <a href="https://odongho132.github.io/aeo-checker/">free checker</a>’s built-in demo clinic — <strong>LA 한인내과</strong>, a fixture, not a real clinic — scored with the same 23-check rubric the free checker runs.</p>
       <ul class="hero-stats">
         <li>Demo score 29/100 · Grade E</li>
         <li>8 fixes worth +45 points</li>
@@ -383,13 +383,14 @@
               <tr><td>2</td><td>LocalBusiness page type</td><td><span class="nowrap">+7</span></td><td>LocalBusiness schema for the clinic: name, address, phone, opening hours, geo, areaServed.</td></tr>
               <tr><td>3</td><td>Organization or WebSite</td><td><span class="nowrap">+6</span></td><td>Declare Organization or WebSite with name and url (plus logo and sameAs where they are real).</td></tr>
               <tr><td>4</td><td>Direct answer up top</td><td><span class="nowrap">+5</span></td><td>Open with 40–60 words that answer what the page is for, before any marketing copy. AI systems quote that block.</td></tr>
-              <tr><td>5</td><td>Meta description</td><td><span class="nowrap">+5</span></td><td>120–155 characters carrying the promise and the place or category. It is what an engine shows before it clicks.</td></tr>
+              <tr><td>5</td><td>Meta description</td><td><span class="nowrap">+5</span></td><td>50–160 characters (aim for 120–155 so it is not cut) carrying the promise and the place or category. It is what an engine shows before it clicks.</td></tr>
               <tr><td>6</td><td>Question-shaped H2s</td><td><span class="nowrap">+5</span></td><td>Rewrite the H2s as real questions (“How much is a visit?”, “Do you take Korean insurance?”) and answer in the first two sentences.</td></tr>
-              <tr><td>7</td><td>FAQPage or HowTo</td><td><span class="nowrap">+5</span></td><td>Mark up the three questions patients ask most as FAQPage. Answer engines quote these blocks almost verbatim.</td></tr>
+              <tr><td>7</td><td>FAQPage or HowTo</td><td><span class="nowrap">+5</span></td><td>Mark up the three questions patients ask most as FAQPage — an optional machine-readable label (Google no longer shows FAQ rich results). Answer engines still read the visible Q&amp;A text.</td></tr>
               <tr><td>8</td><td>Canonical URL</td><td><span class="nowrap">+4</span></td><td>Add &lt;link rel="canonical" href="…"&gt; so duplicate URLs do not split the signal.</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="micro">The +45 covers these eight page fixes only. The pack also includes the robots.txt crawler block and the bilingual llms.txt shown below, which address the remaining crawler-access and llms.txt gaps in the scorecard; the points they recover depend on how your platform serves those files, so they are not counted in the +45.</p>
       <h3>Two snippets from the plan — before → after</h3>
       <p class="code-label">Before (the demo page as it is today)</p>
       <pre><code>&lt;head&gt;
@@ -563,7 +564,7 @@
         <li>llms.txt templates in English and Korean</li>
         <li>The robots.txt AI-crawler block (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, plus Naver Yeti, Kakao and Daum)</li>
         <li>Six JSON-LD templates and the hreflang snippet</li>
-        <li>The same 25 checks the free checker scores: crawler access, llms.txt, structured data and answer-first content</li>
+        <li>The same 23 checks the free checker scores: crawler access, llms.txt, structured data and answer-first content</li>
       </ul>
     </div>
   </section>
@@ -572,7 +573,7 @@
     <div class="wrap">
       <div class="band-head">
         <h2>8. Same-day calibration — the same rubric on other homepages</h2>
-        <p>Scored with the free checker on December 20, 2026, homepage only. This is readiness on a fixed 25-check rubric, not a ranking, and not a judgment of anyone’s search performance.</p>
+        <p>Scored with the free checker on December 20, 2026, homepage only. This is readiness on a fixed 23-check rubric, not a ranking, and not a judgment of anyone’s search performance.</p>
       </div>
       <div class="tbl-wrap">
         <table class="tbl">
@@ -593,7 +594,7 @@
     <div class="wrap">
       <h2>9. Limits and honest scope</h2>
       <ul>
-        <li>This is readiness on 25 checks, not a ranking or a citation guarantee. No tool can promise that ChatGPT or Perplexity will cite you.</li>
+        <li>This is readiness on 23 checks, not a ranking or a citation guarantee. No tool can promise that ChatGPT or Perplexity will cite you.</li>
         <li>llms.txt is optional: Google says it is not required for Google AI search, so it carries 10 of the 100 points.</li>
         <li>The free checker reads static HTML, robots.txt, llms.txt and JSON-LD — it does not execute JavaScript.</li>
         <li>The demo clinic is the checker’s built-in fixture (LA 한인내과), not a real business. The third-party scores above were fetched on 2026-12-20.</li>
@@ -613,6 +614,7 @@
         </div>
         <p class="cta-checklist">Prefer a printable list? <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_en" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_en">Get the free 15-item AEO checklist (EN/KO)</a> — $0, no ranking or citation promises.</p>
         <p class="micro">Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
+        <p class="micro">Run the free checker: https://odongho132.github.io/aeo-checker/ · Get the $29 AEO Fix Pack on Gumroad: https://odongho.gumroad.com/l/aeo-fix-pack · or on Payhip: https://payhip.com/b/ketGv</p>
       </div>
     </div>
   </section>
@@ -632,7 +634,7 @@
     </div>
   </div>
   <div class="wrap"><p class="footer-privacy micro" style="margin:14px 0 0">Privacy: diagnostic inputs stay in your browser and are never uploaded. Anonymous page views and button clicks are counted with cookieless analytics (Umami) — never your URL, HTML or pasted text.</p></div>
-  <div class="wrap footer-tools"><p class="micro" style="margin:10px 0 0"><a href="https://odongho132.github.io/">More free tools from Dongho Digital</a> — <a href="https://odongho132.github.io/creator-tax-hub/">Creator Tax Hub (1099 set-aside)</a> · <a href="https://odongho132.github.io/rental-true-cost/">Rental True Cost</a></p></div>
+  <div class="wrap footer-tools"><p class="micro" style="margin:10px 0 0"><a href="https://odongho132.github.io/">More free tools from Dongho Digital</a> — <a href="https://odongho132.github.io/creator-tax-hub/">Creator Tax Hub (1099 set-aside)</a> · <a href="https://odongho132.github.io/rental-true-cost/">Rental True Cost</a> · <a href="https://odongho132.github.io/ca-apostille-precheck/">Document Desk — California Apostille Precheck</a> (precheck only — quotes, payment and original-document intake are not open yet)</p></div>
 </footer>
 
 <script>

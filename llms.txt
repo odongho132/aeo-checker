@@ -7,17 +7,17 @@ AEO Readiness Checker runs entirely in the visitor's browser: it parses robots.t
 ## Key pages
 
 - [Free AEO checker](https://odongho132.github.io/aeo-checker/): Run a 0-100 AI search readiness audit on a URL, pasted HTML or a checklist.
-- [English AEO guide](https://odongho132.github.io/aeo-checker/guide-en.html): The practical order for small and bilingual businesses on Squarespace, Wix and WordPress — robots.txt crawler access (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, plus Naver Yeti, Daumoa and kakaotalk-scrap for Korean customers), JSON-LD, answer-first structure with hreflang and NAP, and the optional llms.txt step.
-- [Korean AEO guide (한국어 가이드)](https://odongho132.github.io/aeo-checker/guide-ko.html): The practical order for Korean and Korean-American businesses — robots.txt crawler access (Yeti, kakaotalk-scrap, Daumoa, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot), JSON-LD, answer-first structure with hreflang, and the optional llms.txt step.
-- [What the score measures](https://odongho132.github.io/aeo-checker/#how-it-works): The 25 checks across crawler access, llms.txt, structured data and answer-first content.
+- [English AEO guide](https://odongho132.github.io/aeo-checker/guide-en.html): The practical order for small and bilingual businesses on Squarespace, Wix and WordPress — robots.txt crawler access (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot and Googlebot, plus Naver Yeti, KakaoBot and Daumoa for Korean customers; training and consent tokens such as GPTBot, ClaudeBot and Google-Extended are listed separately), JSON-LD, answer-first structure with hreflang and NAP, and the optional llms.txt step.
+- [Korean AEO guide (한국어 가이드)](https://odongho132.github.io/aeo-checker/guide-ko.html): The practical order for Korean and Korean-American businesses — robots.txt crawler access (Yeti, KakaoBot, Daumoa, OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, Googlebot; training and consent tokens such as GPTBot, ClaudeBot and Google-Extended are listed separately), JSON-LD, answer-first structure with hreflang, and the optional llms.txt step.
+- [What the score measures](https://odongho132.github.io/aeo-checker/#how-it-works): The 23 checks across crawler access, llms.txt, structured data and answer-first content.
 - [AEO Fix Pack sample report (EN)](https://odongho132.github.io/aeo-checker/sample-report-en.html): A full worked example of the $29 Fix Pack report — a 29/100 demo clinic scorecard, the prioritized fix plan with copy-paste snippets, a custom llms.txt in English and Korean, a JSON-LD bundle, the 20-question competitor prompt audit format and the 48-hour timeline.
 - [AEO Fix Pack sample report (KO)](https://odongho132.github.io/aeo-checker/sample-report-ko.html): 한국어 버전 — $29 Fix Pack 리포트 샘플 전체(점수표, 우선순위 수정 계획, 맞춤 llms.txt, JSON-LD 묶음, 48시간 일정).
-- [AEO Fix Pack ($29)](https://odongho132.github.io/aeo-checker/#fix-pack): Human audit with a bilingual llms.txt, JSON-LD bundle and a prioritized fix plan. Custom files arrive by email within 48 hours of your intake reply, with one revision within 14 days. Buy on Gumroad (https://odongho.gumroad.com/l/aeo-fix-pack) or Payhip (https://payhip.com/b/ketGv).
+- [AEO Fix Pack ($29)](https://odongho132.github.io/aeo-checker/#fix-pack): Human audit with a bilingual llms.txt, JSON-LD bundle and a prioritized fix plan. Custom files arrive by email within 48 hours of your intake reply, with one revision within 14 days. Full refund within 7 days of purchase, any time before the custom work starts; after that, one revision round within 14 days instead of a refund. Buy on Gumroad (https://odongho.gumroad.com/l/aeo-fix-pack) or Payhip (https://payhip.com/b/ketGv).
 - [Limits](https://odongho132.github.io/aeo-checker/#limits): What a static readiness checker can and cannot verify.
 
 ## Free checklist
 
-- [Free AEO Checklist EN/KO ($0, Gumroad)](https://odongho.gumroad.com/l/aeo-checklist): 15-item bilingual checklist for AI crawler access, JSON-LD schema and answer-first content. No ranking or citation guaranteed.
+- [Free AEO Checklist EN/KO ($0, instant HTML)](https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html): 15-item bilingual checklist for AI crawler access, JSON-LD schema and answer-first content — opens in the browser, no signup or checkout. No ranking or citation guaranteed. Also on Gumroad at $0: https://odongho.gumroad.com/l/aeo-checklist
 
 ## Optional
 

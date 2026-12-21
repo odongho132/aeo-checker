@@ -206,8 +206,9 @@ const tie = A.parseRobotsTxt('User-agent: *\nDisallow: /page\nAllow: /page');
 eq(A.matchRule(tie.groups[0].rules, '/page').type, 'allow', 'Allow wins a tie');
 
 const casey = A.parseRobotsTxt('User-Agent: GPTBOT\nDisallow: /private');
-const evCase = A.evaluateCrawlerAccess('User-Agent: GPTBOT\nDisallow: /private');
-eq(evCase.checks[0].status, 'pass', 'user-agent match is case-insensitive');
+const evCase = A.evaluateCrawlerAccess('User-Agent: OAI-SEARCHBOT\nDisallow: /private');
+eq(evCase.checks[0].status, 'pass', 'user-agent match is case-insensitive (OAI-SEARCHBOT matches OAI-SearchBot group)');
+eq(evCase.checks[0].detailKey, 'dt.bot.explicit', 'case-insensitive match is an explicit group');
 
 /* =========================================================
    3. Crawler evaluation
@@ -221,43 +222,52 @@ const kocom = A.SAMPLES.find((s) => s.id === 'kocom');
 const crawlerSaas = A.evaluateCrawlerAccess(saas.robotsTxt);
 eq(crawlerSaas.points, 30, 'all crawlers explicitly allowed = 30');
 eq(crawlerSaas.status, 'pass', 'crawler category passes');
-eq(crawlerSaas.checks.length, 7, 'six global bots + one Korean group');
-eq(A.GLOBAL_BOTS.map((b) => b.token).join(','), 'GPTBot,OAI-SearchBot,ClaudeBot,PerplexityBot,Google-Extended,Bingbot', 'six global AI crawlers including Bingbot');
+eq(crawlerSaas.checks.length, 5, 'four scored AI search crawlers + one Korean group');
+eq(A.GLOBAL_BOTS.map((b) => b.token).join(','), 'OAI-SearchBot,Claude-SearchBot,PerplexityBot,Bingbot', 'four scored AI search crawlers including Bingbot');
+eq(A.TRAINING_TOKENS.map((b) => b.token).join(','), 'GPTBot,ClaudeBot,Google-Extended', 'training tokens are listed separately and not scored');
+eq(A.KOREAN_BOTS.join(','), 'Yeti,KakaoBot,Daumoa', 'Korean search crawlers include KakaoBot');
 eq(crawlerSaas.checks.reduce((a, c) => a + c.max, 0), 30, 'crawler check maxima sum to 30');
 ok(!!A.I18N.en['chk.bot.Bingbot'] && !!A.I18N.ko['chk.bot.Bingbot'], 'Bingbot check label exists in both languages');
-eq(crawlerSaas.checks[5].bot, 'Bingbot', 'Bingbot is checked as the sixth global crawler');
-eq(crawlerSaas.checks[6].points, 6, 'Korean crawler group max is 6');
+eq(crawlerSaas.checks[3].bot, 'Bingbot', 'Bingbot is checked as the fourth scored crawler');
+eq(crawlerSaas.checks[4].points, 6, 'Korean crawler group max is 6');
 const bingBlocked = A.evaluateCrawlerAccess('User-agent: *\nAllow: /\n\nUser-agent: Bingbot\nDisallow: /');
-eq(bingBlocked.checks[5].status, 'fail', 'blocking Bingbot fails its check');
-eq(bingBlocked.checks[5].points, 0, 'blocked Bingbot scores 0');
+eq(bingBlocked.checks[3].status, 'fail', 'blocking Bingbot fails its check');
+eq(bingBlocked.checks[3].points, 0, 'blocked Bingbot scores 0');
 
-const blocked = A.evaluateCrawlerAccess('User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /');
+const blocked = A.evaluateCrawlerAccess('User-agent: *\nAllow: /\n\nUser-agent: OAI-SearchBot\nDisallow: /');
 eq(blocked.checks[0].status, 'fail', 'blocked bot fails');
 eq(blocked.checks[0].points, 0, 'blocked bot scores 0');
 eq(blocked.checks[0].detailParams.rule, '/', 'blocking rule reported');
-eq(blocked.checks[1].points, 3, 'other bots fall back to the wildcard group (3 points)');
+eq(blocked.checks[1].points, 5, 'other bots fall back to the wildcard group (5 points)');
 eq(blocked.points, 21, 'one blocked bot: 15 wildcard + 0 + 6 Korean = 21');
+const trainingOnly = A.evaluateCrawlerAccess('User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: Google-Extended\nDisallow: /');
+eq(trainingOnly.points, 26, 'wildcard-only baseline is 26 and opting out of training tokens does not lower it');
+eq(trainingOnly.points, A.evaluateCrawlerAccess('User-agent: *\nAllow: /').points, 'training opt-out scores the same as without the training lines');
+eq(trainingOnly.training.find((x) => x.token === 'GPTBot').detailKey, 'dt.bot.training.optedout', 'GPTBot opt-out is informational');
+eq(trainingOnly.training.find((x) => x.token === 'Google-Extended').detailKey, 'dt.bot.training.optedout', 'Google-Extended opt-out is informational');
+ok(trainingOnly.info.some((x) => x.token === 'Googlebot'), 'informational crawler list includes Googlebot');
+ok(trainingOnly.info.some((x) => x.token === 'CCBot' && x.detailKey === 'dt.bot.info.allowed'), 'CCBot is informational only');
 
 const noRobots = A.evaluateCrawlerAccess('');
 eq(noRobots.hasRobots, false, 'empty robots.txt recognised');
 eq(noRobots.checks[0].status, 'warn', 'no robots.txt is a warning, not a pass');
-eq(noRobots.points, 23, 'no robots.txt: 3x6 + 5 = 23');
-eq(noRobots.checks[6].points, 5, 'Korean group default-allow is partial');
+eq(noRobots.points, 23, 'no robots.txt: 4x5 + 3 = 23');
+eq(noRobots.checks[4].points, 3, 'Korean group default-allow is partial');
 
 const krPartial = A.evaluateCrawlerAccess([
   'User-agent: *',
   'Allow: /',
-  'User-agent: kakaotalk-scrap',
+  'User-agent: KakaoBot',
   'Disallow: /',
   'User-agent: Daumoa',
   'Disallow: /'
 ].join('\n'));
-eq(krPartial.checks[6].points, 3, 'Yeti allowed but the other two blocked earns the middle tier');
-eq(krPartial.checks[6].status, 'warn', 'partial Korean access is a warning');
+eq(krPartial.checks[4].points, 3, 'Yeti allowed but the other two blocked earns the middle tier');
+eq(krPartial.checks[4].status, 'warn', 'partial Korean access is a warning');
 const krYeti = A.evaluateCrawlerAccess('User-agent: Yeti\nDisallow: /');
-eq(krYeti.checks[6].status, 'fail', 'blocking Yeti fails the Korean group');
-eq(krYeti.checks[6].points, 0, 'blocking Yeti zeroes the Korean group');
-eq(krYeti.points, 18, 'no wildcard group: 6x3 default + Korean 0');
+eq(krYeti.checks[4].status, 'fail', 'blocking Yeti fails the Korean group');
+eq(krYeti.checks[4].points, 0, 'blocking Yeti zeroes the Korean group');
+eq(krYeti.points, 20, 'no wildcard group: 4x5 default + Korean 0');
 
 for (const s of A.SAMPLES) {
   const c = A.evaluateCrawlerAccess(s.robotsTxt);
@@ -445,7 +455,7 @@ ok(unknownLlmsCat.checks.every((ch) => ch.status === 'unknown' && ch.points === 
 eq(unknownLlmsCat.earned, 0, 'unknown category earns 0 confirmed points');
 eq(unknownLlmsCat.unknownMax, 10, 'unknown category records its 10-point potential');
 const unknownCrawlerCat = unknownHtmlOnly.categories.find((c) => c.id === 'crawler');
-eq(unknownCrawlerCat.checks.length, 7, 'crawler checks still rendered for unknown');
+eq(unknownCrawlerCat.checks.length, 5, 'crawler checks still rendered for unknown');
 ok(unknownCrawlerCat.checks.every((ch) => ch.status === 'unknown' && ch.points === 0), 'every crawler check marked unknown');
 eq(unknownCrawlerCat.unknownMax, 30, 'crawler unknown max 30');
 eq(A.worstStatus([{ status: 'pass' }, { status: 'unknown' }]), 'unknown', 'worstStatus reports unknown over pass');
@@ -470,7 +480,7 @@ ok(unknownEn.indexOf('What to check manually') !== -1, 'English manual-check box
 ok(unknownEn.indexOf('contain Unknown checks') !== -1, 'English coverage line names the Unknown categories');
 ok(unknownEn.indexOf('class="check unknown"') !== -1, 'unknown checks rendered with unknown class');
 ok(unknownEn.indexOf('Unknown') !== -1, 'English unknown state label rendered');
-ok(unknownEn.indexOf('?/4') !== -1 && unknownEn.indexOf('?/6') !== -1, 'unknown check rows show ?/max instead of 0 points');
+ok(unknownEn.indexOf('?/6') !== -1, 'unknown check rows show ?/max instead of 0 points');
 A.setLang('ko');
 const unknownKo = A.renderReport(unknownHtmlOnly);
 ok(unknownKo.indexOf('60 / 100 (가능 범위 60~100점 · 확인 불가 항목 제외 시)') !== -1, 'Korean range text rendered');
@@ -657,7 +667,7 @@ click(sampleBtn);
 eq(udoc.querySelector('#results').hidden, false, 'results shown after a sample audit');
 eq(udoc.querySelector('.gauge-score').textContent.trim(), '100', 'gauge shows 100 for the SaaS sample');
 eq(udoc.querySelectorAll('.cat').length, 4, 'four category cards rendered');
-eq(udoc.querySelectorAll('.check').length, 25, '25 checks rendered');
+eq(udoc.querySelectorAll('.check').length, 23, '23 checks rendered');
 eq(udoc.querySelector('#gen-llms').value.indexOf('# Northwind') >= 0, true, 'llms.txt draft prefilled from the sample');
 ok(udoc.querySelector('#gen-jsonld').value.indexOf('"@context"') !== -1, 'JSON-LD draft prefilled');
 eq(udoc.querySelector('.report-grade h2').textContent, A.I18N.en['grade.a'], 'grade label in English');
@@ -718,7 +728,7 @@ click(udoc.querySelector('#paste-run'));
 eq(udoc.querySelector('.gauge-score').textContent.trim(), '60', 'HTML-only + unknown checkboxes: confirmed 60');
 ok(udoc.querySelector('.report-range') && udoc.querySelector('.report-range').textContent.indexOf('60–100') !== -1, 'range text shows 60–100');
 eq(udoc.querySelector('.gauge-sub').textContent.trim(), '60 / 60 checked pts (range 60–100)', 'gauge sub-label shows the verified ratio');
-eq(udoc.querySelectorAll('.check.unknown').length, 12, '12 checks marked unknown (7 crawler + 5 llms)');
+eq(udoc.querySelectorAll('.check.unknown').length, 10, '10 checks marked unknown (5 crawler + 5 llms)');
 ok(udoc.querySelector('.unknown-box') && udoc.querySelector('.unknown-box').textContent.indexOf('What to check manually') !== -1, 'manual-check box rendered');
 eq(udoc.querySelector('#panel-paste').classList.contains('is-active'), true, 'stays on the paste pane after the unknown audit');
 click(udoc.querySelector('#paste-clear'));
@@ -962,7 +972,7 @@ eq(dCorsFile.querySelector('#results').hidden, false, 'URL report still renders 
 eq(dCorsFile.querySelector('.gauge-score').textContent.trim(), '70', 'blocked robots.txt: confirmed 70 (schema 30 + content 30 + llms 10)');
 ok(dCorsFile.querySelector('.report-range') && dCorsFile.querySelector('.report-range').textContent.indexOf('70–100') !== -1, 'blocked robots.txt shows a possible range 70–100');
 eq(dCorsFile.querySelector('.gauge-sub').textContent.trim(), '70 / 70 checked pts (range 70–100)', 'blocked robots.txt: gauge sub-label shows 70 of 70 checked points');
-eq(dCorsFile.querySelectorAll('.check.unknown').length, 7, 'seven crawler checks marked unknown after the CORS failure');
+eq(dCorsFile.querySelectorAll('.check.unknown').length, 5, 'five crawler checks marked unknown after the CORS failure');
 ok(dCorsFile.querySelector('.cat .cat-pts').textContent.indexOf('Unknown') !== -1, 'crawler category header shows Unknown');
 
 const domBad = urlDom(okFetch);
@@ -1081,7 +1091,7 @@ ok(guideFp.indexOf('맞춤 llms.txt (영·한) — robots.txt AI 크롤러 블�
 ok(guideFp.indexOf('맞춤 llms.txt (영·한)와 robots.txt') === -1, 'guide KO Fix Pack bullet no longer lists robots.txt as one of the custom files');
 
 // 13d. content coverage: AI + Korean crawlers, schema types, priority order
-['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
+['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Bingbot', 'Googlebot', 'Yeti', 'KakaoBot', 'Daumoa', 'GPTBot', 'ClaudeBot', 'Google-Extended'].forEach((bot) => {
   ok(guideText.indexOf(bot) !== -1, 'guide names the ' + bot + ' crawler');
 });
 ok(guideText.indexOf('네이버') !== -1 && guideText.indexOf('카카오') !== -1, 'guide explains the Naver and Kakao context');
@@ -1279,7 +1289,7 @@ if (clLinkEn) {
 ok(guideEnText.indexOf('$29') !== -1, 'guide-en states the $29 Fix Pack price');
 
 // 14e. content coverage: crawlers, schema types, platforms, bilingual signals
-['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => {
+['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Bingbot', 'Googlebot', 'Yeti', 'KakaoBot', 'Daumoa', 'GPTBot', 'ClaudeBot', 'Google-Extended'].forEach((bot) => {
   ok(guideEnText.indexOf(bot) !== -1, 'guide-en names the ' + bot + ' crawler');
 });
 ['LocalBusiness', 'Product', 'Organization', 'FAQPage', 'HowTo'].forEach((t) => {
@@ -1345,8 +1355,9 @@ ok(sitemapXml.indexOf('hreflang="ko" href="https://odongho132.github.io/aeo-chec
 ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-en.html') !== -1, 'llms.txt links guide-en.html');
 ok(llmsTxt.indexOf('within 48 hours of your intake reply') !== -1, 'llms.txt anchors the Fix Pack 48-hour clock to the intake reply');
 const llmsEnGuideLine = llmsTxt.split('\n').find((l) => l.indexOf('guide-en.html') !== -1) || '';
-['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended', 'Bingbot', 'Yeti', 'kakaotalk-scrap', 'Daumoa'].forEach((bot) => ok(llmsEnGuideLine.indexOf(bot) !== -1, 'llms.txt English guide entry lists ' + bot));
-ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-20</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-20 lastmod for the checker page');
+['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Bingbot', 'Googlebot', 'Yeti', 'KakaoBot', 'Daumoa'].forEach((bot) => ok(llmsEnGuideLine.indexOf(bot) !== -1, 'llms.txt English guide entry lists ' + bot));
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-21</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-21 lastmod for the checker page');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html</loc>') !== -1, 'sitemap.xml lists the free checklist HTML');
 ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-en\.html\): .+/m.test(llmsTxt), 'llms.txt guide-en entry is a described link line');
 ok(html.indexOf('href="guide-en.html"') !== -1, 'index.html links to guide-en.html');
 ok(!!udoc.querySelector('footer a[href="guide-en.html"]'), 'the guide-en footer link is rendered in the shipped page');
@@ -1711,6 +1722,34 @@ ok(llmsTxt.indexOf('sample-report-en.html') !== -1 && llmsTxt.indexOf('sample-re
 ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/sample-report-en.html</loc>') !== -1, 'sitemap.xml lists sample-report-en.html');
 ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/sample-report-ko.html</loc>') !== -1, 'sitemap.xml lists sample-report-ko.html');
 ok(sitemapXml.indexOf('hreflang="ko" href="https://odongho132.github.io/aeo-checker/sample-report-ko.html"') !== -1, 'sitemap.xml cross-links the sample reports');
+
+/* =========================================================
+   2026-12-21 crawler split, static fallbacks and info block
+   ========================================================= */
+section('2026-12-21 crawler split & static fallbacks');
+{
+  const inf = A.evaluateCrawlerAccess(A.SAMPLES.find((s) => s.id === 'saas').robotsTxt);
+  eq(inf.training.length, 3, 'three training/consent tokens listed separately');
+  ok(inf.info.length >= 40 && inf.info.some((x) => x.token === 'KakaoBot' ? false : x.token === 'trendictionbot'), 'trendictionbot is in the informational crawler list');
+  ok(inf.info.some((x) => x.token === 'AwarioSmartBot') && inf.info.some((x) => x.token === 'AwarioRssBot'), 'Awario bots are informational only');
+  ok(inf.info.some((x) => x.token === 'SERankingBacklinksBot') && inf.info.some((x) => x.token === 'SISTRIX Crawler') && inf.info.some((x) => x.token === 'SeobilityBot'), 'SEO audit crawlers are informational only');
+  const rep = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsTxt: saas.llmsTxt });
+  const rendered = A.renderReport(rep);
+  ok(rendered.indexOf('id="info-crawlers"') !== -1, 'report renders the informational crawler block');
+  ok(rendered.indexOf('Training tokens and other crawlers') !== -1, 'informational block title rendered');
+  const txt = A.reportToText(rep);
+  ok(txt.indexOf('Training tokens and other crawlers') !== -1, 'text export includes the informational block');
+}
+ok(html.indexOf('id="fp-static"') !== -1 && html.indexOf('odongho.gumroad.com/l/aeo-fix-pack') !== -1, 'static Fix Pack fallback paragraph exists without JS');
+ok(html.indexOf('graph') === -1 || html.indexOf('"codemirror"') === -1, 'coding helper guard');
+ok(html.indexOf('https://odongho132.github.io/ca-apostille-precheck/') !== -1 && html.indexOf('quotes, payment and original-document intake are not open yet') !== -1, 'checker static footer links the apostille precheck with the gate notice');
+ok(html.indexOf('without an llms.txt the highest score is 90/100') !== -1, 'checker static page states the 90/100 ceiling');
+ok(fs.readFileSync(path.join(ROOT, 'guide-en.html'), 'utf8').indexOf('without an llms.txt the highest score is 90/100') !== -1, 'guide-en states the 90/100 ceiling');
+ok(fs.readFileSync(path.join(ROOT, 'guide-ko.html'), 'utf8').indexOf('llms.txt가 없으면 최고 점수는 90/100점') !== -1, 'guide-ko states the 90/100 ceiling');
+const clHtml21 = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'AEO-Free-Checklist-EN-KO.html'), 'utf8');
+ok(clHtml21.indexOf('rel="canonical"') !== -1 && checklistHtml.indexOf('og:image') !== -1 && checklistHtml.indexOf('twitter:card') !== -1, 'checklist head carries canonical, OG and Twitter meta');
+ok(clHtml21.indexOf('Published by AEO Checker') !== -1 && checklistHtml.indexOf('sample-report-en.html') !== -1 && checklistHtml.indexOf('Full refund within 7 days') !== -1, 'checklist footer, sample link and refund sentence exist');
+ok(clHtml21.indexOf('KakaoBot') !== -1 && checklistHtml.indexOf('5xx') !== -1 && checklistHtml.indexOf('Bing Webmaster Tools') !== -1, 'checklist items carry the 2026-12-21 corrections');
 
 /* =========================================================
    Done
