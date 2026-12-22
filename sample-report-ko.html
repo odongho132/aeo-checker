@@ -562,7 +562,7 @@
       <ul class="bullets">
         <li>인테이크 안내서 PDF (영·한): 10분 준비 요령, 48시간 일정, 한계를 쉬운 말로</li>
         <li>llms.txt 템플릿 (영·한)</li>
-        <li>robots.txt AI 크롤러 블록 (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot + 네이버 Yeti·카카오·다음)</li>
+        <li>robots.txt AI 크롤러 블록 (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, 그리고 Googlebot과 한국 크롤러 Yeti·KakaoBot·Daumoa; GPTBot, ClaudeBot, Google-Extended는 별도의 학습·동의 선택으로 채점 제외)</li>
         <li>JSON-LD 템플릿 6종과 hreflang 스니펫</li>
         <li>무료 진단기와 같은 23개 검사: 크롤러 접근, llms.txt, 구조화 데이터, 답변 우선 구조</li>
       </ul>
@@ -608,12 +608,11 @@
         <h2>무료 진단기부터 돌려보고 결정하세요</h2>
         <p>내 URL부터 넣어 보세요 — 0~100점과 첫 세 가지 수정은 브라우저에서 무료, 계정 없이 확인할 수 있습니다. 파일까지 대신 받고 싶으면 Fix Pack은 1회 $29입니다.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="./">무료 진단기 실행</a>
-          <a class="btn btn-ghost" id="sampler-gumroad" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_ko" target="_blank" rel="noopener noreferrer" data-track-location="sample_report_ko">Fix Pack 받기 — $29</a>
-          <a class="btn btn-ghost" href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_ko" target="_blank" rel="noopener noreferrer">Payhip에서도 보기</a>
+          <a class="btn btn-primary" href="./?utm_source=sample_report&amp;utm_medium=cta&amp;utm_campaign=sample_report_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="sample_report_cta_checker">무료 진단기 실행 — 0~100점, 가입 없음</a>
+          <a class="btn btn-ghost" id="sampler-gumroad" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_ko&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="sample_report_cta_gumroad" data-track-location="sample_report_ko">Gumroad에서 $29 Fix Pack 받기</a>
         </div>
-        <p class="cta-checklist">인쇄용 목록이 필요하면 <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_ko" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_ko">무료 15항목 AEO 체크리스트 (영·한) 받기</a> — $0, 노출·인용 보장 없음.</p>
-        <p class="micro">맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불합니다. 그 이후에는 환불 대신 1회 수정 라운드를 제공합니다.</p>
+        <p class="cta-checklist">인쇄용 목록이 필요하면 <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_ko&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html" data-utm-content="sample_report_cta_checklist" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_ko">무료 15항목 AEO 체크리스트 (영·한) 받기</a> — $0, 노출·인용 보장 없음.</p>
+        <p class="micro">Payhip에서도 같은 $29 패키지를 판매합니다: <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_ko&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="sample_report_cta_payhip">Payhip에서 $29 Fix Pack 보기</a> · 맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불합니다. 그 이후에는 환불 대신 1회 수정 라운드를 제공합니다.</p>
         <p class="micro">무료 진단기 돌려보기: https://odongho132.github.io/aeo-checker/ · $29 AEO Fix Pack 구매 — Gumroad: https://odongho.gumroad.com/l/aeo-fix-pack · Payhip: https://payhip.com/b/ketGv</p>
       </div>
     </div>
@@ -667,6 +666,34 @@
     root.setAttribute('data-theme', next);
     try { window.localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
   });
+})();
+</script>
+
+<script>
+(function () {
+  /* 랜딩 URL의 캠페인 UTM을 이 페이지 링크에 그대로 전달합니다(메모리만 사용, 저장 안 함). 유입 UTM이 없으면 페이지 고정값 유지. */
+  var re = /^[A-Za-z0-9_-]{1,64}$/;
+  var u = {};
+  try {
+    var sp = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = sp.get(k);
+      if (v && re.test(v)) u[k] = v;
+    });
+  } catch (e) { /* ignore */ }
+  if (!(u.utm_source || u.utm_medium || u.utm_campaign)) return;
+  var links = document.querySelectorAll('a[data-utm-content]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var base = a.getAttribute('data-utm-base');
+    if (!base) continue;
+    var parts = [];
+    if (u.utm_source) parts.push('utm_source=' + u.utm_source);
+    if (u.utm_medium) parts.push('utm_medium=' + u.utm_medium);
+    if (u.utm_campaign) parts.push('utm_campaign=' + u.utm_campaign);
+    parts.push('utm_content=' + a.getAttribute('data-utm-content'));
+    a.setAttribute('href', base + '?' + parts.join('&'));
+  }
 })();
 </script>
 

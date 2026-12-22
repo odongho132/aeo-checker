@@ -562,7 +562,7 @@
       <ul class="bullets">
         <li>Intake guide (PDF, EN + KO): the 10-minute pass, the 48-hour timeline and the limits in plain words</li>
         <li>llms.txt templates in English and Korean</li>
-        <li>The robots.txt AI-crawler block (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot, plus Naver Yeti, Kakao and Daum)</li>
+        <li>The robots.txt AI-crawler block (OAI-SearchBot, Claude-SearchBot, PerplexityBot and Bingbot, plus Googlebot and the Korean crawlers Yeti, KakaoBot and Daumoa; GPTBot, ClaudeBot and Google-Extended are a separate training/consent choice, not scored)</li>
         <li>Six JSON-LD templates and the hreflang snippet</li>
         <li>The same 23 checks the free checker scores: crawler access, llms.txt, structured data and answer-first content</li>
       </ul>
@@ -608,12 +608,11 @@
         <h2>Run the free checker, then decide</h2>
         <p>Start with your own URL — the 0–100 score and the first three fixes are free, in your browser, with no account. If you would rather have the files built for you, the Fix Pack is $29 one time.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="./">Run the free checker</a>
-          <a class="btn btn-ghost" id="sampler-gumroad" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_en" target="_blank" rel="noopener noreferrer" data-track-location="sample_report_en">Get the Fix Pack — $29</a>
-          <a class="btn btn-ghost" href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_en" target="_blank" rel="noopener noreferrer">Also on Payhip</a>
+          <a class="btn btn-primary" href="./?utm_source=sample_report&amp;utm_medium=cta&amp;utm_campaign=sample_report_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="sample_report_cta_checker">Run the free checker — 0–100 score, no signup</a>
+          <a class="btn btn-ghost" id="sampler-gumroad" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_en&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="sample_report_cta_gumroad" data-track-location="sample_report_en">Get the $29 Fix Pack on Gumroad</a>
         </div>
-        <p class="cta-checklist">Prefer a printable list? <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_en" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_en">Get the free 15-item AEO checklist (EN/KO)</a> — $0, no ranking or citation promises.</p>
-        <p class="micro">Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
+        <p class="cta-checklist">Prefer a printable list? <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_en&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html" data-utm-content="sample_report_cta_checklist" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_en">Get the free 15-item AEO checklist (EN/KO)</a> — $0, no ranking or citation promises.</p>
+        <p class="micro">Prefer Payhip? <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_en&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="sample_report_cta_payhip">Same $29 pack on Payhip</a> · Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
         <p class="micro">Run the free checker: https://odongho132.github.io/aeo-checker/ · Get the $29 AEO Fix Pack on Gumroad: https://odongho.gumroad.com/l/aeo-fix-pack · or on Payhip: https://payhip.com/b/ketGv</p>
       </div>
     </div>
@@ -667,6 +666,35 @@
     root.setAttribute('data-theme', next);
     try { window.localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
   });
+})();
+</script>
+
+<script>
+(function () {
+  /* Forward the landing campaign UTM to the links on this page, in memory only
+     (never stored). Without an incoming campaign the page's fixed tags stay. */
+  var re = /^[A-Za-z0-9_-]{1,64}$/;
+  var u = {};
+  try {
+    var sp = new URLSearchParams(location.search);
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+      var v = sp.get(k);
+      if (v && re.test(v)) u[k] = v;
+    });
+  } catch (e) { /* ignore */ }
+  if (!(u.utm_source || u.utm_medium || u.utm_campaign)) return;
+  var links = document.querySelectorAll('a[data-utm-content]');
+  for (var i = 0; i < links.length; i++) {
+    var a = links[i];
+    var base = a.getAttribute('data-utm-base');
+    if (!base) continue;
+    var parts = [];
+    if (u.utm_source) parts.push('utm_source=' + u.utm_source);
+    if (u.utm_medium) parts.push('utm_medium=' + u.utm_medium);
+    if (u.utm_campaign) parts.push('utm_campaign=' + u.utm_campaign);
+    parts.push('utm_content=' + a.getAttribute('data-utm-content'));
+    a.setAttribute('href', base + '?' + parts.join('&'));
+  }
 })();
 </script>
 

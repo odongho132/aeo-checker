@@ -1649,9 +1649,9 @@ ok(checklistHtml.indexOf('four custom files within 48 hours of your intake reply
 ok(checklistHtml.indexOf('인테이크 회신 후 48시간 안에 맞춤 파일 4종') !== -1, 'checklist KO anchors the Fix Pack clock to the intake reply');
 ok(checklistHtml.indexOf('four custom files within 48 hours,') === -1, 'checklist drops the unanchored 48-hour wording');
 ok(checklistHtml.indexOf('48시간 내 맞춤 파일 4종') === -1, 'checklist drops the unanchored Korean 48-hour wording');
-const clGum = (checklistHtml.match(/href="https:\/\/odongho\.gumroad\.com\/l\/aeo-fix-pack\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet"/g) || []).length;
-const clPay = (checklistHtml.match(/href="https:\/\/payhip\.com\/b\/ketGv\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet"/g) || []).length;
-const clChk = (checklistHtml.match(/href="https:\/\/odongho132\.github\.io\/aeo-checker\/\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet"/g) || []).length;
+const clGum = (checklistHtml.match(/href="https:\/\/odongho\.gumroad\.com\/l\/aeo-fix-pack\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta"/g) || []).length;
+const clPay = (checklistHtml.match(/href="https:\/\/payhip\.com\/b\/ketGv\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta"/g) || []).length;
+const clChk = (checklistHtml.match(/href="https:\/\/odongho132\.github\.io\/aeo-checker\/\?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta"/g) || []).length;
 ok(clGum >= 3, 'checklist links the Gumroad Fix Pack with the lead_magnet UTM', String(clGum));
 ok(clPay >= 3, 'checklist links the Payhip Fix Pack with the lead_magnet UTM', String(clPay));
 ok(clChk >= 3, 'checklist links the free checker with the lead_magnet UTM', String(clChk));
@@ -1750,6 +1750,89 @@ const clHtml21 = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'AEO-Free-Checkl
 ok(clHtml21.indexOf('rel="canonical"') !== -1 && checklistHtml.indexOf('og:image') !== -1 && checklistHtml.indexOf('twitter:card') !== -1, 'checklist head carries canonical, OG and Twitter meta');
 ok(clHtml21.indexOf('Published by AEO Checker') !== -1 && checklistHtml.indexOf('sample-report-en.html') !== -1 && checklistHtml.indexOf('Full refund within 7 days') !== -1, 'checklist footer, sample link and refund sentence exist');
 ok(clHtml21.indexOf('KakaoBot') !== -1 && checklistHtml.indexOf('5xx') !== -1 && checklistHtml.indexOf('Bing Webmaster Tools') !== -1, 'checklist items carry the 2026-12-21 corrections');
+
+
+/* =========================================================
+   2026-12-22 patches: FAQ 23 checks, sample-report ZIP bullet + CTA,
+   UTM forwarding (checker / sample report / checklist), 8 crawler bundles
+   ========================================================= */
+section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bundles');
+{
+  ok(html.indexOf('25 signals') === -1, 'checker FAQ no longer says 25 signals');
+  ok(html.indexOf('runs 23 checks in four categories') !== -1, 'checker FAQ says runs 23 checks in four categories');
+
+  // sample report §7 ZIP bullet follows AEO Fix Pack v1.1
+  ok(srEnRaw.indexOf('GPTBot, OAI-SearchBot, ClaudeBot') === -1 && srKoRaw.indexOf('GPTBot, OAI-SearchBot, ClaudeBot') === -1, 'sample reports drop the pre-v1.1 ZIP crawler bullet');
+  ok(srEnRaw.indexOf('OAI-SearchBot, Claude-SearchBot, PerplexityBot and Bingbot, plus Googlebot and the Korean crawlers Yeti, KakaoBot and Daumoa') !== -1, 'EN sample report §7 lists the v1.1 scored crawlers');
+  ok(srKoRaw.indexOf('OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot') !== -1 && srKoRaw.indexOf('KakaoBot') !== -1 && srKoRaw.indexOf('Daumoa') !== -1, 'KO sample report §7 mirrors the v1.1 scored crawlers');
+  ok(srEnRaw.indexOf('training/consent choice, not scored') !== -1 && srKoRaw.indexOf('학습·동의 선택으로 채점 제외') !== -1, 'sample reports separate training/consent tokens from the scored block');
+
+  // sample report CTA: buttons, Payhip secondary link, refund line, UTM campaign
+  const srEnCta = new JSDOM(srEnRaw, { url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html' }).window.document;
+  const enPrimary = srEnCta.querySelector('.cta-actions a.btn-primary');
+  ok(!!enPrimary && /0–100 score, no signup/.test(enPrimary.textContent), 'EN sample report primary CTA is a button with the score/no-signup wording');
+  ok(!!enPrimary && /utm_source=sample_report&utm_medium=cta&utm_campaign=sample_report_cta/.test(enPrimary.getAttribute('href')), 'EN sample report primary CTA carries the sample_report UTM');
+  const enGum = srEnCta.querySelector('#sampler-gumroad');
+  ok(!!enGum && enGum.textContent.indexOf('Get the $29 Fix Pack on Gumroad') !== -1 && /utm_campaign=sample_report_cta/.test(enGum.getAttribute('href')), 'EN Gumroad CTA is a button with $29 wording and utm_campaign=sample_report_cta');
+  const enPay = [...srEnCta.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('payhip.com/b/ketGv') !== -1);
+  ok(!!enPay && /Same \$29 pack on Payhip/.test(enPay.textContent) && /utm_campaign=sample_report_cta/.test(enPay.getAttribute('href')), 'EN Payhip link stays as the secondary $29 link with the campaign');
+  ok(srEnCta.querySelectorAll('.cta-actions .btn').length === 2, 'EN CTA row keeps two buttons (checker + Gumroad)');
+  ok(/무료 진단기 실행 — 0~100점, 가입 없음/.test(srKoRaw) && srKoRaw.indexOf('Gumroad에서 $29 Fix Pack 받기') !== -1, 'KO sample report buttons are localized to the same copy');
+  ok(srKoRaw.indexOf('Payhip에서도 같은 $29 패키지를 판매합니다') !== -1 && srKoRaw.indexOf('7일 안에 전액 환불') !== -1, 'KO secondary line keeps Payhip and the 7-day refund sentence');
+  ok(srEnRaw.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_en&amp;utm_campaign=sample_report_cta') !== -1, 'sample report checklist link carries utm_campaign=sample_report_cta');
+
+  // UTM forwarding on the checker: incoming campaign passes through, placement in utm_content
+  function utmDom(url) {
+    return new JSDOM(html, { runScripts: 'dangerously', url, pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  }
+  const fdom = utmDom('https://odongho132.github.io/aeo-checker/?utm_source=producthunt&utm_medium=launch&utm_campaign=ph_launch_1222');
+  const fdoc = fdom.window.document;
+  const CAM = 'utm_source=producthunt&utm_medium=launch&utm_campaign=ph_launch_1222';
+  eq(fdoc.querySelector('#gumroad-cta').getAttribute('href'), GUMROAD_URL + '?' + CAM + '&utm_content=checker_cta', 'incoming UTM forwards to the Gumroad CTA (utm_content=checker_cta)');
+  eq(fdoc.querySelector('#payhip-note-link').getAttribute('href'), 'https://payhip.com/b/ketGv?' + CAM + '&utm_content=payhip_note', 'incoming UTM forwards to the Payhip link (utm_content=payhip_note)');
+  eq(fdoc.querySelector('#fp-checklist a[data-utm-content="checklist_direct"]').getAttribute('href'), DIRECT_URL + '?' + CAM + '&utm_content=checklist_direct', 'incoming UTM forwards to the instant checklist link (utm_content=checklist_direct)');
+  eq(fdoc.querySelector('#fp-checklist a[data-utm-content="checklist"]').getAttribute('href'), CHECKLIST_URL + '?' + CAM + '&utm_content=checklist', 'incoming UTM forwards to the Gumroad checklist link (utm_content=checklist)');
+  let stored = '';
+  try { for (let i = 0; i < fdom.window.localStorage.length; i++) { const k = fdom.window.localStorage.key(i); stored += k + '=' + fdom.window.localStorage.getItem(k) + ';'; } } catch (e) { /* ignore */ }
+  ok(stored.indexOf('producthunt') === -1 && stored.indexOf('ph_launch') === -1 && (fdoc.cookie || '').indexOf('producthunt') === -1, 'incoming UTM is kept in memory only (not in localStorage or cookies)');
+  click(fdoc.querySelector('[data-sample="saas"]'));
+  const repLinks = [...fdoc.querySelectorAll('#report .report-guide a')];
+  ok(repLinks.some((a) => /utm_content=report_direct$/.test(a.getAttribute('href') || '')), 'report checklist direct link forwards incoming UTM (utm_content=report_direct)');
+  ok(repLinks.some((a) => /utm_content=report$/.test(a.getAttribute('href') || '')), 'report checklist Gumroad link forwards incoming UTM (utm_content=report)');
+  const html2 = (() => { try { return fdoc.querySelector('#report').innerHTML; } catch (e) { return ''; } })();
+  ok(html2.indexOf('aeo_checker') === -1, 'report links do not fall back to the fixed checker tags when an incoming campaign exists');
+
+  const bdom = utmDom('https://odongho132.github.io/aeo-checker/?utm_source=%3Cscript%3E&utm_medium=bad%20value&utm_campaign=%3Cimg%3E');
+  eq(bdom.window.document.querySelector('#gumroad-cta').getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=cta', 'invalid UTM values are dropped and the fixed CTA tags are kept');
+  const pdom = utmDom('https://odongho132.github.io/aeo-checker/?utm_source=producthunt&utm_campaign=%3Cscript%3E');
+  eq(pdom.window.document.querySelector('#gumroad-cta').getAttribute('href'), GUMROAD_URL + '?utm_source=producthunt&utm_content=checker_cta', 'a valid value forwards while an invalid one is dropped');
+
+  // sample-report and checklist pages follow the same rule (incoming wins, fixed campaign otherwise)
+  const srF = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html?' + CAM, virtualConsole: new VirtualConsole() });
+  eq(srF.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?' + CAM + '&utm_content=sample_report_cta_gumroad', 'sample report forwards incoming UTM to the Gumroad button');
+  ok(/utm_content=sample_report_cta_checker$/.test(srF.window.document.querySelector('.cta-actions a.btn-primary').getAttribute('href') || ''), 'sample report forwards incoming UTM to the checker button');
+  const srFD = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html', virtualConsole: new VirtualConsole() });
+  eq(srFD.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&utm_medium=sample_report_en&utm_campaign=sample_report_cta', 'sample report keeps its fixed campaign when no UTM is present');
+  const clF = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?' + CAM, virtualConsole: new VirtualConsole() });
+  eq(clF.window.document.querySelector('a.primary').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?' + CAM + '&utm_content=checklist_cta_checker', 'checklist forwards incoming UTM to the checker button');
+  const clFd = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html', virtualConsole: new VirtualConsole() });
+  eq(clFd.window.document.querySelector('a.primary').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&utm_medium=lead_magnet&utm_campaign=checklist_cta', 'checklist keeps its fixed checklist_cta campaign without an incoming UTM');
+
+  // 8 crawler bundles are informational only (not scored, not in the default Allow block)
+  const inf22 = A.evaluateCrawlerAccess(A.SAMPLES.find((s) => s.id === 'saas').robotsTxt);
+  const needTokens = ['MegaIndex.ru', 'Twitterbot', 'Slackbot-LinkExpanding', 'Slack-ImgProxy', 'Slackbot', 'Discordbot', 'TelegramBot', 'LinkedInBot', 'Pinterestbot', 'WhatsApp'];
+  ok(needTokens.every((tk) => inf22.info.some((x) => x.token === tk)), 'MegaIndex.ru, Twitterbot, Slack x3, Discordbot, TelegramBot, LinkedInBot, Pinterestbot and WhatsApp are in the informational list');
+  const blockedRobots = A.SAMPLES.find((s) => s.id === 'saas').robotsTxt + '\n\nUser-agent: Twitterbot\nDisallow: /\n\nUser-agent: WhatsApp\nDisallow: /\n';
+  const infBlocked = A.evaluateCrawlerAccess(blockedRobots);
+  eq(infBlocked.points, inf22.points, 'blocking Twitterbot/WhatsApp changes nothing in the 30-point score');
+  ok(infBlocked.info.find((x) => x.token === 'Twitterbot').allowed === false && infBlocked.info.find((x) => x.token === 'WhatsApp').allowed === false, 'blocked preview fetchers show as informational blocked');
+  ok(rendered22(inf22), 'crawler bundle tokens render in the informational block');
+  function rendered22(x) {
+    const rep = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsTxt: saas.llmsTxt });
+    const out = A.renderReport(rep);
+    return needTokens.every((tk) => out.indexOf(tk) !== -1);
+  }
+}
 
 /* =========================================================
    Done

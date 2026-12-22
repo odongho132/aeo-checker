@@ -75,7 +75,7 @@
           "name": "How does the AEO Readiness Checker score my site?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, checks 25 signals in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal, not a requirement for Google AI search. Items you could not verify are marked Unknown and shown as a score range."
+            "text": "It reads the robots.txt, llms.txt, JSON-LD and HTML you provide, runs 23 checks in four categories, and returns a weighted 0-100 score. AI crawler access is worth 30 points, structured data 30, answer-first content 30 and llms.txt 10 — llms.txt is an optional, emerging signal, not a requirement for Google AI search. Items you could not verify are marked Unknown and shown as a score range."
           }
         },
         {
@@ -557,11 +557,11 @@
         <div>
           <p class="price">$29 <small data-i18n="fp.priceNote">one-time · templates and intake guide instantly after checkout</small></p>
           <a class="btn btn-primary" id="gumroad-cta" href="#gumroad-placeholder" data-i18n="fp.cta">Get the Fix Pack — $29</a>
-          <p class="muted-small" id="gumroad-note"><span data-i18n="fp.note">Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.</span> <span data-i18n="fp.notePayhipLead">Prefer Payhip? The same $29 pack is also on</span> <a href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer">Payhip</a><span data-i18n="fp.notePayhipTail">.</span></p>
+          <p class="muted-small" id="gumroad-note"><span data-i18n="fp.note">Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.</span> <span data-i18n="fp.notePayhipLead">Prefer Payhip? The same $29 pack is also on</span> <a id="payhip-note-link" href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="payhip_note">Payhip</a><span data-i18n="fp.notePayhipTail">.</span></p>
           <p class="muted-small fp-refund" id="fp-refund" data-i18n="fp.refund">Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
           <p class="muted-small fp-sample" id="fp-sample"><a href="./sample-report-en.html" data-i18n="fp.sample.link" data-i18n-href="fp.sample.url">See a full sample report — what the $29 Fix Pack delivers →</a></p>
           <p class="muted-small fp-static" id="fp-static" data-i18n="fp.static">Full refund within 7 days of purchase, any time before the custom work starts. See a full sample report: https://odongho132.github.io/aeo-checker/sample-report-en.html · Get the Fix Pack — $29 on Gumroad: https://odongho.gumroad.com/l/aeo-fix-pack or Payhip: https://payhip.com/b/ketGv · Free 15-item AEO checklist (EN/KO, no signup): https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html</p>
-          <p class="muted-small fp-checklist" id="fp-checklist"><span data-i18n="fp.checklist.lead">Not ready for the paid pack?</span> <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=checker_direct" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="checker_direct" data-i18n="fp.checklist.direct">Open the free 15-item AEO checklist now (HTML, no signup)</a> <span data-i18n="fp.checklist.or">or get it free on Gumroad:</span> <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="checker" data-i18n="fp.checklist.link">Get the free 15-item AEO checklist (EN/KO)</a> <span data-i18n="fp.checklist.tail">— $0, no ranking or citation promises.</span></p>
+          <p class="muted-small fp-checklist" id="fp-checklist"><span data-i18n="fp.checklist.lead">Not ready for the paid pack?</span> <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=checker_direct" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html" data-utm-content="checklist_direct" data-track-location="checklist_lead_magnet_direct" data-checklist-location="checker_direct" data-i18n="fp.checklist.direct">Open the free 15-item AEO checklist now (HTML, no signup)</a> <span data-i18n="fp.checklist.or">or get it free on Gumroad:</span> <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-checklist" data-utm-content="checklist" data-track-location="checklist_lead_magnet" data-checklist-location="checker" data-i18n="fp.checklist.link">Get the free 15-item AEO checklist (EN/KO)</a> <span data-i18n="fp.checklist.tail">— $0, no ranking or citation promises.</span></p>
           <span id="gumroad-placeholder" class="hidden" aria-hidden="true"></span>
         </div>
       </div>
@@ -634,6 +634,52 @@
     utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
     requestTimeoutMs: 12000
   };
+
+  /* Incoming campaign UTM (utm_source / utm_medium / utm_campaign) is read
+     once from the landing URL and forwarded to store and checklist links in
+     memory only — never written to localStorage, sessionStorage or cookies.
+     Values must match [A-Za-z0-9_-]{1,64}; anything else is dropped. */
+  const INCOMING_UTM = (function () {
+    const out = {};
+    try {
+      if (typeof location !== 'undefined' && location.search && typeof URLSearchParams !== 'undefined') {
+        const sp = new URLSearchParams(location.search);
+        const re = /^[A-Za-z0-9_-]{1,64}$/;
+        ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (k) {
+          const v = sp.get(k);
+          if (v && re.test(v)) out[k] = v;
+        });
+      }
+    } catch (e) { /* ignore */ }
+    return out;
+  })();
+  const HAS_INCOMING_UTM = !!(INCOMING_UTM.utm_source || INCOMING_UTM.utm_medium || INCOMING_UTM.utm_campaign);
+
+  /* With an incoming campaign the visitor's values are passed through and
+     utm_content marks the placement; without one the page's own fixed tags
+     are kept exactly as before. */
+  function utmQuery(defaultQuery, content) {
+    if (!HAS_INCOMING_UTM) return defaultQuery;
+    const parts = [];
+    if (INCOMING_UTM.utm_source) parts.push('utm_source=' + INCOMING_UTM.utm_source);
+    if (INCOMING_UTM.utm_medium) parts.push('utm_medium=' + INCOMING_UTM.utm_medium);
+    if (INCOMING_UTM.utm_campaign) parts.push('utm_campaign=' + INCOMING_UTM.utm_campaign);
+    if (content) parts.push('utm_content=' + content);
+    return parts.join('&');
+  }
+  function utmHref(base, defaultQuery, content) {
+    const q = utmQuery(defaultQuery, content);
+    if (!q) return base;
+    return base + (base.indexOf('?') === -1 ? '?' : '&') + q;
+  }
+  function applyForwardedUtm() {
+    if (!HAS_INCOMING_UTM) return;
+    $$('a[data-utm-content]').forEach(function (a) {
+      const base = a.getAttribute('data-utm-base');
+      if (!base) return;
+      a.setAttribute('href', utmHref(base, '', a.getAttribute('data-utm-content')));
+    });
+  }
 
   /* =========================================================
      Anonymous analytics events (Umami, cookieless)
@@ -1597,7 +1643,9 @@
     'Diffbot', 'Meta-ExternalAds', 'AhrefsBot', 'AhrefsSiteAudit', 'SemrushBot', 'MJ12bot',
     'dotbot', 'rogerbot', 'DataForSeoBot', 'serpstatbot', 'barkrowler',
     'SERankingBacklinksBot', 'SEBot-WA', 'SeobilityBot', 'SISTRIX Crawler', 'AwarioSmartBot',
-    'AwarioRssBot', 'trendictionbot', 'similarweb', 'BLEXBot', 'CCBot', 'Bytespider', 'AI2Bot', 'DeepseekBot', 'MistralAI-Training',
+    'AwarioRssBot', 'trendictionbot', 'similarweb', 'BLEXBot',
+    'MegaIndex.ru', 'Twitterbot', 'Slackbot-LinkExpanding', 'Slack-ImgProxy', 'Slackbot',
+    'Discordbot', 'TelegramBot', 'LinkedInBot', 'Pinterestbot', 'WhatsApp', 'CCBot', 'Bytespider', 'AI2Bot', 'DeepseekBot', 'MistralAI-Training',
     'kakaotalk-scrap', 'facebookexternalhit', 'Claude-User', 'ChatGPT-User', 'Perplexity-User'
   ];
 
@@ -2702,9 +2750,9 @@
     if (CONFIG.checklistUrl) {
       html += '<p class="report-guide">';
       if (CONFIG.checklistDirectUrl) {
-        html += '<a href="' + escapeHtml(CONFIG.checklistDirectUrl + '?utm_source=aeo_checker&utm_medium=report_direct') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="report_direct">' + escapeHtml(t('rep.checklist.direct')) + '</a><br>';
+        html += '<a href="' + escapeHtml(utmHref(CONFIG.checklistDirectUrl, 'utm_source=aeo_checker&utm_medium=report_direct', 'report_direct')) + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet_direct" data-checklist-location="report_direct">' + escapeHtml(t('rep.checklist.direct')) + '</a><br>';
       }
-      html += '<a href="' + escapeHtml(CONFIG.checklistUrl + '?utm_source=aeo_checker&utm_medium=report') + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="report">' + escapeHtml(t('rep.checklist')) + '</a></p>';
+      html += '<a href="' + escapeHtml(utmHref(CONFIG.checklistUrl, 'utm_source=aeo_checker&utm_medium=report', 'report')) + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="report">' + escapeHtml(t('rep.checklist')) + '</a></p>';
     }
 
     html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p><span class="report-cta-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap">';
@@ -3327,7 +3375,7 @@
     if (!cta) return;
     if (CONFIG.gumroadUrl) {
       const sep = CONFIG.gumroadUrl.indexOf('?') === -1 ? '?' : '&';
-      cta.setAttribute('href', CONFIG.gumroadUrl + sep + CONFIG.utmCampaign);
+      cta.setAttribute('href', CONFIG.gumroadUrl + sep + utmQuery(CONFIG.utmCampaign, 'checker_cta'));
       cta.setAttribute('target', '_blank');
       cta.setAttribute('rel', 'noopener noreferrer');
       cta.removeAttribute('data-pending');
@@ -3373,6 +3421,7 @@
     document.documentElement.setAttribute('data-theme', theme);
 
     applyI18n();
+    applyForwardedUtm();
     updateGumroad();
 
     // anonymous click events — fixed location/target labels only
