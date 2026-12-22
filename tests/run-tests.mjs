@@ -1804,8 +1804,23 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
 
   const bdom = utmDom('https://odongho132.github.io/aeo-checker/?utm_source=%3Cscript%3E&utm_medium=bad%20value&utm_campaign=%3Cimg%3E');
   eq(bdom.window.document.querySelector('#gumroad-cta').getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=cta', 'invalid UTM values are dropped and the fixed CTA tags are kept');
+  eq(bdom.window.document.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-en.html', 'invalid UTM values leave the checker sample report link clean');
   const pdom = utmDom('https://odongho132.github.io/aeo-checker/?utm_source=producthunt&utm_campaign=%3Cscript%3E');
   eq(pdom.window.document.querySelector('#gumroad-cta').getAttribute('href'), GUMROAD_URL + '?utm_source=producthunt&utm_content=checker_cta', 'a valid value forwards while an invalid one is dropped');
+
+  // checker -> sample report links follow the same rule (incoming campaign in memory, EN/KO switch keeps it)
+  eq(fdoc.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-en.html?' + CAM + '&utm_content=sample_report', 'incoming UTM forwards to the Fix Pack sample report link (EN)');
+  const repSampleLink = fdoc.querySelector('#report .report-cta a[href*="sample-report"]');
+  ok(!!repSampleLink && repSampleLink.getAttribute('href') === './sample-report-en.html?' + CAM + '&utm_content=report_sample', 'incoming UTM forwards to the report CTA sample report link');
+  click(fdoc.querySelector('[data-lang-set="ko"]'));
+  eq(fdoc.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-ko.html?' + CAM + '&utm_content=sample_report', 'KO switch keeps the forwarded UTM on the KO sample report link');
+  const repSampleLinkKo = fdoc.querySelector('#report .report-cta a[href*="sample-report-ko"]');
+  ok(!!repSampleLinkKo && repSampleLinkKo.getAttribute('href') === './sample-report-ko.html?' + CAM + '&utm_content=report_sample', 'KO switch keeps the forwarded UTM on the report CTA KO sample link');
+  click(fdoc.querySelector('[data-lang-set="en"]'));
+  eq(fdoc.querySelector('#fix-pack #fp-sample a').getAttribute('href'), './sample-report-en.html?' + CAM + '&utm_content=sample_report', 'EN switch restores the EN sample report link with the forwarded UTM');
+  let sess = '';
+  try { for (let i = 0; i < fdom.window.sessionStorage.length; i++) { const k = fdom.window.sessionStorage.key(i); sess += k + '=' + fdom.window.sessionStorage.getItem(k) + ';'; } } catch (e) { /* ignore */ }
+  ok(sess.indexOf('producthunt') === -1 && sess.indexOf('ph_launch') === -1, 'incoming UTM is not written to sessionStorage');
 
   // sample-report and checklist pages follow the same rule (incoming wins, fixed campaign otherwise)
   const srF = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html?' + CAM, virtualConsole: new VirtualConsole() });

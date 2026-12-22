@@ -559,7 +559,7 @@
           <a class="btn btn-primary" id="gumroad-cta" href="#gumroad-placeholder" data-i18n="fp.cta">Get the Fix Pack — $29</a>
           <p class="muted-small" id="gumroad-note"><span data-i18n="fp.note">Checkout runs on Gumroad — the templates ZIP and intake guide unlock the moment you pay.</span> <span data-i18n="fp.notePayhipLead">Prefer Payhip? The same $29 pack is also on</span> <a id="payhip-note-link" href="https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="payhip_note">Payhip</a><span data-i18n="fp.notePayhipTail">.</span></p>
           <p class="muted-small fp-refund" id="fp-refund" data-i18n="fp.refund">Full refund within 7 days of purchase, any time before the custom work starts. After that, a revision round instead of a refund.</p>
-          <p class="muted-small fp-sample" id="fp-sample"><a href="./sample-report-en.html" data-i18n="fp.sample.link" data-i18n-href="fp.sample.url">See a full sample report — what the $29 Fix Pack delivers →</a></p>
+          <p class="muted-small fp-sample" id="fp-sample"><a href="./sample-report-en.html" data-i18n="fp.sample.link" data-i18n-href="fp.sample.url" data-utm-content="sample_report">See a full sample report — what the $29 Fix Pack delivers →</a></p>
           <p class="muted-small fp-static" id="fp-static" data-i18n="fp.static">Full refund within 7 days of purchase, any time before the custom work starts. See a full sample report: https://odongho132.github.io/aeo-checker/sample-report-en.html · Get the Fix Pack — $29 on Gumroad: https://odongho.gumroad.com/l/aeo-fix-pack or Payhip: https://payhip.com/b/ketGv · Free 15-item AEO checklist (EN/KO, no signup): https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html</p>
           <p class="muted-small fp-checklist" id="fp-checklist"><span data-i18n="fp.checklist.lead">Not ready for the paid pack?</span> <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=checker_direct" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html" data-utm-content="checklist_direct" data-track-location="checklist_lead_magnet_direct" data-checklist-location="checker_direct" data-i18n="fp.checklist.direct">Open the free 15-item AEO checklist now (HTML, no signup)</a> <span data-i18n="fp.checklist.or">or get it free on Gumroad:</span> <a href="https://odongho.gumroad.com/l/aeo-checklist?utm_source=aeo_checker&amp;utm_medium=checker" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-checklist" data-utm-content="checklist" data-track-location="checklist_lead_magnet" data-checklist-location="checker" data-i18n="fp.checklist.link">Get the free 15-item AEO checklist (EN/KO)</a> <span data-i18n="fp.checklist.tail">— $0, no ranking or citation promises.</span></p>
           <span id="gumroad-placeholder" class="hidden" aria-hidden="true"></span>
@@ -2757,7 +2757,7 @@
 
     html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p><span class="report-cta-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap">';
     html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a>';
-    html += '<a class="btn btn-ghost btn-small" href="' + escapeHtml(t('fp.sample.url')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.sample')) + '</a></span></div>';
+    html += '<a class="btn btn-ghost btn-small" href="' + escapeHtml(utmHref(t('fp.sample.url'), '', 'report_sample')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.sample')) + '</a></span></div>';
 
     html += '</div>';
     return html;
@@ -3087,7 +3087,12 @@
     });
     $$('[data-i18n-href]').forEach(function (el) {
       const val = t(el.getAttribute('data-i18n-href'));
-      if (val) el.setAttribute('href', val);
+      if (val) {
+        el.setAttribute('href', val);
+        // sample-report links follow the active language and still forward
+        // the landing campaign UTM (data-utm-base is reset to the new path)
+        if (el.hasAttribute('data-utm-content')) el.setAttribute('data-utm-base', val);
+      }
     });
     $$('[data-lang-set]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-lang-set') === LANG ? 'true' : 'false');
@@ -3109,6 +3114,7 @@
       refreshGenerators();
     }
     updateGumroad();
+    applyForwardedUtm();
   }
 
   function renderSamples() {
