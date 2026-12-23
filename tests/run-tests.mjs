@@ -1633,7 +1633,8 @@ ok(!!A.I18N.ko['fp.notePayhipLead'] && A.I18N.ko['fp.notePayhipLead'].indexOf('P
   const priv = d.querySelector('footer .footer-privacy');
   ok(!!priv && /\(Umami\)/.test(priv.textContent), name + ' footer privacy notice names Umami');
   ok(!!priv && /never your URL, HTML or pasted text|입력한 URL·HTML·텍스트는 수집하지 않습니다/.test(priv.textContent), name + ' footer privacy notice excludes the collected items');
-  ok(src.indexOf('"dateModified": "2026-12-18"') !== -1, name + ' dateModified moves to 2026-12-18');
+  const wantMod = name === 'guide-ko.html' ? '2026-12-23' : '2026-12-18';
+  ok(src.indexOf('"dateModified": "' + wantMod + '"') !== -1, name + ' dateModified is ' + wantMod);
 });
 ok(normText(guideEnDoc.querySelector('.fp').textContent).indexOf('Checkout is handled by Gumroad; the same $29 pack is also available on Payhip. This is not a ranking or citation guarantee — you receive files and a plan.') !== -1, 'guide-en CTA line offers Payhip without adding a guarantee');
 ok(normText(guideDoc.querySelector('.fp').textContent).indexOf('결제는 Gumroad에서 처리되며, 같은 $29 팩을 Payhip에서도 구매할 수 있습니다. 순위나 인용을 보장하는 상품이 아니며, 파일과 계획을 제공하는 상품입니다.') !== -1, 'guide-ko CTA line offers Payhip without adding a guarantee');
@@ -1847,6 +1848,44 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
     const out = A.renderReport(rep);
     return needTokens.every((tk) => out.indexOf(tk) !== -1);
   }
+}
+
+
+/* =========================================================
+   2026-12-23 patch: guide-ko search title/H1, sample-report URL-line links, checklist cross-links
+   ========================================================= */
+section('2026-12-23 guide-ko title/H1, sample-report URL CTA links, checklist cross-links');
+{
+  const gk = fs.readFileSync(path.join(ROOT, 'guide-ko.html'), 'utf8');
+  const gkDoc = new JSDOM(gk, { url: 'https://odongho132.github.io/aeo-checker/guide-ko.html' }).window.document;
+  eq(gkDoc.title, '무료 AEO 진단 가이드 — 한국어 웹사이트 AI 검색·네이버 대비 | AEO Checker', 'guide-ko title leads with the free-audit keyword and names the tool');
+  eq(gkDoc.querySelector('h1').textContent.trim(), '무료 AEO 진단으로 시작하는 한국어 웹사이트 AI 검색 대비', 'guide-ko H1 carries the free-audit keyword');
+  const gkDesc = gkDoc.querySelector('meta[name="description"]').getAttribute('content');
+  ok(gkDesc.indexOf('무료 AEO 진단 23개 항목') !== -1 && gkDesc.indexOf('노출·인용 보장은 없습니다') !== -1, 'guide-ko meta description names the free 23-check audit and keeps the no-guarantee line');
+  const start = gkDoc.querySelector('.hero .start-here');
+  ok(!!start && !!start.querySelector('a[href="./"]') && start.textContent.indexOf('가입 없이 23개 항목을 점검하는 무료 AEO 진단기') !== -1, 'guide-ko opens with the free-checker sentence linked to ./');
+  ok(gk.indexOf('article:modified_time" content="2026-12-23"') !== -1, 'guide-ko article:modified_time is 2026-12-23');
+
+  const sre = new JSDOM(fs.readFileSync(path.join(ROOT, 'sample-report-en.html'), 'utf8'), { url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html' }).window.document;
+  const srk = new JSDOM(fs.readFileSync(path.join(ROOT, 'sample-report-ko.html'), 'utf8'), { url: 'https://odongho132.github.io/aeo-checker/sample-report-ko.html' }).window.document;
+  for (const [doc, medium, label] of [[sre, 'sample_report_en', 'EN'], [srk, 'sample_report_ko', 'KO']]) {
+    const links = Array.from(doc.querySelectorAll('.cta-band p.micro a[data-utm-content^="sample_report_url_"]'));
+    eq(links.length, 3, label + ' sample report URL line has 3 clickable links (checker, Gumroad, Payhip)');
+    ok(links.every((a) => a.getAttribute('href').indexOf('utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta') !== -1), label + ' sample report URL-line links carry the sample report UTM');
+    ok(links.some((a) => a.href === 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta'), label + ' sample report URL line links the Fix Pack Gumroad page');
+    ok(links.some((a) => a.href === 'https://payhip.com/b/ketGv?utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta'), label + ' sample report URL line links Payhip ketGv');
+  }
+
+  const clRaw = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'AEO-Free-Checklist-EN-KO.html'), 'utf8');
+  for (const href of ['https://odongho132.github.io/', 'https://odongho132.github.io/creator-tax-hub/', 'https://odongho132.github.io/rental-true-cost/', 'https://odongho132.github.io/ca-apostille-precheck/', 'https://odongho132.github.io/aeo-checker/guide-ko.html', 'https://odongho132.github.io/aeo-checker/guide-en.html', 'https://odongho132.github.io/aeo-checker/sample-report-en.html']) {
+    ok(clRaw.indexOf('href="' + href + '"') !== -1, 'checklist footer cross-links ' + href);
+  }
+  ok(clRaw.indexOf('Last updated: 2026-12-23') !== -1 && clRaw.indexOf('최종 수정: 2026-12-23') !== -1, 'checklist footer shows 2026-12-23 in both languages');
+  ok(clRaw.indexOf('견적·결제·원본 접수') === -1 || clRaw.indexOf('not open yet') !== -1, 'checklist apostille link keeps the closed-intake notice');
+
+  const coverPy = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'make_checklist_cover.py'), 'utf8');
+  ok(coverPy.indexOf('GPTBot') === -1, 'checklist cover generator no longer shows GPTBot as a scored crawler');
+  ok(coverPy.indexOf('OAI-SearchBot · Bingbot') !== -1 && coverPy.indexOf('AI search + Korean bots') !== -1, 'checklist cover chips name AI search crawlers and Korean bots');
 }
 
 /* =========================================================

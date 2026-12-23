@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서</title>
-<meta name="description" content="한국어·교포 사업자를 위한 AEO 실무 순서: robots.txt에 GPTBot·OAI-SearchBot·Yeti·kakaotalk-scrap 허용, LocalBusiness·FAQPage JSON-LD, 답변 우선 구조와 hreflang, 선택 사항인 llms.txt까지 단계별로 정리했습니다." />
+<title>무료 AEO 진단 가이드 — 한국어 웹사이트 AI 검색·네이버 대비 | AEO Checker</title>
+<meta name="description" content="한국어 웹사이트가 AI 검색과 네이버·카카오에 인용될 준비가 됐는지, 무료 AEO 진단 23개 항목 기준으로 크롤러 허용·구조화 데이터·답변 우선 구조를 순서대로 정리한 실무 가이드. 노출·인용 보장은 없습니다." />
 <link rel="canonical" href="https://odongho132.github.io/aeo-checker/guide-ko.html" />
 <link rel="alternate" hreflang="ko" href="https://odongho132.github.io/aeo-checker/guide-ko.html" />
 <link rel="alternate" hreflang="en" href="https://odongho132.github.io/aeo-checker/guide-en.html" />
@@ -14,7 +14,7 @@
 <script defer src="https://cloud.umami.is/script.js" data-website-id="b131a034-1f89-485a-8b94-d16869fa382c"></script>
 <meta property="og:type" content="article" />
 <meta property="og:site_name" content="AEO Checker" />
-<meta property="og:title" content="AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서" />
+<meta property="og:title" content="무료 AEO 진단 가이드 — 한국어 웹사이트 AI 검색·네이버 대비 | AEO Checker" />
 <meta property="og:description" content="크롤러 허용 → 구조화 데이터 → 답변 우선 구조와 언어 신호 → llms.txt(선택). 한국어·교포 사업자 관점에서 실제로 손대야 할 순서대로 정리했습니다." />
 <meta property="og:url" content="https://odongho132.github.io/aeo-checker/guide-ko.html" />
 <meta property="og:locale" content="ko_KR" />
@@ -23,9 +23,9 @@
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="AEO 한국어 가이드 — AI 검색 대비 실무 순서" />
 <meta property="article:published_time" content="2026-12-15" />
-<meta property="article:modified_time" content="2026-12-17" />
+<meta property="article:modified_time" content="2026-12-23" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서" />
+<meta name="twitter:title" content="무료 AEO 진단 가이드 — 한국어 웹사이트 AI 검색·네이버 대비 | AEO Checker" />
 <meta name="twitter:description" content="robots.txt부터 구조화 데이터, hreflang, llms.txt까지 — 한국어 사이트에 실제로 필요한 것만 순서대로." />
 <meta name="twitter:image" content="https://odongho132.github.io/aeo-checker/og.png" />
 <link rel="icon" href="https://odongho132.github.io/favicon.ico" sizes="any" />
@@ -39,11 +39,11 @@
     {
       "@type": "Article",
       "@id": "https://odongho132.github.io/aeo-checker/guide-ko.html#article",
-      "headline": "AEO 한국어 가이드 — AI 검색·네이버 대비 실무 순서",
+      "headline": "무료 AEO 진단 가이드 — 한국어 웹사이트 AI 검색·네이버 대비 | AEO Checker",
       "description": "한국어·교포 사업자를 위한 AEO 실무 순서: robots.txt 크롤러 허용, JSON-LD 구조화 데이터, 답변 우선 구조와 hreflang 언어 신호, 선택 사항인 llms.txt.",
       "inLanguage": "ko",
       "datePublished": "2026-12-15",
-      "dateModified": "2026-12-18",
+      "dateModified": "2026-12-23",
       "url": "https://odongho132.github.io/aeo-checker/guide-ko.html",
       "mainEntityOfPage": {
         "@type": "WebPage",
@@ -204,6 +204,8 @@
   .hero h1{margin-bottom:16px; max-width:26ch}
   .lede{color:var(--muted); font-size:1.04rem; max-width:70ch}
   .lede strong{color:var(--text)}
+  .start-here{color:var(--text); font-size:1.04rem; max-width:70ch; padding:10px 14px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:8px; background:var(--panel)}
+  .start-here a{font-weight:650}
   .hero-stats{display:flex; flex-wrap:wrap; gap:8px 22px; color:var(--muted-2); font-size:.84rem; margin:18px 0 0}
   .hero-stats li{display:flex; align-items:center; gap:7px}
   .hero-stats li::before{content:""; width:4px; height:4px; border-radius:50%; background:var(--accent-2)}
@@ -334,7 +336,8 @@
   <section class="hero">
     <div class="wrap">
       <p class="badge"><span class="dot" aria-hidden="true"></span>한국어·교포 사업자용 · 2026-12 기준</p>
-      <h1>AI 검색 대비, 무엇부터 손대야 할까</h1>
+      <h1>무료 AEO 진단으로 시작하는 한국어 웹사이트 AI 검색 대비</h1>
+      <p class="start-here"><a href="./">가입 없이 23개 항목을 점검하는 무료 AEO 진단기</a>로 현재 상태를 먼저 확인하고, 아래 순서대로 고치면 됩니다.</p>
       <p class="lede"><strong>결론부터:</strong> ① <code>robots.txt</code>에서 AI 검색 크롤러(<code>OAI-SearchBot</code>·<code>Claude-SearchBot</code>·<code>PerplexityBot</code>·<code>Bingbot</code>·<code>Googlebot</code>, 한국 고객이 있다면 네이버 <code>Yeti</code>·<code>KakaoBot</code>·<code>Daumoa</code>)를 열어 두고, ② 화면에 보이는 내용과 맞는 <code>LocalBusiness</code>·<code>Product</code>·<code>Organization</code>·<code>FAQPage</code>·<code>HowTo</code> JSON-LD를 넣고, ③ 페이지 첫 문단에 답부터 쓰면서 언어 신호(<code>lang</code>·<code>hreflang</code>·<code>inLanguage</code>)와 상호·주소·전화(NAP) 표기를 맞춥니다. <code>llms.txt</code>는 선택 사항입니다 — 구글은 llms.txt가 구글 검색에 필요하지 않다고 밝혔습니다. 핵심 3단계는 약 30분(선택 사항인 llms.txt까지 하면 약 35분), 아래 전체 7항목 체크리스트(사이트맵·OG 등 포함)는 약 55분 걸립니다.</p>
       <ul class="hero-stats">
         <li>4단계 · 우선순위 순</li>
