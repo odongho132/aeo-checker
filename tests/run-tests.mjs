@@ -1356,7 +1356,7 @@ ok(llmsTxt.indexOf('https://odongho132.github.io/aeo-checker/guide-en.html') !==
 ok(llmsTxt.indexOf('within 48 hours of your intake reply') !== -1, 'llms.txt anchors the Fix Pack 48-hour clock to the intake reply');
 const llmsEnGuideLine = llmsTxt.split('\n').find((l) => l.indexOf('guide-en.html') !== -1) || '';
 ['OAI-SearchBot', 'Claude-SearchBot', 'PerplexityBot', 'Bingbot', 'Googlebot', 'Yeti', 'KakaoBot', 'Daumoa'].forEach((bot) => ok(llmsEnGuideLine.indexOf(bot) !== -1, 'llms.txt English guide entry lists ' + bot));
-ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-21</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-21 lastmod for the checker page');
+ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/</loc>\n    <lastmod>2026-12-25</lastmod>') !== -1, 'sitemap.xml carries the 2026-12-25 lastmod for the checker page');
 ok(sitemapXml.indexOf('<loc>https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html</loc>') !== -1, 'sitemap.xml lists the free checklist HTML');
 ok(/^- \[[^\]]+\]\(https:\/\/odongho132\.github\.io\/aeo-checker\/guide-en\.html\): .+/m.test(llmsTxt), 'llms.txt guide-en entry is a described link line');
 ok(html.indexOf('href="guide-en.html"') !== -1, 'index.html links to guide-en.html');
@@ -1636,8 +1636,8 @@ ok(!!A.I18N.ko['fp.notePayhipLead'] && A.I18N.ko['fp.notePayhipLead'].indexOf('P
   const wantMod = name === 'guide-ko.html' ? '2026-12-23' : '2026-12-18';
   ok(src.indexOf('"dateModified": "' + wantMod + '"') !== -1, name + ' dateModified is ' + wantMod);
 });
-ok(normText(guideEnDoc.querySelector('.fp').textContent).indexOf('Checkout is handled by Gumroad; the same $29 pack is also available on Payhip. This is not a ranking or citation guarantee — you receive files and a plan.') !== -1, 'guide-en CTA line offers Payhip without adding a guarantee');
-ok(normText(guideDoc.querySelector('.fp').textContent).indexOf('결제는 Gumroad에서 처리되며, 같은 $29 팩을 Payhip에서도 구매할 수 있습니다. 순위나 인용을 보장하는 상품이 아니며, 파일과 계획을 제공하는 상품입니다.') !== -1, 'guide-ko CTA line offers Payhip without adding a guarantee');
+ok(normText(guideEnDoc.querySelector('.fp').textContent).indexOf('One-time $29 — no subscription, nothing renews. Checkout is handled by Gumroad; the same pack is also available on Payhip. This is not a ranking or citation guarantee — you receive files and a plan.') !== -1, 'guide-en CTA line offers Payhip without adding a guarantee');
+ok(normText(guideDoc.querySelector('.fp').textContent).indexOf('결제는 $29 한 번뿐입니다. 구독이 아니고 자동 갱신도 없습니다. 결제는 Gumroad에서 처리되며, 같은 팩을 Payhip에서도 구매할 수 있습니다. 순위나 인용을 보장하는 상품이 아니며, 파일과 계획을 제공하는 상품입니다.') !== -1, 'guide-ko CTA line offers Payhip without adding a guarantee');
 
 // 17c. aeo-checker/llms.txt Umami notice
 ok(llmsTxt.indexOf('Anonymous, cookieless page views and button clicks are counted with Umami; audit inputs themselves never leave the browser.') !== -1, 'aeo-checker/llms.txt states the Umami analytics scope');
@@ -1689,10 +1689,10 @@ ok(!!srEnDoc.querySelector('link[rel="alternate"][hreflang="ko"][href="https://o
 ok(!!srKoDoc.querySelector('link[rel="alternate"][hreflang="en"][href="https://odongho132.github.io/aeo-checker/sample-report-en.html"]'), 'KO sample report has en alternate');
 ok(!!srEnDoc.querySelector('a[href="sample-report-ko.html"]'), 'EN sample report links its Korean sibling');
 ok(!!srKoDoc.querySelector('a[href="sample-report-en.html"]'), 'KO sample report links its English sibling');
-ok(srEnRaw.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_en') !== -1, 'EN sample report CTA carries the Gumroad sample_report_en UTM');
-ok(srKoRaw.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&amp;utm_medium=sample_report_ko') !== -1, 'KO sample report CTA carries the Gumroad sample_report_ko UTM');
-ok(srEnRaw.indexOf('https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_en') !== -1, 'EN sample report lists Payhip');
-ok(srKoRaw.indexOf('https://payhip.com/b/ketGv?utm_source=aeo_checker&amp;utm_medium=sample_report_ko') !== -1, 'KO sample report lists Payhip');
+ok(srEnRaw.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_en&amp;utm_medium=cta') !== -1, 'EN sample report CTA carries the Gumroad sample_report_en UTM');
+ok(srKoRaw.indexOf('https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_ko&amp;utm_medium=cta') !== -1, 'KO sample report CTA carries the Gumroad sample_report_ko UTM');
+ok(srEnRaw.indexOf('https://payhip.com/b/ketGv?utm_source=sample_report_en&amp;utm_medium=cta') !== -1, 'EN sample report lists Payhip');
+ok(srKoRaw.indexOf('https://payhip.com/b/ketGv?utm_source=sample_report_ko&amp;utm_medium=cta') !== -1, 'KO sample report lists Payhip');
 ok(srEnRaw.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html') !== -1 && srKoRaw.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html') !== -1, 'both sample reports link the instant free checklist');
 ok(srEnRaw.indexOf('29') !== -1 && srKoRaw.indexOf('29') !== -1, 'sample reports carry the 29/100 demo score');
 ok(srEnRaw.indexOf('full refund within 7 days') === -1 || /refund within 7 days/i.test(srEnRaw), 'EN sample report keeps the 7-day refund wording');
@@ -1774,9 +1774,9 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
   ok(!!enPrimary && /0–100 score, no signup/.test(enPrimary.textContent), 'EN sample report primary CTA is a button with the score/no-signup wording');
   ok(!!enPrimary && /utm_source=sample_report&utm_medium=cta&utm_campaign=sample_report_cta/.test(enPrimary.getAttribute('href')), 'EN sample report primary CTA carries the sample_report UTM');
   const enGum = srEnCta.querySelector('#sampler-gumroad');
-  ok(!!enGum && enGum.textContent.indexOf('Get the $29 Fix Pack on Gumroad') !== -1 && /utm_campaign=sample_report_cta/.test(enGum.getAttribute('href')), 'EN Gumroad CTA is a button with $29 wording and utm_campaign=sample_report_cta');
+  ok(!!enGum && enGum.textContent.indexOf('Get the $29 Fix Pack on Gumroad') !== -1 && /utm_source=sample_report_en&utm_medium=cta/.test(enGum.getAttribute('href')), 'EN Gumroad CTA is a button with $29 wording and the sample_report_en UTM');
   const enPay = [...srEnCta.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('payhip.com/b/ketGv') !== -1);
-  ok(!!enPay && /Same \$29 pack on Payhip/.test(enPay.textContent) && /utm_campaign=sample_report_cta/.test(enPay.getAttribute('href')), 'EN Payhip link stays as the secondary $29 link with the campaign');
+  ok(!!enPay && /Same \$29 pack on Payhip/.test(enPay.textContent) && /utm_source=sample_report_en&utm_medium=cta/.test(enPay.getAttribute('href')), 'EN Payhip link stays as the secondary $29 link with the sample_report_en UTM');
   ok(srEnCta.querySelectorAll('.cta-actions .btn').length === 2, 'EN CTA row keeps two buttons (checker + Gumroad)');
   ok(/무료 진단기 실행 — 0~100점, 가입 없음/.test(srKoRaw) && srKoRaw.indexOf('Gumroad에서 $29 Fix Pack 받기') !== -1, 'KO sample report buttons are localized to the same copy');
   ok(srKoRaw.indexOf('Payhip에서도 같은 $29 패키지를 판매합니다') !== -1 && srKoRaw.indexOf('7일 안에 전액 환불') !== -1, 'KO secondary line keeps Payhip and the 7-day refund sentence');
@@ -1828,7 +1828,7 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
   eq(srF.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?' + CAM + '&utm_content=sample_report_cta_gumroad', 'sample report forwards incoming UTM to the Gumroad button');
   ok(/utm_content=sample_report_cta_checker$/.test(srF.window.document.querySelector('.cta-actions a.btn-primary').getAttribute('href') || ''), 'sample report forwards incoming UTM to the checker button');
   const srFD = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html', virtualConsole: new VirtualConsole() });
-  eq(srFD.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&utm_medium=sample_report_en&utm_campaign=sample_report_cta', 'sample report keeps its fixed campaign when no UTM is present');
+  eq(srFD.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_en&utm_medium=cta', 'sample report keeps its fixed campaign when no UTM is present');
   const clF = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?' + CAM, virtualConsole: new VirtualConsole() });
   eq(clF.window.document.querySelector('a.primary').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?' + CAM + '&utm_content=checklist_cta_checker', 'checklist forwards incoming UTM to the checker button');
   const clFd = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html', virtualConsole: new VirtualConsole() });
@@ -1871,16 +1871,16 @@ section('2026-12-23 guide-ko title/H1, sample-report URL CTA links, checklist cr
   for (const [doc, medium, label] of [[sre, 'sample_report_en', 'EN'], [srk, 'sample_report_ko', 'KO']]) {
     const links = Array.from(doc.querySelectorAll('.cta-band p.micro a[data-utm-content^="sample_report_url_"]'));
     eq(links.length, 3, label + ' sample report URL line has 3 clickable links (checker, Gumroad, Payhip)');
-    ok(links.every((a) => a.getAttribute('href').indexOf('utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta') !== -1), label + ' sample report URL-line links carry the sample report UTM');
-    ok(links.some((a) => a.href === 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta'), label + ' sample report URL line links the Fix Pack Gumroad page');
-    ok(links.some((a) => a.href === 'https://payhip.com/b/ketGv?utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta'), label + ' sample report URL line links Payhip ketGv');
+    ok(links.every((a) => (a.getAttribute('href').indexOf('utm_source=aeo_checker&utm_medium=' + medium + '&utm_campaign=sample_report_cta') !== -1 || a.getAttribute('href').indexOf('utm_source=' + medium + '&utm_medium=cta') !== -1)), label + ' sample report URL-line links carry the sample report UTM');
+    ok(links.some((a) => a.href === 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=' + medium + '&utm_medium=cta'), label + ' sample report URL line links the Fix Pack Gumroad page');
+    ok(links.some((a) => a.href === 'https://payhip.com/b/ketGv?utm_source=' + medium + '&utm_medium=cta'), label + ' sample report URL line links Payhip ketGv');
   }
 
   const clRaw = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'AEO-Free-Checklist-EN-KO.html'), 'utf8');
   for (const href of ['https://odongho132.github.io/', 'https://odongho132.github.io/creator-tax-hub/', 'https://odongho132.github.io/rental-true-cost/', 'https://odongho132.github.io/ca-apostille-precheck/', 'https://odongho132.github.io/aeo-checker/guide-ko.html', 'https://odongho132.github.io/aeo-checker/guide-en.html', 'https://odongho132.github.io/aeo-checker/sample-report-en.html']) {
     ok(clRaw.indexOf('href="' + href + '"') !== -1, 'checklist footer cross-links ' + href);
   }
-  ok(clRaw.indexOf('Last updated: 2026-12-23') !== -1 && clRaw.indexOf('최종 수정: 2026-12-23') !== -1, 'checklist footer shows 2026-12-23 in both languages');
+  ok(clRaw.indexOf('Last updated: 2026-12-25') !== -1 && clRaw.indexOf('최종 수정: 2026-12-25') !== -1, 'checklist footer shows 2026-12-25 in both languages');
   ok(clRaw.indexOf('견적·결제·원본 접수') === -1 || clRaw.indexOf('not open yet') !== -1, 'checklist apostille link keeps the closed-intake notice');
 
   const coverPy = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'make_checklist_cover.py'), 'utf8');
