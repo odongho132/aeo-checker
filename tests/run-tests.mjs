@@ -1834,9 +1834,13 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
   const srFD = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html', virtualConsole: new VirtualConsole() });
   eq(srFD.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_en&utm_medium=cta', 'sample report keeps its fixed campaign when no UTM is present');
   const clF = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?' + CAM, virtualConsole: new VirtualConsole() });
-  eq(clF.window.document.querySelector('a.primary').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?' + CAM + '&utm_content=checklist_cta_checker', 'checklist forwards incoming UTM to the checker button');
+  eq(clF.window.document.querySelector('a[data-utm-content="checklist_cta_checker"]').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?' + CAM + '&utm_content=checklist_cta_checker', 'checklist forwards incoming UTM to the checker button');
+  eq(clF.window.document.querySelector('a[data-utm-content="checklist_cta_gumroad"]').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?' + CAM + '&utm_content=checklist_cta_gumroad', 'checklist forwards incoming UTM to the end Gumroad button');
+  eq(clF.window.document.querySelector('a[data-utm-content="checklist_top_gumroad"]').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?' + CAM + '&utm_content=checklist_top_gumroad', 'checklist forwards incoming UTM to the top CTA Gumroad button');
+  eq(clF.window.document.querySelector('a[data-utm-content="checklist_mid_gumroad"]').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?' + CAM + '&utm_content=checklist_mid_gumroad', 'checklist forwards incoming UTM to the mid CTA Gumroad button');
   const clFd = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html', virtualConsole: new VirtualConsole() });
-  eq(clFd.window.document.querySelector('a.primary').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&utm_medium=lead_magnet&utm_campaign=checklist_cta', 'checklist keeps its fixed checklist_cta campaign without an incoming UTM');
+  eq(clFd.window.document.querySelector('a[data-utm-content="checklist_cta_checker"]').getAttribute('href'), 'https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&utm_medium=lead_magnet&utm_campaign=checklist_cta', 'checklist keeps its fixed checklist_cta campaign without an incoming UTM');
+  eq(clFd.window.document.querySelector('#fix-pack-mid a.primary').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checklist&utm_medium=mid_cta', 'checklist mid CTA keeps utm_source=aeo_checklist&utm_medium=mid_cta without an incoming UTM');
 
   // 8 crawler bundles are informational only (not scored, not in the default Allow block)
   const inf22 = A.evaluateCrawlerAccess(A.SAMPLES.find((s) => s.id === 'saas').robotsTxt);
@@ -2251,6 +2255,48 @@ section('2026-12-26 CTA placement, button hierarchy and direct checkout links (r
   eq(srMidF.window.document.querySelector('#sampler-gumroad-mid').getAttribute('href'), GUMROAD_URL + '?' + CAM2 + '&utm_content=sample_report_mid_gumroad', 'EN mid CTA forwards the incoming campaign (utm_content=sample_report_mid_gumroad)');
   ok(/utm_content=sample_report_mid_checker$/.test(srMidF.window.document.querySelector('a[data-utm-content="sample_report_mid_checker"]').getAttribute('href') || ''), 'EN mid CTA free checker link forwards the incoming campaign');
   ok(/utm_content=sample_report_mid_payhip$/.test(srMidF.window.document.querySelector('a[data-utm-content="sample_report_mid_payhip"]').getAttribute('href') || ''), 'EN mid CTA Payhip link forwards the incoming campaign');
+
+  // --- lead-magnet checklist page (row 3029): top + mid $29 CTA, end CTA hierarchy, paid=primary / free=ghost ---
+  const CK_URL = 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html';
+  const ckDoc = new JSDOM(clHtml21, { url: CK_URL }).window.document;
+  eq(ckDoc.querySelectorAll('.cta.cta-quick').length, 2, 'checklist has two quick CTA banners (top + mid)');
+  const ckTop = ckDoc.querySelector('#fix-pack-top');
+  const ckMid = ckDoc.querySelector('#fix-pack-mid');
+  ok(!!ckTop && ckTop.classList.contains('cta-quick'), 'checklist top CTA banner exists');
+  ok(!!ckMid && ckMid.classList.contains('cta-quick'), 'checklist mid CTA banner exists');
+  const ckHeader = ckDoc.querySelector('header.top');
+  const ckHow = ckDoc.querySelector('.how');
+  ok(!!ckHeader && (ckHeader.compareDocumentPosition(ckTop) & 4) !== 0 && (ckTop.compareDocumentPosition(ckHow) & 4) !== 0, 'checklist top CTA sits right after the header and before the how-to box (first screen)');
+  const ckGroups = [...ckDoc.querySelectorAll('section.group')];
+  eq(ckGroups.length, 5, 'checklist keeps its five item groups (A–E)');
+  ok(ckGroups.length === 5 && (ckGroups[2].compareDocumentPosition(ckMid) & 4) !== 0 && (ckMid.compareDocumentPosition(ckGroups[3]) & 4) !== 0, 'checklist mid CTA sits after group C and before group D');
+
+  for (const [ckLabel, ckEl, ckMedium] of [['top', ckTop, 'top_cta'], ['mid', ckMid, 'mid_cta']]) {
+    const primary = ckEl.querySelector('.links a.primary');
+    ok(!!primary && primary.getAttribute('href') === GUMROAD_URL + '?utm_source=aeo_checklist&utm_medium=' + ckMedium, 'checklist ' + ckLabel + ' CTA primary button is the $29 Gumroad direct link with utm_medium=' + ckMedium);
+    ok(!!primary && primary.getAttribute('target') === '_blank' && primary.getAttribute('rel') === 'noopener noreferrer', 'checklist ' + ckLabel + ' CTA Gumroad button opens in a new tab');
+    ok(!!primary && primary.textContent.indexOf('$29') !== -1 && primary.textContent.indexOf('Fix Pack') !== -1, 'checklist ' + ckLabel + ' CTA primary button names the $29 Fix Pack');
+    eq(ckEl.querySelectorAll('.links a.primary').length, 1, 'checklist ' + ckLabel + ' CTA has exactly one filled primary button (the $29 Fix Pack)');
+    const ghost = [...ckEl.querySelectorAll('.links a.ghost')];
+    ok(ghost.length >= 2 && ghost.some((a) => a.getAttribute('href') === 'https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&utm_medium=' + ckMedium), 'checklist ' + ckLabel + ' CTA free checker button is a ghost link with utm_medium=' + ckMedium);
+    ok(ghost.some((a) => a.getAttribute('href') === PAYHIP_URL + '?utm_source=aeo_checklist&utm_medium=' + ckMedium), 'checklist ' + ckLabel + ' CTA keeps the Payhip ghost link with utm_medium=' + ckMedium);
+    const ckText = ckEl.textContent.replace(/\s+/g, ' ');
+    ok(ckText.indexOf('$29') !== -1 && ckText.indexOf('48 hours') !== -1 && /within 7 days/.test(ckText) && ckText.indexOf('48시간') !== -1 && ckText.indexOf('7일 이내') !== -1, 'checklist ' + ckLabel + ' CTA copy keeps $29, 48-hour delivery and the 7-day refund in EN and KO');
+  }
+
+  const ckEnd = ckDoc.querySelector('.cta:not(.cta-quick)');
+  ok(!!ckEnd, 'checklist end CTA section is kept');
+  const ckEndPrimary = ckEnd.querySelector('.links a.primary');
+  ok(!!ckEndPrimary && ckEndPrimary.getAttribute('href') === GUMROAD_URL + '?utm_source=aeo_checklist&utm_medium=lead_magnet&utm_campaign=checklist_cta', 'checklist end CTA primary button is now the $29 Gumroad link (lead_magnet UTM kept)');
+  ok(!!ckEndPrimary && ckEndPrimary.getAttribute('data-utm-content') === 'checklist_cta_gumroad', 'checklist end CTA Gumroad link keeps its incoming-UTM forwarding hook');
+  eq(ckEnd.querySelectorAll('.links a.primary').length, 1, 'checklist end CTA has exactly one filled primary button (the $29 Fix Pack)');
+  const ckEndGhosts = [...ckEnd.querySelectorAll('.links a.ghost')];
+  ok(ckEndGhosts.some((a) => a.getAttribute('href') === 'https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&utm_medium=lead_magnet&utm_campaign=checklist_cta'), 'checklist end CTA free checker button is now the ghost secondary button');
+  ok(ckEndGhosts.some((a) => a.getAttribute('href') === PAYHIP_URL + '?utm_source=aeo_checklist&utm_medium=lead_magnet&utm_campaign=checklist_cta'), 'checklist end CTA Payhip button stays as a ghost secondary link');
+  const ckAllCtas = [...ckDoc.querySelectorAll('.cta')];
+  ok(ckAllCtas.length === 3 && ckAllCtas.every((c) => c.querySelectorAll('.links a.primary').length === 1 && (c.querySelector('.links a.primary').getAttribute('href') || '').indexOf(GUMROAD_URL) === 0), 'on the checklist every CTA block fills only the $29 Gumroad Fix Pack button as primary');
+  const ckIds = [...ckDoc.querySelectorAll('[id]')].map((el) => el.id);
+  eq(ckIds.length, new Set(ckIds).size, 'checklist ids are unique (new CTA banners add no duplicate ids)');
 }
 
 /* =========================================================

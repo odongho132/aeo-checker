@@ -112,6 +112,11 @@
   .cta .links a{display:inline-block; font-size:.86rem; font-weight:700; text-decoration:none; padding:9px 14px; border-radius:8px; border:1px solid var(--ink)}
   .cta .links a.primary{background:var(--ink); color:#fff}
   .cta .links a.ghost{color:var(--ink)}
+  /* quick top/mid $29 CTA (2026-12-26): paid = filled primary, free = ghost outline */
+  .cta.cta-quick{margin:24px 0 0; padding:16px 18px; border:1px solid var(--ink); border-left:5px solid var(--accent); background:var(--panel)}
+  .cta.cta-quick h2{margin:0 0 4px; font-size:1rem}
+  .cta.cta-quick p{font-size:.86rem}
+  .cta.cta-quick .links{margin-top:12px}
   .fine{margin:16px 0 0; font-size:.76rem; color:var(--soft)}
 
   footer.foot{margin:34px 0 0; padding-top:14px; border-top:1px solid var(--line); font-size:.76rem; color:var(--soft); display:flex; gap:14px; flex-wrap:wrap; justify-content:space-between}
@@ -171,6 +176,17 @@
       <li>Free forever · 무료</li>
     </ul>
   </header>
+
+  <section class="cta cta-quick" id="fix-pack-top" aria-label="AEO Fix Pack — $29">
+    <h2>Want the fixes done for you? — $29 AEO Fix Pack</h2>
+    <p>One-time $29, no subscription. Templates unlock at checkout; four custom files arrive by email within 48 hours of your intake reply. Full refund within 7 days of purchase, any time before the custom work starts.</p>
+    <p class="ko" lang="ko">대신 고쳐 드릴까요? — 1회 결제 $29 AEO Fix Pack(구독 없음). 결제 즉시 템플릿이 열리고, 맞춤 파일 4종이 인테이크 회신 후 48시간 안에 이메일로 도착합니다. 맞춤 작업 착수 전이면 구매 후 7일 이내 전액 환불됩니다.</p>
+    <div class="links">
+      <a class="primary" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checklist&amp;utm_medium=top_cta" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" target="_blank" rel="noopener noreferrer" data-utm-content="checklist_top_gumroad">Get the $29 Fix Pack on Gumroad · Fix Pack 받기</a>
+      <a class="ghost" href="https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&amp;utm_medium=top_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" target="_blank" rel="noopener noreferrer" data-utm-content="checklist_top_checker">Run the free checker · 무료 진단기</a>
+      <a class="ghost" href="https://payhip.com/b/ketGv?utm_source=aeo_checklist&amp;utm_medium=top_cta" data-utm-base="https://payhip.com/b/ketGv" target="_blank" rel="noopener noreferrer" data-utm-content="checklist_top_payhip">Payhip — $29</a>
+    </div>
+  </section>
 
   <section class="how">
     <h2>How to use this · 사용법</h2>
@@ -305,6 +321,17 @@
     </ol>
   </section>
 
+  <section class="cta cta-quick" id="fix-pack-mid" aria-label="AEO Fix Pack — $29">
+    <h2>Halfway through — want it done for you? $29 AEO Fix Pack</h2>
+    <p>One-time $29, no subscription. Templates unlock at checkout; four custom files arrive by email within 48 hours of your intake reply. Full refund within 7 days of purchase, any time before the custom work starts.</p>
+    <p class="ko" lang="ko">절반쯤 오셨습니다 — 대신 만들어 드릴까요? 1회 결제 $29 AEO Fix Pack(구독 없음). 결제 즉시 템플릿이 열리고, 맞춤 파일 4종이 인테이크 회신 후 48시간 안에 이메일로 도착합니다. 맞춤 작업 착수 전이면 구매 후 7일 이내 전액 환불됩니다.</p>
+    <div class="links">
+      <a class="primary" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checklist&amp;utm_medium=mid_cta" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" target="_blank" rel="noopener noreferrer" data-utm-content="checklist_mid_gumroad">Get the $29 Fix Pack on Gumroad · Fix Pack 받기</a>
+      <a class="ghost" href="https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&amp;utm_medium=mid_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" target="_blank" rel="noopener noreferrer" data-utm-content="checklist_mid_checker">Run the free checker · 무료 진단기</a>
+      <a class="ghost" href="https://payhip.com/b/ketGv?utm_source=aeo_checklist&amp;utm_medium=mid_cta" data-utm-base="https://payhip.com/b/ketGv" target="_blank" rel="noopener noreferrer" data-utm-content="checklist_mid_payhip">Payhip — $29</a>
+    </div>
+  </section>
+
   <section class="group">
     <div class="group-head"><span class="n">D</span><h2>Language signals — for bilingual sites</h2><span class="ko" lang="ko">언어 신호 — 한영 병기 사이트</span></div>
     <ol class="items" start="11">
@@ -412,8 +439,8 @@
     <p class="ko" lang="ko">무료 진단기는 이 목록과 같은 기준으로 <code>robots.txt</code>·<code>llms.txt</code>·JSON-LD·페이지 구조를 읽고 0~100점과 우선순위 수정 목록을 보여 줍니다.
       브라우저 안에서만 동작하며 계정도 업로드도 필요 없고, 영문·국문 리포트를 모두 제공합니다. <a href="https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="checklist_cta_checker">odongho132.github.io/aeo-checker/</a>에서 바로 실행할 수 있습니다.</p>
     <div class="links">
-      <a class="primary" href="https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="checklist_cta_checker">Run the free checker · 무료 진단기</a>
-      <a class="ghost" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="checklist_cta_gumroad">AEO Fix Pack — $29 · 대행 패키지</a>
+      <a class="primary" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="checklist_cta_gumroad">AEO Fix Pack — $29 · 대행 패키지</a>
+      <a class="ghost" href="https://odongho132.github.io/aeo-checker/?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="checklist_cta_checker">Run the free checker · 무료 진단기</a>
       <a class="ghost" href="https://payhip.com/b/ketGv?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="checklist_cta_payhip">AEO Fix Pack on Payhip — $29</a>
     </div>
     <p class="fine">Rather not do it yourself: the one-time $29 Fix Pack (no subscription, nothing renews) is a human pass over your site — templates instantly after checkout, four custom files within 48 hours of your intake reply, one revision round within 14 days. It is files and a plan, not a ranking or citation guarantee. Get it on <a href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="checklist_cta_gumroad">Gumroad (odongho.gumroad.com/l/aeo-fix-pack)</a> or <a href="https://payhip.com/b/ketGv?utm_source=aeo_checklist&amp;utm_medium=lead_magnet&amp;utm_campaign=checklist_cta" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="checklist_cta_payhip">Payhip (payhip.com/b/ketGv)</a>.
