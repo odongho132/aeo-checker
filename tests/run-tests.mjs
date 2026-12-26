@@ -588,7 +588,7 @@ ok(genKo.indexOf('# \\[테스트\\] 한인 마켓') === 0, 'markdown brackets ar
 ok(genKo.indexOf('> 한국 식품을') !== -1, 'Korean summary preserved');
 
 const noLinks = A.generateLlmsTxt({ name: 'Thin Site', summary: 'No links yet.' });
-ok(noLinks.indexOf('example.com') !== -1, 'empty link list gets a placeholder line');
+ok(noLinks.indexOf('your-site.com') !== -1 && noLinks.indexOf('example.com') === -1, 'empty link list gets an explicit your-site.com placeholder line (no example.com)');
 eq(A.analyzeLlmsTxt(noLinks).checks[1].status, 'pass', 'placeholder output still has a valid H1');
 
 const types = ['Organization', 'WebSite', 'SoftwareApplication', 'Product', 'LocalBusiness', 'FAQPage', 'HowTo'];
@@ -1886,6 +1886,177 @@ section('2026-12-23 guide-ko title/H1, sample-report URL CTA links, checklist cr
   const coverPy = fs.readFileSync(path.join(ROOT, 'lead-magnet', 'make_checklist_cover.py'), 'utf8');
   ok(coverPy.indexOf('GPTBot') === -1, 'checklist cover generator no longer shows GPTBot as a scored crawler');
   ok(coverPy.indexOf('OAI-SearchBot · Bingbot') !== -1 && coverPy.indexOf('AI search + Korean bots') !== -1, 'checklist cover chips name AI search crawlers and Korean bots');
+}
+
+/* =========================================================
+   2026-12-26 Oriber P0 trust fixes, diagnosed timestamp, llms note, placeholder
+   ========================================================= */
+section('2026-12-26 Oriber P0 trust fixes (round 8)');
+{
+  function r8Dom(fetchImpl) {
+    return new JSDOM(html, {
+      runScripts: 'dangerously',
+      url: 'https://odongho132.github.io/aeo-checker/',
+      pretendToBeVisual: true,
+      virtualConsole: new VirtualConsole(),
+      beforeParse(window) { if (fetchImpl) window.fetch = fetchImpl; }
+    });
+  }
+  const r8click = (dom, el) => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+  const r8submit = (dom, doc) => doc.querySelector('#url-form').dispatchEvent(new dom.window.Event('submit', { bubbles: true, cancelable: true }));
+  const r8wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const spaShell = '<!doctype html><html><head><title>App shell</title></head><body><div id="root"></div></body></html>';
+
+  // P0-2 unit: HTML fallback detector
+  eq(A.looksLikeHtmlDocument('<!doctype html><html><head><title>App</title></head></html>'), true, 'looksLikeHtmlDocument: doctype html');
+  eq(A.looksLikeHtmlDocument('\uFEFF  <html lang="en"><body></body></html>'), true, 'looksLikeHtmlDocument: BOM + whitespace + <html>');
+  eq(A.looksLikeHtmlDocument('<!-- app shell --><head><meta charset="utf-8"></head>'), true, 'looksLikeHtmlDocument: <head> shell');
+  eq(A.looksLikeHtmlDocument('# Clinic\n\n> Summary\n\n## Key pages\n'), false, 'looksLikeHtmlDocument: real llms.txt is not HTML');
+  eq(A.looksLikeHtmlDocument('User-agent: *\nAllow: /\n'), false, 'looksLikeHtmlDocument: robots.txt is not HTML');
+
+  // P0-2: SPA fallback — /robots.txt and /llms.txt answer 200 with index.html
+  const spaFetch = (url) => {
+    const u = String(url);
+    if (u.indexOf('/robots.txt') !== -1 || u.indexOf('/llms.txt') !== -1) {
+      return Promise.resolve({ ok: true, status: 200, headers: { get: () => 'text/html' }, text: () => Promise.resolve(spaShell) });
+    }
+    return Promise.resolve({ ok: true, status: 200, headers: { get: () => 'text/html' }, text: () => Promise.resolve(saas.html) });
+  };
+  const spaDom = r8Dom(spaFetch);
+  const spaDoc = spaDom.window.document;
+  spaDoc.querySelector('#url-input').value = 'https://acme-dental.com/';
+  r8submit(spaDom, spaDoc);
+  await r8wait(120);
+  const spaCats = [...spaDoc.querySelectorAll('.cat')];
+  const spaCrawler = spaCats[0];
+  const spaLlms = spaCats.find((c) => c.querySelector('h3').textContent.indexOf('llms.txt') === 0);
+  ok(!!spaLlms && spaLlms.querySelector('.cat-pts').textContent.indexOf('0 / 10') !== -1, 'P0-2: HTML 200 fallback on /llms.txt earns 0 of 10 (not counted as the file)');
+  ok(!!spaLlms && !!spaLlms.querySelector('.check.fail'), 'P0-2: llms exists check fails on an HTML fallback');
+  ok(!!spaCrawler && spaCrawler.querySelector('.cat-pts').textContent.indexOf('30 / 30') === -1, 'P0-2: HTML 200 fallback on /robots.txt is not counted as a real robots.txt');
+  eq(spaDoc.querySelector('.gauge-score').textContent.trim(), '83', 'P0-2: SPA fallback scores 83 (robots default 23 + llms 0 + schema 30 + content 30)');
+  const spaNote = spaDoc.querySelector('#report .cat-note');
+  ok(!!spaNote && spaNote.textContent.indexOf('90/100') !== -1, 'llms card shows the optional/10-point/90 ceiling note when llms.txt is missing');
+
+  // P0-3: llms.txt draft links resolve to the audited URL, never example.com
+  const spaDraft = spaDoc.querySelector('#gen-llms').value;
+  ok(spaDraft.indexOf('example.com') === -1, 'P0-3: URL audit draft contains no example.com');
+  ok(spaDraft.indexOf('https://acme-dental.com/product') !== -1 && spaDraft.indexOf('https://acme-dental.com/pricing') !== -1, 'P0-3: relative links resolve against the audited URL origin/path');
+  ok(spaDoc.querySelector('#gen-jsonld').value.indexOf('https://acme-dental.com/') !== -1, 'P0-3: JSON-LD template url uses the audited origin');
+  ok(!spaDoc.querySelector('#gen-placeholder'), 'P0-3: no placeholder notice when the URL is known');
+
+  // P0-3: paste without URL or canonical → explicit your-site.com placeholder note at the top of the draft
+  const phDom = r8Dom();
+  const phDoc = phDom.window.document;
+  phDoc.querySelector('#html-input').value = '<!doctype html><html lang="en"><head><title>Bare soap page</title><meta name="description" content="Handmade soap bars made in California for local markets and small shops, cured for six weeks before sale."></head><body><h1>Handmade soap</h1><p>' + 'natural soap words '.repeat(30) + '</p><a href="/shop">Shop all soaps</a></body></html>';
+  r8click(phDom, phDoc.querySelector('#paste-run'));
+  const phLlms = phDoc.querySelector('#gen-llms').value;
+  ok(phLlms.indexOf('example.com') === -1, 'P0-3: paste without canonical never emits example.com');
+  ok(phLlms.indexOf('https://your-site.com/shop') !== -1, 'P0-3: relative link resolves to the your-site.com placeholder');
+  ok(phLlms.split('\n')[0].indexOf('<!--') === 0 && /placeholder/i.test(phLlms.split('\n')[0]), 'P0-3: placeholder note is the first line of the draft');
+  ok(!!phDoc.querySelector('#gen-placeholder'), 'P0-3: generator area shows the placeholder notice');
+  ok(phDoc.querySelector('#gen-jsonld').value.indexOf('example.com') === -1, 'P0-3: JSON-LD template has no example.com placeholder domain');
+
+  // P0-3: paste with canonical resolves relative links against the canonical
+  phDoc.querySelector('#html-input').value = '<!doctype html><html lang="en"><head><title>Jung clinic</title><link rel="canonical" href="https://jung-clinic.com/"></head><body><h1>Jung clinic</h1><p>' + 'dental clinic words '.repeat(30) + '</p><a href="services.html">Services</a></body></html>';
+  r8click(phDom, phDoc.querySelector('#paste-run'));
+  const canonLlms = phDoc.querySelector('#gen-llms').value;
+  ok(canonLlms.indexOf('https://jung-clinic.com/services.html') !== -1, 'P0-3: relative link resolves against the pasted canonical');
+  ok(canonLlms.indexOf('your-site.com') === -1 && !phDoc.querySelector('#gen-placeholder'), 'P0-3: no placeholder when the pasted canonical exists');
+
+  // P0-4: sample load replaces inputs, score, cards, llms draft and JSON-LD together
+  const sDom = r8Dom();
+  const sDoc = sDom.window.document;
+  sDoc.querySelector('#url-input').value = 'https://user-domain.com/';
+  sDoc.querySelector('#html-input').value = '<!doctype html><html lang="en"><head><title>User page</title><link rel="canonical" href="https://user-domain.com/"></head><body><h1>User page</h1><p>' + 'user words '.repeat(30) + '</p><a href="/user-pricing">User pricing</a></body></html>';
+  r8click(sDom, sDoc.querySelector('#paste-run'));
+  ok(sDoc.querySelector('#gen-llms').value.indexOf('user-domain.com') !== -1, 'P0-4 setup: user audit draft uses the user domain');
+  r8click(sDom, sDoc.querySelector('[data-sample="clinic"]'));
+  eq(sDoc.querySelector('.gauge-score').textContent.trim(), '29', 'P0-4: clinic sample scores 29');
+  ok(sDoc.querySelector('#gen-llms').value.indexOf('user-domain.com') === -1 && sDoc.querySelector('#gen-llms').value.indexOf('user-pricing') === -1, 'P0-4: sample load discards the previous llms draft');
+  ok(sDoc.querySelector('#gen-jsonld').value.indexOf('user-domain.com') === -1, 'P0-4: sample load discards the previous JSON-LD template');
+  eq(sDoc.querySelector('#url-input').value, '', 'P0-4: sample load clears the URL input');
+  ok(sDoc.querySelector('#report').textContent.indexOf('user-domain') === -1, 'P0-4: no previous input survives in the report');
+  r8click(sDom, sDoc.querySelector('[data-sample="saas"]'));
+  eq(sDoc.querySelector('.gauge-score').textContent.trim(), '100', 'P0-4: second sample replaces the first');
+  ok(sDoc.querySelector('#gen-llms').value.indexOf('Northwind') !== -1 && sDoc.querySelector('#gen-llms').value.indexOf('LA 한인내과') === -1, 'P0-4: llms draft follows the new sample');
+  ok(sDoc.querySelector('#gen-jsonld').value.indexOf('northwind.example.com') !== -1, 'P0-4: JSON-LD template follows the new sample');
+
+  // Diagnosed timestamp line in the report (localized on language switch)
+  const tsEl = sDoc.querySelector('#report .report-diagnosed');
+  ok(!!tsEl && tsEl.textContent.indexOf('Diagnosed:') === 0 && /\d{4}/.test(tsEl.textContent), 'report shows a Diagnosed: date-time line', tsEl && tsEl.textContent);
+  r8click(sDom, sDoc.querySelector('[data-lang-set="ko"]'));
+  const tsKo = sDoc.querySelector('#report .report-diagnosed');
+  ok(!!tsKo && tsKo.textContent.indexOf('진단 일시:') === 0, 'diagnosed line localizes to Korean on language switch', tsKo && tsKo.textContent);
+  r8click(sDom, sDoc.querySelector('[data-lang-set="en"]'));
+  ok(sDoc.querySelector('#report .report-diagnosed').textContent.indexOf('Diagnosed:') === 0, 'diagnosed line switches back to English');
+
+  // llms note: hidden when llms.txt passes, shown when missing
+  const repWithLlms = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsTxt: saas.llmsTxt });
+  eq(repWithLlms.score, 100, 'regression: full saas sample still scores 100');
+  ok(A.renderReport(repWithLlms).indexOf('cat-note') === -1, 'no optional-category note when llms.txt passes');
+  const repNoLlms = A.scoreReport({ html: saas.html, robotsTxt: saas.robotsTxt, llmsTxt: '' });
+  eq(repNoLlms.score, 90, 'regression: perfect site without llms.txt is capped at 90/100');
+  const noLlmsHtml = A.renderReport(repNoLlms);
+  ok(noLlmsHtml.indexOf('class="check-detail cat-note"') !== -1 && noLlmsHtml.indexOf('highest possible score is 90/100') !== -1, 'llms card shows the optional/10-point/90 ceiling note when llms.txt is missing');
+  ok(A.reportToText(repNoLlms).length > 0, 'reportToText still renders a report without llms.txt');
+  ok(noLlmsHtml.indexOf('report-cta-sub') !== -1 && noLlmsHtml.indexOf('One-time $29') !== -1 && noLlmsHtml.indexOf('within 48 hours of your intake reply') !== -1 && noLlmsHtml.indexOf('within 7 days of purchase') !== -1, 'report CTA states one-time $29, 48-hour custom files and 7-day refund');
+  A.setLang('ko');
+  const ctaKo = A.renderReport(repNoLlms);
+  ok(ctaKo.indexOf('1회 결제 $29') !== -1 && ctaKo.indexOf('48시간') !== -1 && ctaKo.indexOf('7일 내 전액 환불') !== -1, 'report CTA value line localizes to Korean');
+  A.setLang('en');
+
+  // P0-1: failed URL audit after a sample leaves no previous score, cards or drafts on screen
+  const fDom = r8Dom((url) => {
+    const u = String(url);
+    if (u.indexOf('does-not-exist.invalid') !== -1) return Promise.reject(new TypeError('Failed to fetch'));
+    if (u.indexOf('http-404.invalid') !== -1) return Promise.resolve({ ok: false, status: 404, headers: { get: () => 'text/html' }, text: () => Promise.resolve('Not found') });
+    return spaFetch(url);
+  });
+  const fDoc = fDom.window.document;
+  r8click(fDom, fDoc.querySelector('[data-sample="clinic"]'));
+  eq(fDoc.querySelector('.gauge-score').textContent.trim(), '29', 'P0-1 setup: clinic sample shows 29 first');
+  fDoc.querySelector('#url-input').value = 'https://does-not-exist.invalid/';
+  r8submit(fDom, fDoc);
+  await r8wait(120);
+  eq(fDoc.querySelector('#results').hidden, true, 'P0-1: failed URL audit hides the previous report wrapper');
+  eq(fDoc.querySelector('#report').innerHTML, '', 'P0-1: previous score and check cards are removed on failure');
+  eq(fDoc.querySelector('#generators').innerHTML, '', 'P0-1: previous llms.txt and JSON-LD drafts are removed on failure');
+  eq(fDoc.querySelector('.gauge-score'), null, 'P0-1: no score stays on screen after the failure');
+  const fbBox = fDoc.querySelector('#url-fallback');
+  eq(fbBox.hidden, false, 'P0-1: failure box is shown');
+  ok(fbBox.textContent.indexOf('https://does-not-exist.invalid/') !== -1, 'P0-1: failure box names the failed URL');
+  ok(fbBox.textContent.indexOf('CORS or network error') !== -1, 'P0-1: failure box states the known cause (CORS/network)');
+  ok(!!fbBox.querySelector('[data-fallback="paste"]'), 'P0-1: failure box keeps the paste switch button');
+  ok(fDoc.querySelector('#progress').classList.contains('error'), 'P0-1: progress line reports the error');
+
+  // HTTP status cause is named when the server answered
+  fDoc.querySelector('#url-input').value = 'https://http-404.invalid/';
+  r8submit(fDom, fDoc);
+  await r8wait(120);
+  ok(fDoc.querySelector('#url-fallback').textContent.indexOf('HTTP 404') !== -1, 'P0-1: HTTP status failure names the status code');
+
+  // success after failure renders a fresh report and clears the failure box
+  fDoc.querySelector('#url-input').value = 'https://acme-dental.com/';
+  r8submit(fDom, fDoc);
+  await r8wait(120);
+  eq(fDoc.querySelector('#results').hidden, false, 'P0-1: a later successful URL audit renders again');
+  eq(fDoc.querySelector('.gauge-score').textContent.trim(), '83', 'P0-1: the new result replaces the failure (SPA fallback 83)');
+  eq(fDoc.querySelector('#url-fallback').hidden, true, 'P0-1: failure box hides after a successful audit');
+
+  // Regression: paste-only with unknown files still shows the score range
+  const regDoc = r8Dom().window.document;
+  ok(!!regDoc.querySelector('#url-input'), 'regression: checker page still boots');
+  const rangeReport = A.scoreReport({ html: saas.html, robotsUnknown: true, llmsUnknown: true });
+  eq(rangeReport.range.high, 100, 'regression: Unknown inputs still show a score range');
+  ok(A.renderReport(rangeReport).indexOf('report-range') !== -1, 'regression: Unknown report still renders the range line');
+
+  // privacy.html: cross footer + event property line
+  const privRaw = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
+  ok(privRaw.indexOf('https://odongho132.github.io/creator-tax-hub/') !== -1 && privRaw.indexOf('https://odongho132.github.io/rental-true-cost/') !== -1 && privRaw.indexOf('https://odongho132.github.io/ca-apostille-precheck/') !== -1, 'privacy.html links the three sibling tools (tax hub, rental, apostille)');
+  ok(privRaw.indexOf('precheck only') !== -1 && privRaw.indexOf('사전검토만') !== -1, 'privacy.html keeps the apostille closed-intake notice in both languages');
+  ok(/score band/i.test(privRaw) && /link target/i.test(privRaw) && /mode/i.test(privRaw), 'privacy.html names the analytics event properties (mode, score band, link target) in EN');
+  ok(privRaw.indexOf('점수 구간') !== -1 && privRaw.indexOf('링크 대상') !== -1, 'privacy.html names the analytics event properties in KO');
+  ok(privRaw.indexOf('https://odongho132.github.io/aeo-checker/', privRaw.indexOf('<footer')) !== -1, 'privacy.html footer keeps the checker back-link');
 }
 
 /* =========================================================

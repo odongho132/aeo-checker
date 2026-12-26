@@ -892,6 +892,8 @@
       'rep.unknown.crawler': 'Open /robots.txt at your site root and confirm OAI-SearchBot, Claude-SearchBot, PerplexityBot, Bingbot, Naver Yeti, KakaoBot and Daumoa are not blocked. Training tokens (GPTBot, ClaudeBot, Google-Extended) are listed separately and are not scored.',
       'rep.unknown.llms': 'Open /llms.txt at your site root and confirm the file exists, starts with an H1 name, has a “>” summary, at least one H2 section and three or more described links.',
       'rep.unknown.hint': 'Once you have checked, paste the file (or clear the “Unknown” box) and run the audit again to get a single score.',
+      'rep.diagnosed': 'Diagnosed: {time}',
+      'rep.llms.optional': 'Optional category (10 of 100 points): without an llms.txt the highest possible score is 90/100. Skipping it is fine for Google AI search — add one later when you want those 10 points.',
       'rep.source.url': 'Audited: {url}',
       'rep.source.paste': 'Audited: pasted HTML',
       'rep.source.sample': 'Demo sample: {name}',
@@ -918,6 +920,7 @@
       'rep.checklist': 'Prefer a printable list? Get the free 15-item AEO checklist (EN/KO) — $0, no ranking or citation promises →',
       'rep.checklist.direct': 'Open the free 15-item AEO checklist now (HTML, EN/KO, no signup, no checkout) →',
       'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a prioritized fix plan.',
+      'rep.cta.sub': 'One-time $29, not a subscription. Templates unlock at checkout, and the four custom files are emailed within 48 hours of your intake reply — full refund within 7 days of purchase, any time before the custom work starts.',
       'rep.sample': 'See a sample Fix Pack report →',
 
       'prog.fetch': 'Fetching {url} …',
@@ -931,6 +934,9 @@
 
       'err.url': 'Enter a valid URL, for example https://your-site.com.',
       'err.blocked.title': 'Your browser could not read that page',
+      'err.blocked.url': 'URL checked: {url}',
+      'err.blocked.reason': 'What went wrong: {detail}',
+      'err.blocked.cors': 'CORS or network error — the browser blocked the response before any HTML came back.',
       'err.blocked.body': 'The request was blocked before any HTML came back. That is normal for sites without CORS headers, and it is not a problem with your site. Nothing was sent through a proxy of ours.',
       'err.blocked.how': 'How to continue in 10 seconds',
       'err.blocked.step1': 'Open your page and press Ctrl+U (Cmd+Option+U on Mac) to see the HTML.',
@@ -1088,7 +1094,10 @@
 
       'gen.placeholder.name': 'Your site',
       'gen.placeholder.desc': 'One sentence: what you offer, for whom, and where.',
-      'gen.placeholder.answer': 'Short factual answer in 40–60 words.'
+      'gen.placeholder.answer': 'Short factual answer in 40–60 words.',
+      'gen.placeholder.note': 'Draft placeholder: no page URL or canonical was found, so your-site.com stands in for your domain. Replace it before publishing.',
+      'rep.gen.placeholder': 'your-site.com is a placeholder — no page URL or canonical was found. Replace it with your real domain before publishing.',
+      'rep.gen.sub.nourl': 'Built from what you pasted. your-site.com is a placeholder — replace it with your real domain before publishing.',
     },
 
     ko: {
@@ -1252,6 +1261,8 @@
       'rep.unknown.crawler': '사이트 루트의 /robots.txt를 열어 GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Bingbot과 네이버 Yeti, kakaotalk-scrap, Daumoa가 차단되어 있지 않은지 확인하세요.',
       'rep.unknown.llms': '사이트 루트의 /llms.txt를 열어 파일이 있는지, H1 이름·“>” 요약·H2 섹션 1개 이상·설명이 붙은 링크 3개 이상이 들어 있는지 확인하세요.',
       'rep.unknown.hint': '확인한 뒤 파일을 붙여넣거나 “확인 불가” 체크를 해제하고 다시 진단하면 점수가 하나로 확정됩니다.',
+      'rep.diagnosed': '진단 일시: {time}',
+      'rep.llms.optional': '선택 항목(100점 중 10점): llms.txt가 없으면 최고 점수는 90/100점입니다. Google AI 검색에는 없어도 괜찮고, 10점을 챙기고 싶을 때 나중에 추가하면 됩니다.',
       'rep.source.url': '검사 대상: {url}',
       'rep.source.paste': '검사 대상: 붙여넣은 HTML',
       'rep.source.sample': '데모 샘플: {name}',
@@ -1278,6 +1289,7 @@
       'rep.checklist': '인쇄용 목록이 필요하면 — 무료 15항목 AEO 체크리스트(영·한) — $0, 노출·인용 보장 없음 →',
       'rep.checklist.direct': '무료 15항목 AEO 체크리스트 바로 열기 (HTML, 영·한, 가입·결제 없음) →',
       'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 우선순위 수정 계획이 포함됩니다.',
+      'rep.cta.sub': '구독 아닌 1회 결제 $29. 결제 즉시 템플릿이 열리고, 인테이크 회신 후 48시간 안에 맞춤 파일 4개를 메일로 보냅니다. 맞춤 작업 착수 전에는 구매 후 7일 내 전액 환불합니다.',
       'rep.sample': '샘플 Fix Pack 리포트 보기 →',
 
       'prog.fetch': '{url} 가져오는 중 …',
@@ -1291,6 +1303,9 @@
 
       'err.url': '주소를 확인하세요. 예: https://your-site.com',
       'err.blocked.title': '브라우저가 이 페이지를 읽지 못했습니다',
+      'err.blocked.url': '검사한 URL: {url}',
+      'err.blocked.reason': '확인된 원인: {detail}',
+      'err.blocked.cors': 'CORS 또는 네트워크 오류 — 브라우저가 HTML을 받기 전에 응답을 막았습니다.',
       'err.blocked.body': 'HTML이 오기 전에 요청이 차단되었습니다. CORS 헤더가 없는 사이트에서 흔한 일이며 사이트 자체의 문제가 아닙니다. 저희 프록시로 URL을 보내지 않았습니다.',
       'err.blocked.how': '10초면 이어서 할 수 있습니다',
       'err.blocked.step1': '페이지에서 Ctrl+U (맥은 Cmd+Option+U)로 HTML 소스를 엽니다.',
@@ -1448,7 +1463,10 @@
 
       'gen.placeholder.name': '사이트 이름',
       'gen.placeholder.desc': '무엇을, 누구에게, 어디서 제공하는지 한 문장.',
-      'gen.placeholder.answer': '40~60단어의 짧고 사실적인 답변.'
+      'gen.placeholder.answer': '40~60단어의 짧고 사실적인 답변.',
+      'gen.placeholder.note': '초안 자리표시자: 페이지 URL이나 canonical을 찾지 못해 your-site.com을 도메인 자리에 넣었습니다. 공개 전에 실제 도메인으로 바꾸세요.',
+      'rep.gen.placeholder': 'your-site.com은 자리표시자입니다 — 페이지 URL이나 canonical을 찾지 못했습니다. 공개 전에 실제 도메인으로 바꾸세요.',
+      'rep.gen.sub.nourl': '붙여넣은 내용으로 만들었습니다. your-site.com은 자리표시자입니다 — 공개 전에 실제 도메인으로 바꾸세요.',
     }
   };
 
@@ -2512,17 +2530,19 @@
     const summary = cleanText(opts.summary || t('gen.placeholder.desc'));
     const details = cleanText(opts.details || '');
     const sections = Array.isArray(opts.sections) && opts.sections.length ? opts.sections : [{ heading: 'Key pages', links: opts.links || [] }];
-    const lines = ['# ' + name, '', '> ' + summary, ''];
+    const lines = [];
+    if (opts.placeholderNote) { lines.push('<!-- ' + cleanText(opts.placeholderNote).replace(/-->/g, '->') + ' -->', ''); }
+    lines.push('# ' + name, '', '> ' + summary, '');
     if (details) { lines.push(details, ''); }
     for (const sec of sections) {
       lines.push('## ' + cleanText(sec.heading || 'Key pages'), '');
       const links = Array.isArray(sec.links) ? sec.links : [];
       if (!links.length) {
-        lines.push('- [' + name + '](https://example.com/): Replace with your main page.');
+        lines.push('- [' + name + '](https://your-site.com/): Replace with your main page.');
       } else {
         for (const l of links) {
           const title = mdSafe(l.title || 'Page');
-          const href = String(l.href || l.url || 'https://example.com/').trim();
+          const href = String(l.href || l.url || 'https://your-site.com/').trim();
           const desc = cleanText(l.desc || '');
           lines.push('- [' + title + '](' + href + ')' + (desc ? ': ' + desc : ''));
         }
@@ -2543,14 +2563,14 @@
     data = data || {};
     const ctx = 'https://schema.org';
     const name = cleanText(data.name || 'Your site');
-    const url = cleanText(data.url || 'https://example.com/');
+    const url = cleanText(data.url || 'https://your-site.com/');
     const desc = cleanText(data.description || t('gen.placeholder.desc'));
     switch (type) {
       case 'Organization':
         return {
           '@context': ctx, '@type': 'Organization',
           name: name, url: url, description: desc,
-          logo: data.logo || 'https://example.com/logo.png',
+          logo: data.logo || 'https://your-site.com/logo.png',
           sameAs: data.sameAs || ['https://www.instagram.com/yourbrand']
         };
       case 'WebSite':
@@ -2566,7 +2586,7 @@
       case 'Product':
         return {
           '@context': ctx, '@type': 'Product', name: name, url: url, description: desc,
-          image: data.image || 'https://example.com/product.jpg',
+          image: data.image || 'https://your-site.com/product.jpg',
           brand: { '@type': 'Brand', name: data.brand || name },
           offers: {
             '@type': 'Offer', price: String(data.price != null ? data.price : '29.00'),
@@ -2636,6 +2656,15 @@
     return Math.max(0, Math.min(100, Math.round(100 * cat.earned / denom)));
   }
 
+  function formatLocalTime(iso) {
+    try {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return String(iso || '');
+      const langTag = LANG === 'ko' ? 'ko-KR' : 'en-US';
+      return d.toLocaleString(langTag, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
+    } catch (e) { return String(iso || ''); }
+  }
+
   function renderReport(report) {
     if (!report) return '';
     const score = report.score;
@@ -2676,6 +2705,9 @@
     else if (meta.source === 'sample' && meta.sampleNameKey) sourceLine = t('rep.source.sample', { name: t(meta.sampleNameKey) });
     else if (meta.source === 'checklist') sourceLine = t('rep.source.checklist');
     html += '<p class="report-meta">' + escapeHtml(sourceLine) + '</p>';
+    if (meta.completedAt) {
+      html += '<p class="report-meta report-diagnosed">' + escapeHtml(t('rep.diagnosed', { time: formatLocalTime(meta.completedAt) })) + '</p>';
+    }
 
     const skippedNames = (report.skipped || []).map(function (k) { return t(k); });
     if (skippedNames.length) {
@@ -2724,6 +2756,9 @@
         html += '</ul>';
       }
       html += '</article>';
+      if (cat.id === 'llms' && cat.status !== 'pass') {
+        html += '<p class="check-detail cat-note">' + escapeHtml(t('rep.llms.optional')) + '</p>';
+      }
     }
     html += '</div>';
 
@@ -2775,7 +2810,7 @@
       html += '<a href="' + escapeHtml(utmHref(CONFIG.checklistUrl, 'utm_source=aeo_checker&utm_medium=report', 'report')) + '" target="_blank" rel="noopener noreferrer" data-track-location="checklist_lead_magnet" data-checklist-location="report">' + escapeHtml(t('rep.checklist')) + '</a></p>';
     }
 
-    html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p><span class="report-cta-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap">';
+    html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p><p class="report-cta-sub">' + escapeHtml(t('rep.cta.sub')) + '</p><span class="report-cta-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap">';
     html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a>';
     html += '<a class="btn btn-ghost btn-small" href="' + escapeHtml(utmHref(t('fp.sample.url'), '', 'report_sample')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.sample')) + '</a></span></div>';
 
@@ -2789,7 +2824,10 @@
     const selected = gen.type || 'Organization';
     let html = '<div class="gen" id="gen-wrap">';
     html += '<h3 style="grid-column:1/-1;margin:0">' + escapeHtml(t('rep.gen.h')) + '</h3>';
-    html += '<p class="micro" style="grid-column:1/-1;margin:-6px 0 0">' + escapeHtml(t('rep.gen.sub')) + '</p>';
+    html += '<p class="micro" style="grid-column:1/-1;margin:-6px 0 0">' + escapeHtml(t(gen.placeholder ? 'rep.gen.sub.nourl' : 'rep.gen.sub')) + '</p>';
+    if (gen.placeholder) {
+      html += '<p class="micro gen-note" id="gen-placeholder" style="grid-column:1/-1;margin:-2px 0 0">' + escapeHtml(t('rep.gen.placeholder')) + '</p>';
+    }
 
     html += '<section class="gen-card"><h3>' + escapeHtml(t('rep.gen.llms.t')) + '</h3><p>' + escapeHtml(t('rep.gen.llms.p')) + '</p>';
     html += '<textarea id="gen-llms" spellcheck="false" aria-label="' + escapeHtml(t('rep.gen.llms.t')) + '">' + escapeHtml(gen.llms || '') + '</textarea>';
@@ -2816,6 +2854,7 @@
     const lines = [];
     lines.push(t('rep.reportTitle', { score: report.score == null ? '—' : report.score }));
     lines.push(t('grade.' + report.grade.key));
+    if (report.meta && report.meta.completedAt) lines.push(t('rep.diagnosed', { time: formatLocalTime(report.meta.completedAt) }));
     if (report.hasUnknown && report.range && report.range.low != null) {
       lines.push(t('rep.range', { lo: report.range.low, hi: report.range.high }));
       if (report.verified != null) {
@@ -3085,9 +3124,23 @@
      ========================================================= */
   const state = {
     report: null,
-    gen: { type: 'Organization', llms: '', jsonld: '' },
+    gen: { type: 'Organization', llms: '', jsonld: '', placeholder: false },
     lastInput: null
   };
+
+  // Everything the previous audit left on screen: report cards, generators, results wrapper.
+  // Used when a new URL audit starts and when the visitor presses Start over.
+  function clearAuditOutput() {
+    state.report = null;
+    state.lastInput = null;
+    state.gen = { type: (state.gen && state.gen.type) || 'Organization', llms: '', jsonld: '', placeholder: false };
+    const reportEl = $('#report');
+    if (reportEl) reportEl.innerHTML = '';
+    const genEl = $('#generators');
+    if (genEl) genEl.innerHTML = '';
+    const resultsEl = $('#results');
+    if (resultsEl) resultsEl.hidden = true;
+  }
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -3186,25 +3239,55 @@
     }
   }
 
+  // Where the generators take their domain from: the audited URL or the pasted
+  // page's canonical. Without either, your-site.com is an explicit placeholder.
+  function generatorSite(input, page) {
+    const meta = (input && input.meta) || {};
+    let pageUrl = '';
+    if (meta.source === 'url' && meta.url) pageUrl = meta.url;
+    else if (page && page.canonical) pageUrl = page.canonical;
+    if (pageUrl) {
+      try {
+        const u = new URL(pageUrl);
+        if (u.protocol === 'http:' || u.protocol === 'https:') {
+          return { base: u.href, origin: u.origin, placeholder: false };
+        }
+      } catch (e) { /* fall through to the placeholder */ }
+    }
+    return { base: 'https://your-site.com/', origin: 'https://your-site.com', placeholder: true };
+  }
+
+  function resolveLinkHref(href, site) {
+    const h = String(href || '').trim();
+    if (!h) return '';
+    if (/^(?:mailto:|tel:|javascript:|data:)/i.test(h)) return '';
+    if (/^https?:\/\//i.test(h)) return h;
+    if (h.indexOf('//') === 0) return 'https:' + h;
+    try { return new URL(h, site.base).href; } catch (e) { return ''; }
+  }
+
   function buildGenerators(input) {
     const page = input && input.html ? analyzeHtml(input.html) : null;
+    const site = generatorSite(input, page);
     let llms = '';
     let jsonld = '';
     if (page && page.ok) {
       const links = page.links.slice(0, 6).map(function (l) {
-        return { title: l.text, href: l.href.indexOf('http') === 0 ? l.href : ('https://example.com' + (l.href.charAt(0) === '/' ? l.href : '/' + l.href)), desc: '' };
-      });
+        return { title: l.text, href: resolveLinkHref(l.href, site), desc: '' };
+      }).filter(function (l) { return l.href; });
+      const name = page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name');
       llms = generateLlmsTxt({
-        name: page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name'),
+        name: name,
         summary: page.description || (page.summaryText ? truncate(page.summaryText, 160) : t('gen.placeholder.desc')),
-        links: links
+        links: links,
+        placeholderNote: site.placeholder ? t('gen.placeholder.note') : ''
       });
       const faqs = page.h2.filter(isQuestion).slice(0, 3).map(function (q) {
         return { q: q, a: t('gen.placeholder.answer') };
       });
       jsonld = JSON.stringify(generateJsonLd(state.gen.type, {
-        name: page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name'),
-        url: page.canonical || 'https://example.com/',
+        name: name,
+        url: site.origin + '/',
         description: page.description || t('gen.placeholder.desc'),
         faqs: faqs,
         inLanguage: page.inLanguage.length ? page.inLanguage : (page.lang || 'en')
@@ -3212,28 +3295,32 @@
     }
     state.gen.llms = llms;
     state.gen.jsonld = jsonld;
+    state.gen.placeholder = site.placeholder;
   }
 
-  function refreshGenerators() {
+  function refreshGenerators(preserveEdits) {
     const box = $('#generators');
     if (!box) return;
     if (!state.report || state.report.checklist) { box.innerHTML = ''; return; }
-    const prevLlms = $('#gen-llms');
-    const prevJson = $('#gen-jsonld');
-    if (prevLlms) state.gen.llms = prevLlms.value;
-    if (prevJson) state.gen.jsonld = prevJson.value;
+    if (preserveEdits !== false) {
+      const prevLlms = $('#gen-llms');
+      const prevJson = $('#gen-jsonld');
+      if (prevLlms) state.gen.llms = prevLlms.value;
+      if (prevJson) state.gen.jsonld = prevJson.value;
+    }
     box.innerHTML = renderGenerators(state.gen);
   }
 
   function runAudit(input) {
     const report = scoreReport(input);
     report.meta = input.meta || {};
+    report.meta.completedAt = new Date().toISOString();
     state.report = report;
     state.lastInput = input;
     buildGenerators(input);
     const reportEl = $('#report');
     if (reportEl) reportEl.innerHTML = renderReport(report);
-    refreshGenerators();
+    refreshGenerators(false);
     showResults();
     setProgress(t('prog.done'), 'ok');
     scrollToResults();
@@ -3267,6 +3354,14 @@
     });
   }
 
+  // An SPA or catch-all server answers /llms.txt and /robots.txt with the app's
+  // index.html and HTTP 200. That is not the file: treat an HTML document as absent.
+  function looksLikeHtmlDocument(text) {
+    if (!text) return false;
+    const head = String(text).replace(/^\uFEFF/, '').replace(/^\s+/, '').slice(0, 512).toLowerCase();
+    return /^(?:<\?xml[^>]*>\s*)?(?:<!--[\s\S]*?-->\s*)*<(?:!doctype\s+html|html[\s>]|head[\s>]|body[\s>])/.test(head);
+  }
+
   function renderBlocked(url, detail) {
     const box = $('#url-fallback');
     if (!box) return;
@@ -3274,7 +3369,9 @@
     box.hidden = false;
     box.innerHTML =
       '<strong>' + escapeHtml(t('err.blocked.title')) + '</strong>' +
-      '<p style="margin:8px 0 6px">' + escapeHtml(t('err.blocked.body')) + (detail ? ' ' + escapeHtml(detail) : '') + '</p>' +
+      '<p style="margin:8px 0 2px"><strong>' + escapeHtml(t('err.blocked.url', { url: url })) + '</strong></p>' +
+      (detail ? '<p style="margin:0 0 6px">' + escapeHtml(t('err.blocked.reason', { detail: detail })) + '</p>' : '') +
+      '<p style="margin:8px 0 6px">' + escapeHtml(t('err.blocked.body')) + '</p>' +
       '<p style="margin:0 0 6px"><strong>' + escapeHtml(t('err.blocked.how')) + '</strong></p>' +
       '<ol style="margin:0 0 10px 18px;padding:0;color:var(--muted);font-size:.83rem">' +
       '<li>' + escapeHtml(t('err.blocked.step1')) + '</li>' +
@@ -3297,6 +3394,8 @@
       setProgress(t('err.url'), 'error');
       return Promise.resolve(null);
     }
+    // A new audit never shows the previous score, cards or drafts as its result.
+    clearAuditOutput();
     hideBlocked();
     const proxy = $('#proxy-input') ? $('#proxy-input').value : '';
     const btn = $('#url-run');
@@ -3319,6 +3418,7 @@
           if (r.status === 404 || r.status === 410) return { text: '', unknown: false };
           if (!r.ok) return { text: null, unknown: true };
           return r.text().then(function (txt) {
+            if (looksLikeHtmlDocument(txt)) return { text: '', unknown: false };
             return { text: txt, unknown: false };
           }, function () {
             return { text: null, unknown: true };
@@ -3337,8 +3437,10 @@
         });
       });
     }).catch(function (err) {
-      setProgress(t('err.network', { msg: err && err.message ? err.message : 'blocked' }), 'error');
-      renderBlocked(norm.url, '');
+      const msg = err && err.message ? String(err.message) : '';
+      const cause = (/HTTP\s*\d+/i.test(msg) || /content type/i.test(msg)) ? msg : t('err.blocked.cors');
+      setProgress(t('err.network', { msg: msg || 'blocked' }), 'error');
+      renderBlocked(norm.url, cause);
       return null;
     }).then(function (result) {
       if (btn) btn.disabled = false;
@@ -3597,6 +3699,7 @@
         $('#html-input').value = s.html;
         $('#robots-input').value = s.robotsTxt;
         $('#llms-input').value = s.llmsTxt;
+        if ($('#url-input')) $('#url-input').value = '';
         ['robots-unknown', 'llms-unknown'].forEach(function (id) {
           const el = document.getElementById(id);
           if (el) el.checked = false;
@@ -3637,10 +3740,7 @@
         if (action === 'copy') copyText(reportToText(state.report), repBtn);
         if (action === 'download') download('aeo-report.txt', reportToText(state.report));
         if (action === 'reset') {
-          state.report = null;
-          $('#results').hidden = true;
-          $('#report').innerHTML = '';
-          $('#generators').innerHTML = '';
+          clearAuditOutput();
           setProgress('');
           switchTab('url');
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3653,10 +3753,11 @@
       if (e.target && e.target.id === 'gen-type' && state.report) {
         state.gen.type = e.target.value;
         const page = state.lastInput && state.lastInput.html ? analyzeHtml(state.lastInput.html) : null;
+        const site = generatorSite(state.lastInput, page);
         const faqs = page && page.ok ? page.h2.filter(isQuestion).slice(0, 3).map(function (q) { return { q: q, a: t('gen.placeholder.answer') }; }) : null;
         const json = generateJsonLd(state.gen.type, {
           name: page && page.title ? truncate(page.title.split('—')[0].split('|')[0].trim(), 60) : t('gen.placeholder.name'),
-          url: page && page.canonical ? page.canonical : 'https://example.com/',
+          url: site.origin + '/',
           description: page && page.description ? page.description : t('gen.placeholder.desc'),
           faqs: faqs,
           inLanguage: page && page.inLanguage.length ? page.inLanguage : (page && page.lang ? page.lang : 'en')
@@ -3675,9 +3776,10 @@
         $$('#checklist-list input[type=checkbox]').forEach(function (i) { answers[i.value] = i.checked; });
         setProgress(t('prog.checklist'));
         const report = scoreChecklist(answers);
+        report.meta = { source: 'checklist', completedAt: new Date().toISOString() };
         state.report = report;
         state.lastInput = null;
-        state.gen = { type: 'Organization', llms: '', jsonld: '' };
+        state.gen = { type: 'Organization', llms: '', jsonld: '', placeholder: false };
         $('#report').innerHTML = renderReport(report);
         $('#generators').innerHTML = '';
         showResults();
@@ -3725,6 +3827,8 @@
     cleanText: cleanText,
     isQuestion: isQuestion,
     classifyGrade: classifyGrade,
+    looksLikeHtmlDocument: looksLikeHtmlDocument,
+    formatLocalTime: formatLocalTime,
     normalizeUrl: normalizeUrl,
     parseRobotsTxt: parseRobotsTxt,
     matchRule: matchRule,
