@@ -326,6 +326,13 @@
   .report-cta{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:22px; padding:16px 18px; border:1px dashed var(--line); border-radius:11px; background:var(--panel-2)}
   .report-cta p{margin:0; font-size:.85rem; color:var(--muted); max-width:64ch}
   .report-cta a{flex:none}
+  /* result-top $29 CTA — sits right under the score header, above the fold */
+  .report-cta-top{display:flex; gap:12px 18px; align-items:center; justify-content:space-between; flex-wrap:wrap; margin-top:18px; padding:14px 18px; border:1px solid var(--line); border-left:3px solid var(--accent); border-radius:12px; background:var(--panel-2)}
+  .report-cta-top-copy{flex:1 1 320px; min-width:220px}
+  .report-cta-top-title{margin:0 0 3px; font-size:.93rem; font-weight:650; color:var(--text)}
+  .report-cta-top-sub{margin:0; font-size:.8rem; line-height:1.5; color:var(--muted)}
+  .report-cta-top-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center; flex:none}
+  .report-cta-top-actions .btn{white-space:nowrap}
 
   /* ---------- content bands ---------- */
   .band{padding:54px 0; border-top:1px solid var(--line-soft)}
@@ -649,6 +656,7 @@
     gumroadUrl: 'https://odongho.gumroad.com/l/aeo-fix-pack', // $29 AEO Fix Pack (live on Gumroad)
     checklistUrl: 'https://odongho.gumroad.com/l/aeo-checklist', // free 15-item EN/KO checklist (live on Gumroad)
     checklistDirectUrl: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html', // instant self-hosted copy (no signup, no checkout)
+    payhipUrl: 'https://payhip.com/b/ketGv', // same $29 AEO Fix Pack (secondary checkout)
     utmCampaign: 'utm_source=aeo_checker&utm_medium=cta',
     requestTimeoutMs: 12000
   };
@@ -921,6 +929,10 @@
       'rep.checklist.direct': 'Open the free 15-item AEO checklist now (HTML, EN/KO, no signup, no checkout) →',
       'rep.cta': 'Want this done for you? The $29 AEO Fix Pack ships a custom llms.txt, a JSON-LD bundle and a prioritized fix plan.',
       'rep.cta.sub': 'One-time $29, not a subscription. Templates unlock at checkout, and the four custom files are emailed within 48 hours of your intake reply — full refund within 7 days of purchase, any time before the custom work starts.',
+      'rep.ctatop.title': 'Fix it for you — $29 AEO Fix Pack',
+      'rep.ctatop.sub': 'One-time $29 · custom files within 48 hours of your intake reply · full refund within 7 days before work starts',
+      'rep.ctatop.btn': 'Get the Fix Pack — $29',
+      'rep.ctatop.payhip': 'Same $29 pack on Payhip',
       'rep.sample': 'See a sample Fix Pack report →',
 
       'prog.fetch': 'Fetching {url} …',
@@ -1290,6 +1302,10 @@
       'rep.checklist.direct': '무료 15항목 AEO 체크리스트 바로 열기 (HTML, 영·한, 가입·결제 없음) →',
       'rep.cta': '대신 만들어 드릴까요? $29 AEO Fix Pack에는 맞춤 llms.txt, JSON-LD 묶음, 우선순위 수정 계획이 포함됩니다.',
       'rep.cta.sub': '구독 아닌 1회 결제 $29. 결제 즉시 템플릿이 열리고, 인테이크 회신 후 48시간 안에 맞춤 파일 4개를 메일로 보냅니다. 맞춤 작업 착수 전에는 구매 후 7일 내 전액 환불합니다.',
+      'rep.ctatop.title': '대신 고쳐 드릴까요? — $29 AEO Fix Pack',
+      'rep.ctatop.sub': '1회 결제 $29 · 인테이크 회신 후 48시간 안에 맞춤 파일 4종 전달 · 착수 전 7일 이내 전액 환불',
+      'rep.ctatop.btn': 'Fix Pack 받기 — $29',
+      'rep.ctatop.payhip': 'Payhip에서도 같은 $29',
       'rep.sample': '샘플 Fix Pack 리포트 보기 →',
 
       'prog.fetch': '{url} 가져오는 중 …',
@@ -2729,6 +2745,17 @@
     html += '<button type="button" class="btn btn-ghost btn-small" data-report-action="reset">' + escapeHtml(t('rep.new')) + '</button>';
     html += '</div></div></div>';
 
+    // Result-top $29 CTA — right under the score header (above the fold).
+    // Separate from the bottom .report-cta and the #fix-pack card: own ids,
+    // own utm_medium (result_top) and tracking label (result_top).
+    html += '<div class="report-cta-top" id="report-cta-top">';
+    html += '<div class="report-cta-top-copy"><p class="report-cta-top-title">' + escapeHtml(t('rep.ctatop.title')) + '</p>';
+    html += '<p class="report-cta-top-sub">' + escapeHtml(t('rep.ctatop.sub')) + '</p></div>';
+    html += '<div class="report-cta-top-actions">';
+    html += '<a class="btn btn-primary" id="result-top-gumroad" href="' + escapeHtml(utmHref(CONFIG.gumroadUrl, 'utm_source=aeo_checker&utm_medium=result_top', 'result_top')) + '" target="_blank" rel="noopener noreferrer" data-track-location="result_top">' + escapeHtml(t('rep.ctatop.btn')) + '</a>';
+    html += '<a class="btn btn-ghost btn-small" id="result-top-payhip" href="' + escapeHtml(utmHref(CONFIG.payhipUrl, 'utm_source=aeo_checker&utm_medium=result_top', 'result_top_payhip')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.ctatop.payhip')) + '</a>';
+    html += '</div></div>';
+
     html += '<div class="cats">';
     for (const cat of report.categories) {
       const pct = cat.skipped ? 0 : pctOf(cat);
@@ -2811,7 +2838,9 @@
     }
 
     html += '<div class="report-cta"><p>' + escapeHtml(t('rep.cta')) + '</p><p class="report-cta-sub">' + escapeHtml(t('rep.cta.sub')) + '</p><span class="report-cta-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap">';
-    html += '<a class="btn btn-ghost btn-small" href="#fix-pack">' + escapeHtml(t('fp.cta')) + '</a>';
+    // 2026-12-26: direct checkout links (no #fix-pack anchor hop). Paid = filled primary, secondary links = ghost.
+    html += '<a class="btn btn-primary btn-small" id="result-bottom-gumroad" href="' + escapeHtml(utmHref(CONFIG.gumroadUrl, 'utm_source=aeo_checker&utm_medium=result_bottom', 'result_bottom')) + '" target="_blank" rel="noopener noreferrer" data-track-location="result_bottom">' + escapeHtml(t('fp.cta')) + '</a>';
+    html += '<a class="btn btn-ghost btn-small" id="result-bottom-payhip" href="' + escapeHtml(utmHref(CONFIG.payhipUrl, 'utm_source=aeo_checker&utm_medium=result_bottom', 'result_bottom_payhip')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.ctatop.payhip')) + '</a>';
     html += '<a class="btn btn-ghost btn-small" href="' + escapeHtml(utmHref(t('fp.sample.url'), '', 'report_sample')) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(t('rep.sample')) + '</a></span></div>';
 
     html += '</div>';
@@ -3568,9 +3597,10 @@
         } else if (href.indexOf('lead-magnet/AEO-Free-Checklist') !== -1) {
           // instant self-hosted checklist: same event, its own placement label
           trackEvent('checklist_click', { location: link.getAttribute('data-checklist-location') || 'other' });
-        } else if (link.closest('.report-cta')) {
-          trackEvent('gumroad_click', { location: 'report' });
         }
+        // (2026-12-26) The report CTA buttons now link out directly: the $29 buttons
+        // carry data-track-location result_top / result_bottom and are counted in the
+        // Gumroad branch above; the sample-report and Payhip links send no click event.
         if (/(^|\/)guide-en\.html/.test(href)) trackEvent('guide_click', { target: 'guide_en' });
         if (/(^|\/)guide-ko\.html/.test(href)) trackEvent('guide_click', { target: 'guide_ko' });
       }

@@ -230,6 +230,14 @@
   .cta > p{color:var(--muted); font-size:.92rem; margin:0 0 18px}
   .cta-actions{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px}
   .cta p.cta-checklist{margin:0 0 16px; font-size:.88rem}
+  /* mid-article CTA, placed right after the scorecard (2026-12-26) */
+  .cta-band.cta-mid{margin-top:36px; padding:28px 0 0; border-top:1px solid var(--line-soft)}
+  .cta-band.cta-mid .cta{border-left:3px solid var(--accent); padding:22px 24px}
+  .cta-band.cta-mid .cta > p.cta-kicker{font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700; margin:0 0 6px}
+  .cta-band.cta-mid .cta h2{font-size:1.2rem; margin:0 0 8px}
+  .cta-band.cta-mid .cta > p{font-size:.9rem; margin:0 0 14px}
+  .cta-band.cta-mid .cta-actions{margin-bottom:12px}
+  .cta-band.cta-mid .cta > p:last-child{margin-bottom:0}
   .fp{border-top:1px dashed var(--line); padding-top:16px; margin-top:4px}
   .fp h3{margin:0 0 6px; font-size:1rem}
   .fp p{color:var(--muted); font-size:.87rem; margin:0 0 12px}
@@ -365,6 +373,21 @@
               <tr><td>답변 우선 구조</td><td><span class="nowrap">6 / 30</span><br><span class="pill fail">실패</span></td><td>H1 하나만 통과. H2 없음, 메타 설명 없음, canonical 없음, 직접 답변 문단 없음, 본문 27단어, hreflang/inLanguage 없음.</td></tr>
           </tbody>
         </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band cta-mid" id="mid-cta" aria-label="AEO Fix Pack 중간 안내">
+    <div class="wrap">
+      <div class="cta">
+        <p class="cta-kicker">AEO Fix Pack · $29 1회 결제</p>
+        <h2>내 사이트 리포트 받기 — $29 1회 결제</h2>
+        <p>구독 아닌 1회 결제 $29. 템플릿과 인테이크 안내서는 결제 즉시 열리고, 맞춤 파일 4종은 인테이크 회신 후 48시간 안에 이메일로 도착합니다. 맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불됩니다.</p>
+        <div class="cta-actions">
+          <a class="btn btn-primary" id="sampler-gumroad-mid" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_ko&amp;utm_medium=mid_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="sample_report_mid_gumroad" data-track-location="sample_report_ko_mid">Gumroad에서 $29 Fix Pack 받기</a>
+          <a class="btn btn-ghost" href="./?utm_source=sample_report_ko&amp;utm_medium=mid_cta&amp;utm_campaign=sample_report_mid_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="sample_report_mid_checker">무료 진단기 실행 — 0~100점, 가입 없음</a>
+        </div>
+        <p class="micro">Payhip에서도 같은 $29 패키지를 판매합니다: <a href="https://payhip.com/b/ketGv?utm_source=sample_report_ko&amp;utm_medium=mid_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="sample_report_mid_payhip">Payhip에서 $29 Fix Pack 보기</a></p>
       </div>
     </div>
   </section>
@@ -608,8 +631,8 @@
         <h2>내 사이트 리포트 받기 — $29 1회 결제</h2>
         <p>결제는 $29 한 번뿐입니다. 구독이 아니고 자동 갱신도 없습니다. 템플릿과 인테이크 안내서는 결제 즉시 열리고, 맞춤 파일 4종은 인테이크 회신 후 48시간 안에 이메일로 도착합니다. 맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불됩니다. 내 URL부터 넣어 보는 무료 진단은 그대로입니다 — 0~100점과 첫 세 가지 수정을 브라우저에서 계정 없이 확인할 수 있습니다.</p>
         <div class="cta-actions">
-          <a class="btn btn-primary" href="./?utm_source=sample_report&amp;utm_medium=cta&amp;utm_campaign=sample_report_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="sample_report_cta_checker">무료 진단기 실행 — 0~100점, 가입 없음</a>
-          <a class="btn btn-ghost" id="sampler-gumroad" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_ko&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="sample_report_cta_gumroad" data-track-location="sample_report_ko">Gumroad에서 $29 Fix Pack 받기</a>
+          <a class="btn btn-primary" id="sampler-gumroad" href="https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_ko&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho.gumroad.com/l/aeo-fix-pack" data-utm-content="sample_report_cta_gumroad" data-track-location="sample_report_ko">Gumroad에서 $29 Fix Pack 받기</a>
+          <a class="btn btn-ghost" href="./?utm_source=sample_report&amp;utm_medium=cta&amp;utm_campaign=sample_report_cta" data-utm-base="https://odongho132.github.io/aeo-checker/" data-utm-content="sample_report_cta_checker">무료 진단기 실행 — 0~100점, 가입 없음</a>
         </div>
         <p class="cta-checklist">인쇄용 목록이 필요하면 <a href="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_ko&amp;utm_campaign=sample_report_cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html" data-utm-content="sample_report_cta_checklist" data-track-location="checklist_lead_magnet_direct" data-checklist-location="sample_report_ko">무료 15항목 AEO 체크리스트 (영·한) 받기</a> — $0, 노출·인용 보장 없음.</p>
         <p class="micro">Payhip에서도 같은 $29 패키지를 판매합니다: <a href="https://payhip.com/b/ketGv?utm_source=sample_report_ko&amp;utm_medium=cta" target="_blank" rel="noopener noreferrer" data-utm-base="https://payhip.com/b/ketGv" data-utm-content="sample_report_cta_payhip">Payhip에서 $29 Fix Pack 보기</a> · 맞춤 작업 착수 전이면 구매 후 7일 안에 전액 환불합니다. 그 이후에는 환불 대신 1회 수정 라운드를 제공합니다.</p>

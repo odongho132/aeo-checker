@@ -759,7 +759,7 @@ if (clLink) {
 const secondGuideP = udoc.querySelectorAll('#report .report-guide');
 eq(secondGuideP.length, 2, 'the report keeps the guide link and adds the checklist link');
 ok(secondGuideP.length === 2 && secondGuideP[0].querySelector('a[href="./guide-ko.html"]') !== null, 'the guide link stays first in the report');
-ok(!udoc.querySelector('#report .report-cta a[data-track-location]'), 'the checklist link is not inside the Fix Pack CTA row');
+ok(!udoc.querySelector('#report .report-cta a[data-checklist-location]') && !udoc.querySelector('#report .report-cta a[data-track-location^="checklist"]'), 'the checklist link is not inside the Fix Pack CTA row');
 ok(/checklist/i.test(A.I18N.en['rep.checklist']), 'EN checklist label names the checklist');
 ok(A.I18N.ko['rep.checklist'].indexOf('체크리스트') !== -1, 'KO checklist label names the checklist');
 ok(A.I18N.ko['rep.checklist'].indexOf('15') !== -1 && A.I18N.en['rep.checklist'].indexOf('15') !== -1, 'both labels name the 15 items');
@@ -1463,7 +1463,10 @@ ok(!!diag && diag.data.mode === 'sample' && diag.data.tier === 'high', 'sample a
 trackClick(adom, adoc.querySelector('#report .report-guide a'));
 ok(atracks().some((t) => t.name === 'guide_click' && t.data.target === 'guide_ko'), 'report guide link sends guide_click {target: guide_ko}');
 trackClick(adom, adoc.querySelector('#report .report-cta a'));
-ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'report'), 'report CTA sends gumroad_click {location: report}');
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'result_bottom'), 'report bottom CTA sends gumroad_click {location: result_bottom}');
+ok(!atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'report'), 'report bottom CTA no longer sends the legacy location=report label');
+trackClick(adom, adoc.querySelector('#report .report-cta-top a#result-top-gumroad'));
+ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'result_top'), 'result top CTA sends gumroad_click {location: result_top}');
 trackClick(adom, adoc.querySelector('#report .report-guide a[data-track-location="checklist_lead_magnet"]'));
 ok(atracks().some((t) => t.name === 'gumroad_click' && t.data.location === 'checklist_lead_magnet'), 'report checklist link sends gumroad_click {location: checklist_lead_magnet}');
 ok(atracks().some((t) => t.name === 'checklist_click' && t.data.location === 'report'), 'report checklist link sends checklist_click {location: report}');
@@ -1513,7 +1516,7 @@ const allTracked = [...atracks(), ...adomUrl.window.__tracks];
 const allPayloadText = allTracked.map((t) => JSON.stringify(t.data)).join(' ');
 ok(!/northwind|secret-business|https?:|\.com|\.example|<|>/i.test(allPayloadText), 'no URL, business name, HTML or pasted text ever reaches umami.track', allPayloadText.slice(0, 200));
 const allowedKeys = { diagnosis_completed: ['mode', 'tier'], gumroad_click: ['location'], guide_click: ['target'], checklist_click: ['location'] };
-const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'tab', 'run', 'checker', 'checker_direct', 'report_direct', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
+const allowedValues = { mode: ['url', 'paste', 'sample', 'checklist', 'other'], tier: ['high', 'mid', 'low', 'none'], location: ['fix_pack', 'report', 'result_top', 'result_bottom', 'tab', 'run', 'checker', 'checker_direct', 'report_direct', 'other', 'guide_en', 'guide_ko', 'checklist_lead_magnet'], target: ['guide_en', 'guide_ko'] };
 const badShape = allTracked.filter((t) => {
   const want = allowedKeys[t.name];
   if (!want) return true;
@@ -1770,14 +1773,15 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
 
   // sample report CTA: buttons, Payhip secondary link, refund line, UTM campaign
   const srEnCta = new JSDOM(srEnRaw, { url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html' }).window.document;
-  const enPrimary = srEnCta.querySelector('.cta-actions a.btn-primary');
-  ok(!!enPrimary && /0–100 score, no signup/.test(enPrimary.textContent), 'EN sample report primary CTA is a button with the score/no-signup wording');
-  ok(!!enPrimary && /utm_source=sample_report&utm_medium=cta&utm_campaign=sample_report_cta/.test(enPrimary.getAttribute('href')), 'EN sample report primary CTA carries the sample_report UTM');
+  const enEndBand = srEnCta.querySelector('.cta-band:not(.cta-mid)');
   const enGum = srEnCta.querySelector('#sampler-gumroad');
-  ok(!!enGum && enGum.textContent.indexOf('Get the $29 Fix Pack on Gumroad') !== -1 && /utm_source=sample_report_en&utm_medium=cta/.test(enGum.getAttribute('href')), 'EN Gumroad CTA is a button with $29 wording and the sample_report_en UTM');
-  const enPay = [...srEnCta.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('payhip.com/b/ketGv') !== -1);
+  ok(!!enGum && enGum.classList.contains('btn-primary') && enGum.textContent.indexOf('Get the $29 Fix Pack on Gumroad') !== -1 && /utm_source=sample_report_en&utm_medium=cta/.test(enGum.getAttribute('href')), 'EN Gumroad CTA is the filled primary button with $29 wording and the sample_report_en UTM');
+  const enFree = enEndBand && enEndBand.querySelector('.cta-actions a.btn-ghost');
+  ok(!!enFree && /0–100 score, no signup/.test(enFree.textContent), 'EN sample report free checker CTA is a ghost button with the score/no-signup wording');
+  ok(!!enFree && /utm_source=sample_report&utm_medium=cta&utm_campaign=sample_report_cta/.test(enFree.getAttribute('href')), 'EN sample report free checker CTA carries the sample_report UTM');
+  const enPay = enEndBand ? [...enEndBand.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf('payhip.com/b/ketGv?utm_source=sample_report_en&utm_medium=cta') !== -1) : null;
   ok(!!enPay && /Same \$29 pack on Payhip/.test(enPay.textContent) && /utm_source=sample_report_en&utm_medium=cta/.test(enPay.getAttribute('href')), 'EN Payhip link stays as the secondary $29 link with the sample_report_en UTM');
-  ok(srEnCta.querySelectorAll('.cta-actions .btn').length === 2, 'EN CTA row keeps two buttons (checker + Gumroad)');
+  eq(enEndBand ? enEndBand.querySelectorAll('.cta-actions .btn').length : -1, 2, 'EN end CTA row keeps two buttons (Gumroad primary + checker ghost)');
   ok(/무료 진단기 실행 — 0~100점, 가입 없음/.test(srKoRaw) && srKoRaw.indexOf('Gumroad에서 $29 Fix Pack 받기') !== -1, 'KO sample report buttons are localized to the same copy');
   ok(srKoRaw.indexOf('Payhip에서도 같은 $29 패키지를 판매합니다') !== -1 && srKoRaw.indexOf('7일 안에 전액 환불') !== -1, 'KO secondary line keeps Payhip and the 7-day refund sentence');
   ok(srEnRaw.indexOf('lead-magnet/AEO-Free-Checklist-EN-KO.html?utm_source=aeo_checker&amp;utm_medium=sample_report_en&amp;utm_campaign=sample_report_cta') !== -1, 'sample report checklist link carries utm_campaign=sample_report_cta');
@@ -1826,7 +1830,7 @@ section('2026-12-22 FAQ 23 checks, sample-report CTA, UTM forwarding, crawler bu
   // sample-report and checklist pages follow the same rule (incoming wins, fixed campaign otherwise)
   const srF = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html?' + CAM, virtualConsole: new VirtualConsole() });
   eq(srF.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?' + CAM + '&utm_content=sample_report_cta_gumroad', 'sample report forwards incoming UTM to the Gumroad button');
-  ok(/utm_content=sample_report_cta_checker$/.test(srF.window.document.querySelector('.cta-actions a.btn-primary').getAttribute('href') || ''), 'sample report forwards incoming UTM to the checker button');
+  ok(/utm_content=sample_report_cta_checker$/.test(srF.window.document.querySelector('a[data-utm-content="sample_report_cta_checker"]').getAttribute('href') || ''), 'sample report forwards incoming UTM to the checker button');
   const srFD = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html', virtualConsole: new VirtualConsole() });
   eq(srFD.window.document.querySelector('#sampler-gumroad').getAttribute('href'), 'https://odongho.gumroad.com/l/aeo-fix-pack?utm_source=sample_report_en&utm_medium=cta', 'sample report keeps its fixed campaign when no UTM is present');
   const clF = new JSDOM(clHtml21, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/lead-magnet/AEO-Free-Checklist-EN-KO.html?' + CAM, virtualConsole: new VirtualConsole() });
@@ -2057,6 +2061,196 @@ section('2026-12-26 Oriber P0 trust fixes (round 8)');
   ok(/score band/i.test(privRaw) && /link target/i.test(privRaw) && /mode/i.test(privRaw), 'privacy.html names the analytics event properties (mode, score band, link target) in EN');
   ok(privRaw.indexOf('점수 구간') !== -1 && privRaw.indexOf('링크 대상') !== -1, 'privacy.html names the analytics event properties in KO');
   ok(privRaw.indexOf('https://odongho132.github.io/aeo-checker/', privRaw.indexOf('<footer')) !== -1, 'privacy.html footer keeps the checker back-link');
+}
+
+/* =========================================================
+   2026-12-26 CTA placement, hierarchy and direct checkout links (Muse rows 3025/3027, round 8b)
+   ========================================================= */
+section('2026-12-26 CTA placement, button hierarchy and direct checkout links (round 8b)');
+{
+  const ctaClick = (dom, el) => el.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+  const ctaDom = () => new JSDOM(html, {
+    runScripts: 'dangerously',
+    url: 'https://odongho132.github.io/aeo-checker/',
+    pretendToBeVisual: true,
+    virtualConsole: new VirtualConsole(),
+    beforeParse(window) {
+      window.__tracks = [];
+      window.umami = { track: (name, data) => window.__tracks.push({ name, data: data ? Object.assign({}, data) : {} }) };
+    }
+  });
+  const PAYHIP_URL = 'https://payhip.com/b/ketGv';
+  const cdom = ctaDom();
+  const cdoc = cdom.window.document;
+  ctaClick(cdom, cdoc.querySelector('[data-sample="clinic"]'));
+  const reportEl = cdoc.querySelector('#report');
+
+  // --- index.html result screen: top CTA right under the score header, above the category cards ---
+  const headEl = reportEl.querySelector('.report-head');
+  const topEl = reportEl.querySelector('.report-cta-top');
+  const catsEl = reportEl.querySelector('.cats');
+  ok(!!headEl && !!topEl && !!catsEl, 'result renders score header, result-top CTA and category cards');
+  ok(!!headEl && !!topEl && (headEl.compareDocumentPosition(topEl) & 4) !== 0 && (topEl.compareDocumentPosition(catsEl) & 4) !== 0, 'result-top CTA sits directly below the score header and above the category cards');
+  ok(!!topEl && topEl.id === 'report-cta-top', 'result-top CTA has its own wrapper id');
+
+  const topGum = reportEl.querySelector('#result-top-gumroad');
+  ok(!!topGum && topGum.classList.contains('btn-primary') && topGum.classList.contains('btn'), 'result-top $29 button is the filled primary button');
+  eq(topGum.getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=result_top', 'result-top Gumroad href carries utm_medium=result_top');
+  eq(topGum.getAttribute('target'), '_blank', 'result-top Gumroad button opens in a new tab');
+  eq(topGum.getAttribute('rel'), 'noopener noreferrer', 'result-top Gumroad button sets rel=noopener noreferrer');
+  eq(topGum.getAttribute('data-track-location'), 'result_top', 'result-top Gumroad button carries its own tracking label');
+  ok(topGum.textContent.indexOf('$29') !== -1, 'result-top button names the $29 price');
+  ok(!reportEl.querySelector('.report-cta-top a[href="#fix-pack"]'), 'result-top CTA never points at the #fix-pack anchor');
+
+  const topPay = reportEl.querySelector('#result-top-payhip');
+  ok(!!topPay && topPay.classList.contains('btn-ghost') && !topPay.classList.contains('btn-primary'), 'result-top Payhip link is a ghost secondary button');
+  eq(topPay.getAttribute('href'), PAYHIP_URL + '?utm_source=aeo_checker&utm_medium=result_top', 'result-top Payhip href carries utm_medium=result_top');
+  eq(topPay.getAttribute('target'), '_blank', 'result-top Payhip link opens in a new tab');
+  eq(topPay.getAttribute('rel'), 'noopener noreferrer', 'result-top Payhip link sets rel=noopener noreferrer');
+
+  const topSub = reportEl.querySelector('.report-cta-top-sub');
+  ok(!!topSub && /One-time \$29/.test(topSub.textContent) && /48 hours/.test(topSub.textContent) && /7 days/.test(topSub.textContent), 'result-top value line states one-time $29, 48 hours and 7-day refund');
+  ok(/One-time \$29/.test(A.I18N.en['rep.ctatop.sub']) && /48 hours/.test(A.I18N.en['rep.ctatop.sub']) && /7 days/.test(A.I18N.en['rep.ctatop.sub']), 'EN result-top value line keeps the facts');
+  ok(A.I18N.ko['rep.ctatop.sub'].indexOf('1회 결제 $29') !== -1 && A.I18N.ko['rep.ctatop.sub'].indexOf('48시간') !== -1 && A.I18N.ko['rep.ctatop.sub'].indexOf('7일 이내 전액 환불') !== -1, 'KO result-top value line keeps the facts');
+
+  // --- index.html result screen: bottom CTA stays, direct checkout, paid primary ---
+  const bottomCta = reportEl.querySelector('.report-cta');
+  const botGum = reportEl.querySelector('#result-bottom-gumroad');
+  ok(!!bottomCta && !!botGum && bottomCta.contains(botGum), 'bottom report CTA is still rendered');
+  ok(!!botGum && botGum.classList.contains('btn-primary'), 'result-bottom $29 button is the filled primary button');
+  eq(botGum.getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=result_bottom', 'result-bottom Gumroad href is a direct checkout link with utm_medium=result_bottom');
+  eq(botGum.getAttribute('target'), '_blank', 'result-bottom Gumroad button opens in a new tab');
+  eq(botGum.getAttribute('rel'), 'noopener noreferrer', 'result-bottom Gumroad button sets rel=noopener noreferrer');
+  eq(botGum.getAttribute('data-track-location'), 'result_bottom', 'result-bottom Gumroad button carries its own tracking label');
+  const botPay = reportEl.querySelector('#result-bottom-payhip');
+  ok(!!botPay && botPay.classList.contains('btn-ghost'), 'result-bottom Payhip link is a ghost secondary button');
+  eq(botPay.getAttribute('href'), PAYHIP_URL + '?utm_source=aeo_checker&utm_medium=result_bottom', 'result-bottom Payhip href is a direct checkout link with utm_medium=result_bottom');
+  eq(botPay.getAttribute('target'), '_blank', 'result-bottom Payhip link opens in a new tab');
+  ok(!reportEl.querySelector('a[href="#fix-pack"]'), 'no result CTA (top or bottom) links to the #fix-pack anchor any more');
+  const sampleLink = reportEl.querySelector('.report-cta a[href*="sample-report-en.html"]');
+  ok(!!sampleLink && sampleLink.classList.contains('btn-ghost'), 'sample report link stays as a ghost link in the bottom CTA');
+
+  // unique ids: the top/bottom CTAs do not reuse #gumroad-cta or duplicate each other
+  const reportIds = [...reportEl.querySelectorAll('[id]')].map((el) => el.id);
+  eq(reportIds.length, new Set(reportIds).size, 'report ids are unique (no duplicate CTA ids)');
+  ok(reportIds.indexOf('gumroad-cta') === -1, 'report CTAs never reuse the #gumroad-cta id of the Fix Pack section');
+  eq(cdoc.querySelectorAll('#gumroad-cta').length, 1, 'exactly one #gumroad-cta stays in the page');
+
+  // language switch re-renders both CTAs in Korean and back
+  ctaClick(cdom, cdoc.querySelector('[data-lang-set="ko"]'));
+  ok(cdoc.querySelector('#report .report-cta-top-sub').textContent.indexOf('48시간') !== -1, 'KO switch localizes the result-top value line');
+  ok(cdoc.querySelector('#result-top-gumroad').textContent.indexOf('$29') !== -1 && cdoc.querySelector('#result-top-gumroad').textContent.indexOf('Fix Pack') !== -1, 'KO switch localizes the result-top button');
+  eq(cdoc.querySelector('#result-top-gumroad').getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=result_top', 'KO switch keeps the result-top Gumroad href');
+  eq(cdoc.querySelector('#result-bottom-gumroad').getAttribute('href'), GUMROAD_URL + '?utm_source=aeo_checker&utm_medium=result_bottom', 'KO switch keeps the result-bottom Gumroad href');
+  ctaClick(cdom, cdoc.querySelector('[data-lang-set="en"]'));
+  ok(cdoc.querySelector('#report .report-cta-top-sub').textContent.indexOf('48 hours') !== -1, 'EN switch restores the result-top value line');
+
+  // click tracking: top and bottom send distinct fixed labels; Payhip and sample links send nothing
+  cdom.window.__tracks.length = 0;
+  ctaClick(cdom, cdoc.querySelector('#result-top-gumroad'));
+  ok(cdom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'result_top'), 'clicking result-top $29 sends gumroad_click {location: result_top}');
+  cdom.window.__tracks.length = 0;
+  ctaClick(cdom, cdoc.querySelector('#result-bottom-gumroad'));
+  ok(cdom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === 'result_bottom'), 'clicking result-bottom $29 sends gumroad_click {location: result_bottom}');
+  cdom.window.__tracks.length = 0;
+  ctaClick(cdom, cdoc.querySelector('#result-top-payhip'));
+  ctaClick(cdom, cdoc.querySelector('#result-bottom-payhip'));
+  ctaClick(cdom, cdoc.querySelector('#report .report-cta a[href*="sample-report"]'));
+  eq(cdom.window.__tracks.filter((t) => t.name === 'gumroad_click').length, 0, 'Payhip and sample-report links do not send a gumroad_click');
+
+  // incoming campaign UTM forwards to all four result CTAs with their own utm_content
+  const CAM2 = 'utm_source=producthunt&utm_medium=launch&utm_campaign=ph_launch_1222';
+  const utm2 = new JSDOM(html, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/?' + CAM2, pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  const u2doc = utm2.window.document;
+  ctaClick(utm2, u2doc.querySelector('[data-sample="saas"]'));
+  eq(u2doc.querySelector('#result-top-gumroad').getAttribute('href'), GUMROAD_URL + '?' + CAM2 + '&utm_content=result_top', 'incoming campaign forwards to the result-top Gumroad button');
+  eq(u2doc.querySelector('#result-top-payhip').getAttribute('href'), PAYHIP_URL + '?' + CAM2 + '&utm_content=result_top_payhip', 'incoming campaign forwards to the result-top Payhip link');
+  eq(u2doc.querySelector('#result-bottom-gumroad').getAttribute('href'), GUMROAD_URL + '?' + CAM2 + '&utm_content=result_bottom', 'incoming campaign forwards to the result-bottom Gumroad button');
+  eq(u2doc.querySelector('#result-bottom-payhip').getAttribute('href'), PAYHIP_URL + '?' + CAM2 + '&utm_content=result_bottom_payhip', 'incoming campaign forwards to the result-bottom Payhip link');
+
+  // P0-1: a failed URL audit after a sample removes the result-top CTA with the report
+  const failDom = new JSDOM(html, {
+    runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/', pretendToBeVisual: true, virtualConsole: new VirtualConsole(),
+    beforeParse(window) { window.fetch = () => Promise.reject(new TypeError('Failed to fetch')); }
+  });
+  const f2doc = failDom.window.document;
+  ctaClick(failDom, f2doc.querySelector('[data-sample="saas"]'));
+  ok(!!f2doc.querySelector('#report .report-cta-top'), 'P0-1 setup: result-top CTA is rendered for a sample');
+  f2doc.querySelector('#url-input').value = 'https://does-not-exist.invalid/';
+  f2doc.querySelector('#url-form').dispatchEvent(new failDom.window.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise((r) => setTimeout(r, 120));
+  eq(f2doc.querySelector('#report .report-cta-top'), null, 'P0-1: failed URL audit removes the result-top CTA');
+  eq(f2doc.querySelector('#results').hidden, true, 'P0-1: results wrapper stays hidden after the failure');
+
+  // P0-4: sample load swaps the whole report (one top CTA, no leftovers)
+  ctaClick(cdom, cdoc.querySelector('[data-sample="saas"]'));
+  eq(cdoc.querySelectorAll('#report .report-cta-top').length, 1, 'P0-4: sample reload leaves exactly one result-top CTA');
+  eq(cdoc.querySelectorAll('#report #result-top-gumroad').length, 1, 'P0-4: sample reload leaves exactly one result-top Gumroad button');
+
+  // --- sample reports (KO/EN): mid CTA after the scorecard + paid=primary, free=ghost ---
+  for (const [label, raw, src, lang] of [['KO', srKoRaw, 'sample_report_ko', 'ko'], ['EN', srEnRaw, 'sample_report_en', 'en']]) {
+    const doc = new JSDOM(raw, { url: 'https://odongho132.github.io/aeo-checker/sample-report-' + lang + '.html' }).window.document;
+    const mids = doc.querySelectorAll('.cta-band.cta-mid');
+    eq(mids.length, 1, label + ' sample report has exactly one mid-article CTA band');
+    const mid = mids[0];
+    const scorecard = doc.querySelector('#scorecard');
+    const fixPlan = doc.querySelector('#fix-plan');
+    ok(!!scorecard && (scorecard.compareDocumentPosition(mid) & 4) !== 0, label + ' mid CTA comes after the scorecard (section 1)');
+    ok(!!fixPlan && (mid.compareDocumentPosition(fixPlan) & 4) !== 0, label + ' mid CTA comes before section 2 (fix plan)');
+    ok(mid.classList.contains('cta-band'), label + ' mid CTA is print-hidden through the cta-band class');
+
+    const midGum = mid.querySelector('#sampler-gumroad-mid');
+    ok(!!midGum && midGum.classList.contains('btn-primary') && midGum.classList.contains('btn'), label + ' mid CTA Gumroad button is the filled primary button');
+    eq(midGum.getAttribute('href'), GUMROAD_URL + '?utm_source=' + src + '&utm_medium=mid_cta', label + ' mid CTA Gumroad href carries ' + src + ' UTM with utm_medium=mid_cta');
+    eq(midGum.getAttribute('target'), '_blank', label + ' mid CTA Gumroad button opens in a new tab');
+    eq(midGum.getAttribute('rel'), 'noopener noreferrer', label + ' mid CTA Gumroad button sets rel=noopener noreferrer');
+    eq(midGum.getAttribute('data-track-location'), src + '_mid', label + ' mid CTA Gumroad button has its own tracking label');
+    ok(midGum.textContent.indexOf('$29') !== -1 && midGum.textContent.indexOf('Fix Pack') !== -1, label + ' mid CTA Gumroad button names the $29 Fix Pack');
+
+    const midActions = mid.querySelector('.cta-actions');
+    const midFree = midActions && midActions.querySelector('a.btn-ghost');
+    ok(!!midFree && midFree.classList.contains('btn-ghost') && !midFree.classList.contains('btn-primary'), label + ' mid CTA free checker button is the ghost secondary button');
+    ok(!!midFree && midFree.getAttribute('href').indexOf('?utm_source=' + src + '&utm_medium=mid_cta&utm_campaign=sample_report_mid_cta') !== -1, label + ' mid CTA free checker link carries ' + src + ' UTM mid_cta');
+    ok(!!midFree && (lang === 'ko' ? /0~100점/.test(midFree.textContent) && midFree.textContent.indexOf('가입 없음') !== -1 : /0–100 score, no signup/.test(midFree.textContent)), label + ' mid CTA free checker button keeps its score/no-signup wording');
+    eq(midActions.querySelectorAll('.btn-primary').length, 1, label + ' mid CTA has exactly one filled primary button (the $29 Fix Pack)');
+
+    const midPayhip = [...mid.querySelectorAll('a')].find((a) => (a.getAttribute('href') || '').indexOf(PAYHIP_URL + '?utm_source=' + src + '&utm_medium=mid_cta') !== -1);
+    ok(!!midPayhip && midPayhip.getAttribute('target') === '_blank' && midPayhip.getAttribute('rel') === 'noopener noreferrer', label + ' mid CTA keeps the Payhip secondary direct link with utm_medium=mid_cta');
+
+    const midText = mid.textContent.replace(/\s+/g, ' ');
+    ok(midText.indexOf('$29') !== -1 && (lang === 'ko' ? midText.indexOf('48시간') !== -1 && midText.indexOf('7일 안에 전액 환불') !== -1 : midText.indexOf('48 hours') !== -1 && /within 7 days/.test(midText)), label + ' mid CTA copy keeps $29, 48-hour delivery and the 7-day refund');
+    ok(!mid.querySelector('a[href="#fix-pack"]'), label + ' mid CTA has no #fix-pack anchor hop');
+
+    const endBand = doc.querySelector('.cta-band:not(.cta-mid)');
+    ok(!!endBand, label + ' end CTA band is kept');
+    const endGum = doc.querySelector('#sampler-gumroad');
+    ok(!!endGum && endBand.contains(endGum) && endGum.classList.contains('btn-primary'), label + ' end CTA Gumroad button is now the filled primary button');
+    eq(endGum.getAttribute('href'), GUMROAD_URL + '?utm_source=' + src + '&utm_medium=cta', label + ' end CTA Gumroad href keeps the cta UTM');
+    const endFree = endBand.querySelector('.cta-actions a.btn-ghost');
+    ok(!!endFree && endFree.textContent.indexOf(lang === 'ko' ? '무료 진단기' : 'Run the free checker') !== -1, label + ' end CTA free checker button is now the ghost secondary button');
+    eq(endBand.querySelectorAll('.cta-actions .btn-primary').length, 1, label + ' end CTA has exactly one filled primary button (the $29 Fix Pack)');
+    ok(!endBand.querySelector('a[href="#fix-pack"]'), label + ' end CTA has no #fix-pack anchor hop');
+
+    const srIds = [...doc.querySelectorAll('[id]')].map((el) => el.id);
+    eq(srIds.length, new Set(srIds).size, label + ' sample report ids are unique (mid and end CTA ids do not collide)');
+
+    // click tracking on the mid CTA (Umami stub)
+    const trDom = new JSDOM(raw, {
+      runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-' + lang + '.html', virtualConsole: new VirtualConsole(),
+      beforeParse(win) { win.__tracks = []; win.umami = { track: (n, d) => win.__tracks.push({ name: n, data: d || {} }) }; }
+    });
+    const trdoc = trDom.window.document;
+    trdoc.querySelector('#sampler-gumroad-mid').dispatchEvent(new trDom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    ok(trDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === src + '_mid'), label + ' mid CTA Gumroad click sends gumroad_click {location: ' + src + '_mid}');
+    trdoc.querySelector('#sampler-gumroad').dispatchEvent(new trDom.window.MouseEvent('click', { bubbles: true, cancelable: true }));
+    ok(trDom.window.__tracks.some((t) => t.name === 'gumroad_click' && t.data.location === src), label + ' end CTA Gumroad click still sends gumroad_click {location: ' + src + '}');
+  }
+
+  // mid CTA forwards an incoming campaign UTM (EN page, scripted)
+  const srMidF = new JSDOM(srEnRaw, { runScripts: 'dangerously', url: 'https://odongho132.github.io/aeo-checker/sample-report-en.html?' + CAM2, virtualConsole: new VirtualConsole() });
+  eq(srMidF.window.document.querySelector('#sampler-gumroad-mid').getAttribute('href'), GUMROAD_URL + '?' + CAM2 + '&utm_content=sample_report_mid_gumroad', 'EN mid CTA forwards the incoming campaign (utm_content=sample_report_mid_gumroad)');
+  ok(/utm_content=sample_report_mid_checker$/.test(srMidF.window.document.querySelector('a[data-utm-content="sample_report_mid_checker"]').getAttribute('href') || ''), 'EN mid CTA free checker link forwards the incoming campaign');
+  ok(/utm_content=sample_report_mid_payhip$/.test(srMidF.window.document.querySelector('a[data-utm-content="sample_report_mid_payhip"]').getAttribute('href') || ''), 'EN mid CTA Payhip link forwards the incoming campaign');
 }
 
 /* =========================================================
